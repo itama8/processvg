@@ -2795,6 +2795,111 @@
      "note": "Give construction as an object to set it."
     },
     {
+     "path": "construction.hopper.depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 1,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.hopper.widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 1.754700538379252,
+     "exclusiveMinimum": 0,
+     "note": "Its opening across the tank, or \"full\". Of opening, bottom and angle, give two at most: the third follows."
+    },
+    {
+     "path": "construction.hopper.lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 1.754700538379252,
+     "exclusiveMinimum": 0,
+     "note": "Its opening along the tank. Of opening, bottom and angle, give two at most: the third follows."
+    },
+    {
+     "path": "construction.hopper.bottomWidthM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.hopper.bottomLengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.hopper.sideAngleDeg",
+     "type": "number",
+     "unit": "deg",
+     "default": 60,
+     "exclusiveMinimum": 0,
+     "maximum": 90
+    },
+    {
+     "path": "construction.hopper.inletAngleDeg",
+     "type": "number",
+     "unit": "deg",
+     "default": 60,
+     "exclusiveMinimum": 0,
+     "maximum": 90
+    },
+    {
+     "path": "construction.hopper.outletAngleDeg",
+     "type": "number",
+     "unit": "deg",
+     "default": 60,
+     "exclusiveMinimum": 0,
+     "maximum": 90
+    },
+    {
+     "path": "construction.floorSlope",
+     "type": "number",
+     "unit": "m/m",
+     "default": 0,
+     "minimum": 0,
+     "maximum": 0.1,
+     "note": "The fall to the hopper: 0.01 is 1 in 100."
+    },
+    {
+     "path": "construction.launders.count",
+     "type": "integer",
+     "default": null,
+     "minimum": 1,
+     "note": "Launders upstream from the outlet channel. None unless count, lengthM, widthM and depthM are all given."
+    },
+    {
+     "path": "construction.launders.lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": null,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.launders.widthM",
+     "type": "number",
+     "unit": "m",
+     "default": null,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.launders.depthM",
+     "type": "number",
+     "unit": "m",
+     "default": null,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "construction.launders.thicknessM",
+     "type": "number",
+     "unit": "m",
+     "default": null,
+     "exclusiveMinimum": 0
+    },
+    {
      "path": "lengthM",
      "type": "number",
      "unit": "m",

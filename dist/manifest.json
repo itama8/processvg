@@ -1,7 +1,7 @@
 {
  "name": "processvg",
  "version": "0.1.0",
- "commit": "6d2486d5ebdd57a2a6c75c3882fede1615952be4",
+ "commit": "43c33de641cf6c3b8216f9809062efb0abad698b",
  "repository": "https://github.com/itama8/processvg",
  "status": "Illustrative, and not for construction. A drawing that renders is not a checked design.",
  "runtime": "One classic script. No imports, network, fonts, eval or Node. Needs a browser with ES2023 (2023 or later).",
@@ -17,9 +17,9 @@
    "url": "https://itama8.github.io/processvg/dist/processvg.browser.js",
    "format": "iife",
    "global": "ProcessVG",
-   "bytes": 688127,
-   "gzipBytes": 216673,
-   "sha256": "1f9a5239963dc9762b754711ba659444ff2eea4e6c233488147042ae05a37682",
+   "bytes": 705190,
+   "gzipBytes": 223080,
+   "sha256": "1aac9b6e50303bfbc407f92001136a916deb6a1e4b7c01159fd59ce56ab20607",
    "entry": "src/index.mjs",
    "features": [
     "symbols",
@@ -29,7 +29,7 @@
     "compact views",
     "asset sheets"
    ],
-   "source": "4ce3f27f7b7095ad",
+   "source": "67b24a69aed49aa4",
    "sources": [
     "src/actuators.mjs",
     "src/asset-sheet.mjs",
@@ -75,6 +75,7 @@
     "src/screening.mjs",
     "src/sheets.mjs",
     "src/structure-beyond.mjs",
+    "src/structure-clarifier.mjs",
     "src/structure-construction.mjs",
     "src/structure-decanters.mjs",
     "src/structure-drawing.mjs",
@@ -99,16 +100,16 @@
    "url": "https://itama8.github.io/processvg/dist/processvg.units.browser.js",
    "format": "iife",
    "global": "ProcessVG",
-   "bytes": 312392,
-   "gzipBytes": 93309,
-   "sha256": "ca9c5034ac8f08dc54e489c980f3f76548b283da4bd66930497d3e703635d993",
+   "bytes": 329455,
+   "gzipBytes": 99664,
+   "sha256": "bc2f2be7773f70a7bad3c03e758e0e94a9aa06ae246afc3402c06527ace78bad",
    "entry": "src/units.mjs",
    "features": [
     "structures",
     "machines",
     "compact views"
    ],
-   "source": "83db27f63b8aa70c",
+   "source": "56f903e9ca748c4b",
    "sources": [
     "src/asset-sheet.mjs",
     "src/closest.mjs",
@@ -125,6 +126,7 @@
     "src/hatch.mjs",
     "src/render.mjs",
     "src/structure-beyond.mjs",
+    "src/structure-clarifier.mjs",
     "src/structure-construction.mjs",
     "src/structure-decanters.mjs",
     "src/structure-geometry.mjs",
