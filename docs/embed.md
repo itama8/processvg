@@ -9,8 +9,8 @@ library runs in the page. You write inputs, controls and explanations. The libra
 
 | File | Size | Has |
 |---|---|---|
-| [`dist/processvg.units.browser.js`](https://itama8.github.io/processvg/dist/processvg.units.browser.js) | about 300 kB, 90 kB gzipped | 24 structures, 12 machines |
-| [`dist/processvg.browser.js`](https://itama8.github.io/processvg/dist/processvg.browser.js) | about 670 kB, 210 kB gzipped | the same, and 149 P&ID symbols, scenes and instruments |
+| [`dist/processvg.units.browser.js`](https://itama8.github.io/processvg/dist/processvg.units.browser.js) | about 310 kB, 93 kB gzipped | 24 structures, 12 machines |
+| [`dist/processvg.browser.js`](https://itama8.github.io/processvg/dist/processvg.browser.js) | about 690 kB, 220 kB gzipped | the same, and 151 P&ID symbols, scenes and instruments |
 | [`dist/manifest.json`](https://itama8.github.io/processvg/dist/manifest.json) | | version, commit, exact sizes, hashes, IDs, licences |
 | [`dist/structures.json`](https://itama8.github.io/processvg/dist/structures.json) | | what each structure takes, and every diagnostic |
 | [`drawings/assets/catalogue.json`](https://itama8.github.io/processvg/drawings/assets/catalogue.json) | | parts, sizes, sources and finished SVG files |

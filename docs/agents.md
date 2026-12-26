@@ -63,7 +63,7 @@ So the inline mode is:
    `vector-effect="non-scaling-stroke"` as an attribute. Roles, opacity, dashes and stroke
    width are already attributes, so the drawing language carries over unchanged.
 2. **Two generated files.** `npm run build:inline` bundles the real source with esbuild, a pinned development dependency. The whole
-   library is about 670 kB, 210 kB gzipped, of which 150 kB is letter outlines for instruments. That is a lot to put in a widget,
+   library is about 690 kB, 220 kB gzipped, of which 150 kB is letter outlines for instruments. That is a lot to put in a widget,
    so there is a second file with structures and machines only, at about 300 kB and 90 kB. `dist/manifest.json` has the exact sizes.
    Nobody writes either by hand, and both come from the same geometry. How to use them is in `embed.md`.
 3. **Parity tests.** `tests/browser-runtime.test.mjs` runs both files in a context with no Node and no browser APIs, and compares
