@@ -1,8 +1,8 @@
-# processvg
+# [processvg](https://itama8.github.io/processvg/)
 
 A library of ready-to-use SVGs for process engineering, and a JavaScript API to compose P&IDs, equipment drawings and treatment-structure sections.
 
-**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line, and copy or download the SVG, PNG or code.
+**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, change a machine or pick out one of its parts, take a pump apart, share what you made as a link, and copy or download the SVG, PNG or code.
 
 Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) ([source](https://github.com/pasqualevitiello/plotter)), vendored in [`vendor/plotter/`](vendor/plotter/).
 
@@ -22,7 +22,7 @@ Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) (
 
 You do not need to write code to use these drawings. Download an SVG from the [gallery](https://itama8.github.io/processvg/) or take it straight from the repository:
 
-- **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 149 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (162 files in total).
+- **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 151 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (164 files in total).
 - **Machines and built structures** in [`drawings/assets/`](drawings/assets/) — 12 machines and 18 water and wastewater treatment structures (each with and without equipment), as standalone SVGs and HTML sheets.
 
 Every screen SVG adapts to the reader’s light or dark theme automatically through `prefers-color-scheme`.
@@ -47,7 +47,7 @@ Every screen SVG adapts to the reader’s light or dark theme automatically thro
 
 ## Compose drawings in code
 
-processvg requires Node 20 or later and has no runtime dependencies. It is not published on npm; install it from GitHub or clone the repository:
+processvg requires Node 20 or later and has no runtime dependencies. (Making `dist/` again needs esbuild, a development dependency: `npm ci`.) It is not published on npm; install it from GitHub or clone the repository:
 
 ```sh
 npm install github:itama8/processvg
@@ -159,7 +159,22 @@ const { svg } = drawings[0];
   <img alt="A section line moving across a round clarifier, with the section it cuts changing beside it" src="docs/images/section-line-light.gif" width="1000">
 </picture>
 
+Machines change with `settings`, and `EQUIPMENT_SETTINGS` lists what each one takes and its range:
+
+```js
+import { assetDrawings, EQUIPMENT_SETTINGS } from "processvg";
+
+const drawings = assetDrawings("filter-press", { settings: { plates: 30, open: 400 } });
+console.log(EQUIPMENT_SETTINGS["filter-press"]); // chamber, plates, open
+```
+
+`{ settings: { apart: 100 } }` draws the submersible pump or the disc diffuser in parts. Every shape of a numbered part has its ID as `data-part`, and `{ parts: true }` adds the number as `data-part-number`, for a page that lets a reader pick one.
+
 Pass `{ profile: "print" }` to `svgDoc` or `assetDrawings` for black ink on white paper, or `{ profile: "inline" }` for hosts that do not allow `<style>` elements.
+
+### Put live drawings in one HTML page
+
+[`dist/`](dist/) has the same library as one script with no imports, network calls or fonts, for chat widgets and other places that cannot load modules. [`docs/embed.md`](docs/embed.md) shows how, and [`dist/explorer.html`](dist/explorer.html) is a wet well, an SBR and four machines in one offline file ([open it](https://itama8.github.io/processvg/dist/explorer.html)).
 
 ## Before you use a drawing
 
@@ -169,7 +184,8 @@ processvg is a library of drawings, not a design tool. Nothing here is for const
 
 Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verification steps. Never hand-write symbol geometry or invent symbol IDs; look up IDs, ports and sources in:
 
-- [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 149 P&ID symbols and 24 structure records
+- [`docs/embed.md`](docs/embed.md) — how to put live drawings in ChatGPT or any other HTML host, with [`dist/manifest.json`](dist/manifest.json) and [`dist/structures.json`](dist/structures.json) as data
+- [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 151 P&ID symbols and 24 structure records
 - [`docs/scenes.md`](docs/scenes.md) — how to describe a P&ID as JSON, which is the easiest way for an agent to draw one
 - [Engineering references](docs/scene-references.md) — why the examples use these arrangements and what they leave out
 - [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 12 machines and 18 built structures, with parts, sizes and file paths
@@ -183,6 +199,7 @@ See [`docs/agents.md`](docs/agents.md) for the inline render profile, Plotter ro
 | [`src/index.mjs`](src/index.mjs) | Public JavaScript API |
 | [`drawings/symbols/`](drawings/symbols/) | Standalone symbol SVGs (`svg/`), legend sheets and [`catalogue.json`](drawings/symbols/catalogue.json) |
 | [`drawings/assets/`](drawings/assets/) | Machine and structure SVGs, HTML sheets, [`index.html`](drawings/assets/index.html) and [`catalogue.json`](drawings/assets/catalogue.json) |
+| [`dist/`](dist/) | The library as one browser script, made by `npm run build:inline` |
 | [`examples/`](examples/) | Complete example drawings built from the library |
 | [`docs/`](docs/) | Standards ([`sources.md`](docs/sources.md)), structure specs ([`structures.md`](docs/structures.md)), family notes ([`family-01.md`](docs/family-01.md)–[`family-09.md`](docs/family-09.md)) and agent guide ([`agents.md`](docs/agents.md)) |
 | [`vendor/plotter/`](vendor/plotter/) | Unmodified upstream Plotter package |

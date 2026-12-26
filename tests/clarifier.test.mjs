@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { assetDrawings, assetSheet, assetSheetHtml, composeStructure, createStructureModel, moveCut, projectStructure } from "../src/index.mjs";
+import { assetDrawings, assetSheet, assetSheetHtml, compactView, composeStructure, createStructureModel, moveCut, projectStructure, structureSchema, validateStructure } from "../src/index.mjs";
 
 const LAUNDERS = { count: 3, lengthM: 6, widthM: 0.45, depthM: 0.6 };
 const build = (construction = {}, options = {}) => createStructureModel("primary-clarifier", { construction, lengthM: 25, widthM: 5, ...options });
@@ -144,10 +144,10 @@ test("three launders come out of the outlet channel, in the plan and in both sec
   // The launders never fall below the channel's floor, and never touch the scraper.
   assert.ok(levels.launderInvertRL >= levels.channelInvertRL - 1e-9);
   assert.ok(civil.primitives.filter(({ id }) => id === "scraper-flight").every(({ max }) => max[2] < levels.launderUndersideRL));
-  const svg = assetDrawings(model, { equipment: true, partIds: true }).map((one) => one.svg);
+  const svg = assetDrawings(model, { equipment: true }).map((one) => one.svg);
   for (const id of ["launder-1", "launder-3", "scum-baffle", "scum-pipe"]) assert.ok(svg.at(1).includes(`data-part="${id}"`), id);
   assert.ok(composeStructure(model, { view: "plan" }).svg.includes('data-part="launder-2"'));
-  assert.ok(!assetDrawings(model, { equipment: true })[1].svg.includes("data-part"));
+  assert.ok(compactView(model, { view: "plan" }).svg.includes('data-part="launder-3"'));
 });
 
 test("longer launders move the scum baffle and the pipe before it by as much", () => {
@@ -202,4 +202,15 @@ test("at every size of the gallery's sliders and every section line it is drawn 
     }
   }
   assert.ok(drawn > 50 && refused > 10, `${drawn} drawn, ${refused} refused`);
+});
+
+test("the schema lists the settings, and a check names the one that is wrong", () => {
+  const { inputs } = structureSchema("primary-clarifier", { construction: FULL, lengthM: 25, widthM: 5 }), of = (path) => inputs.find((one) => one.path === `construction.${path}`);
+  assert.deepEqual([of("hopper.widthM").default, of("floorSlope").default, of("floorSlope").maximum, of("launders.count").default], [5, 0.01, 0.1, 3]);
+  assert.ok(structureSchema("primary-clarifier").inputs.some(({ path }) => path === "construction.launders.lengthM"));
+  assert.ok(!structureSchema("anoxic-tank").inputs.some(({ path }) => path.startsWith("construction.hopper")));
+  for (const [construction, path] of [[{ hopper: { widthM: 60 } }, "hopper"], [{ floorSlope: 3 }, "floorSlope"], [{ floorSlope: 0.1 }, "floorSlope"], [{ launders: { ...LAUNDERS, lengthM: 24 } }, "launders"], [{ launders: { ...LAUNDERS, count: 20 } }, "launders"]]) {
+    const { ok, errors } = validateStructure("primary-clarifier", { construction, lengthM: 25, widthM: 5 });
+    assert.deepEqual([ok, errors[0].path], [false, `construction.${path}`], errors[0].message);
+  }
 });

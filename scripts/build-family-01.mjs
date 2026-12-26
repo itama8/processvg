@@ -16,7 +16,7 @@ function matrix(symbols) {
   const shapes = [start(20, 29, "Symbol")];
   for (let q = 0; q < 4; q++) shapes.push(text(220 + q * 94, 29, `${q * 90}°`));
   symbols.forEach(({ id, name, verification }, row) => {
-    const y = 67 + row * 40;
+    const y = 62 + row * 37;
     shapes.push(start(20, y + 3, name));
     if (verification) shapes.push(text(20, y + 15, verification, { align: "start", value: true }));
     for (let q = 0; q < 4; q++) {
@@ -34,8 +34,8 @@ function connections() {
     shapes.push(...placeSymbol("crossover", at).shapes);
     shapes.push(...placeSymbol("junction-cross", { ...at, x: at.x + 24 }).shapes);
   }
-  for (const [index, id] of ["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic"].entries()) {
-    const y = 151 + index * 38;
+  for (const [index, id] of ["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic", "line-hydraulic"].entries()) {
+    const y = 148 + index * 32;
     shapes.push(start(20, y + 3, family.find((symbol) => symbol.id === id).name));
     shapes.push(...routeLine(id, [[145, y], [217, y], [242, y - 12], [310, y - 12], [310, y + 11], [532, y + 11]]).shapes);
   }
@@ -63,8 +63,8 @@ const discharge = "PID-102 · Wet well and discharge";
 // Actual centered Chromium canvas ink boxes at 10 px sans-serif, rounded up.
 const measured = {
   [streamId]: [69, 70, 8, 2],
-  [`TO ${discharge}`]: [83, 84, 8, 2],
-  [`FROM ${inlet}`]: [96, 96, 8, 2],
+  [`To ${discharge}`]: [83, 84, 8, 2],
+  [`From ${inlet}`]: [96, 96, 8, 2],
   [service]: [77, 76, 8, 2],
 };
 function measureText(label) {
@@ -106,12 +106,24 @@ function rotations() {
   return shapes;
 }
 
+/** Two pipe classes on a specification break, at each turn and at the two sizes drawings are read at. */
+function classes() {
+  const shapes = [start(20, 32, "Pipe classes at 1×"), start(20, 232, "Pipe classes at 0.65×")];
+  for (const [row, s] of [1, 0.65].entries()) for (let q = 0; q < 4; q++) {
+    const x = 80 + 133 * q, y = 122 + 200 * row, mark = placeSymbol("spec-break", { x, y, q, s }, { classIn: "PVC", classOut: "SS316" });
+    shapes.push(...mark.shapes, text(x, y + 64, `${q * 90}°`, { value: true }));
+    for (const [px, py] of mark.ports) shapes.push(...routeLine("line-process", [[px, py], [px + Math.sign(Math.round(px - x)) * 24, py + Math.sign(Math.round(py - y)) * 24]]).shapes);
+  }
+  return shapes;
+}
+
 const pages = [
-  ["01-symbols", "Symbols 1 of 2", "Original line and connection symbols at four orientations.", matrix(family.slice(0, 9))],
-  ["02-symbols", "Symbols 2 of 2", "Symbolic level and proposed fittings at four orientations.", matrix(family.slice(9))],
+  ["01-symbols", "Symbols 1 of 2", "Line and connection symbols at four orientations.", matrix(family.slice(0, 10))],
+  ["02-symbols", "Symbols 2 of 2", "Boundaries, levels and fittings at four orientations.", matrix(family.slice(10))],
   ["03-connections", "Connections and routes", "Dense junction and crossover pairs, patterned routes and a pump discharge composition.", connections()],
   ["04-components", "Sheet references and levels", "Reciprocal references between two sheets and elevations on a wet well section.", components()],
   ["05-orientation", "Connector orientations", "Full off-sheet connectors with upright text and drawing-side ports.", rotations()],
+  ["06-classes", "Specification breaks", "Pipe classes stay on their own side of the break at every turn and at reduced size.", classes()],
 ];
 
 for (const [name, options] of [["light", { theme: "light" }], ["dark", { theme: "dark" }], ["print", { profile: "print" }]]) {

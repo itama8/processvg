@@ -28,6 +28,8 @@ const ROLE_ORDER = ["grid", "guide", "hatch", "primary", "secondary", "signal", 
 export const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const KNOCKOUT = "processvg-knockout-";
 const precision = (v) => Number(v.toPrecision(15));
+/** `data` on a shape names what it shows: `{ part: "impeller" }` becomes `data-part="impeller"`. It never changes how it looks. */
+const tags = ({ data = {} }) => Object.entries(data).filter(([, value]) => value !== undefined).map(([name, value]) => ` data-${name}="${esc(value)}"`).join("");
 const fmt = (v) => (Math.round(v * 100) / 100).toString();
 
 /**
@@ -65,12 +67,12 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
       const font = sh.fontFamily ? ` font-family="${esc(sh.fontFamily)}"` : "";
       const baseline = sh.verticalCenter ? ' dominant-baseline="central"' : "";
       const shift = ["dx", "dy"].map((axis) => sh[axis] ? ` ${axis}="${fmt(sh[axis])}"` : "").join("");
-      (sh.value ? values : names).push(`<text x="${fmt(sh.t[0])}" y="${fmt(sh.t[1])}" text-anchor="${esc(sh.align ?? "middle")}"${font}${baseline}${shift}>${esc(sh.t[2])}</text>`);
+      (sh.value ? values : names).push(`<text x="${fmt(sh.t[0])}" y="${fmt(sh.t[1])}" text-anchor="${esc(sh.align ?? "middle")}"${font}${baseline}${shift}${tags(sh)}>${esc(sh.t[2])}</text>`);
       continue;
     }
     if (sh.fill === "tint") {
       // Plotter's region highlight: one translucent fill on a named region, under everything else. A host can colour it.
-      tints.push(`<path data-processvg-fluid="" d="${esc(sh.d)}" />`);
+      tints.push(`<path data-processvg-fluid="" d="${esc(sh.d)}"${tags(sh)} />`);
       continue;
     }
     const fill = sh.fill === "solid" ? ' fill="currentColor"' : "";
@@ -95,9 +97,8 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
     const role = sh.role ?? "primary";
     if (!ROLES.includes(role)) throw new RangeError(`Unknown drawing role: ${role}`);
     const stroke = role === "dot" ? ' stroke="none"' : nonScaling;
-    const owner = sh.part ? ` data-part="${esc(sh.part)}"` : "";
-    const el = sh.d ? `<path${owner} d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke} />`
-      : `<circle${owner} cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke} />`;
+    const el = sh.d ? `<path d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke}${tags(sh)} />`
+      : `<circle cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke}${tags(sh)} />`;
     (role === "dot" ? dots : groups[role]).push(el);
   }
   const out = defs.length ? [`<defs>${defs.join("")}</defs>`] : [];

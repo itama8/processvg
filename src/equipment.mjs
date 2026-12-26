@@ -15,7 +15,7 @@ import { arc, curve, freeze, inMetres, mirror, rad, rect, sheet } from "./equipm
 // Submersible sewage pump on its coupling foot. SEW-2013-A:5.12.3.18 for the parts, WS-2024-A:F5.9(a) for the assembly.
 // x runs from the shaft towards the delivery pipe, z up from the floor of the well.
 
-const P = Object.freeze({ clearance: 120, outlet: 230, bore: 150, wall: 12, top: 850, motorRadius: 200, flange: 130,
+let P = Object.freeze({ lift: 0, apart: 0, clearance: 120, outlet: 230, bore: 150, wall: 12, top: 850, motorRadius: 200, flange: 130,
   riser: 540, riserRadius: 82, riserFlange: 125, rail: 390, railRadius: 20, railSpread: 90, eye: 75, impeller: 130 });
 const BEND = [P.riser - 150, P.outlet + 150];
 
@@ -45,7 +45,7 @@ function pumpElevation(simple = false) {
   for (const z of [430, 440, 734, 750, 766]) s.line("motor", [[-200, z], [200, z]], "secondary");
   s.line("motor", [[-205, 406], [205, 406]], "secondary");
   s.line("casing", [[-205, 284], [205, 284], [205, 304]], "secondary");
-  for (const x of [-120, 0, 120]) s.shape("bolt", rect(x - 9, 322, x + 9, 332), "secondary");
+  for (const x of [-120, 0, 120]) s.shape("motor-bolt", rect(x - 9, 322, x + 9, 332), "secondary");
   s.line("casing", [[312, 130], [312, 332]], "secondary");
   s.line("handle", [[-62, 786], [-62, 836], ...arc(-48, 836, 14, 180, 90), ...arc(48, 836, 14, 90, 0), [62, 786]]);
   s.line("handle", [[-48, 786], [-48, 836], [48, 836], [48, 786]]);
@@ -55,7 +55,27 @@ function pumpElevation(simple = false) {
   riserPipe(s);
   s.line("foot", [[470, 18], [610, 18]], "secondary");
   floorLine(s);
-  return s.done();
+  return raised(s.done());
+}
+const STAYS = new Set(["foot", "riser", "rail", "bolt", "floor", "anchor"]);
+/** How far the topmost part goes up: with the pump on its rails, and with its parts drawn off each other. */
+const risen = () => P.lift + 358 * P.apart;
+/** Where each part of the section goes when it is taken apart, in millimetres. The casing stays, and `side` is -1 or 1. */
+export function pumpApart(id, side = 1, top = false) {
+  if (STAYS.has(id)) return id === "floor" ? [0, 0] : [160 * P.apart, 0];
+  const [x, z] = { casing: [0, 0], claw: [0, 0], ring: [60, 0], handle: [0, 358], gland: [0, 358], cable: [0, 358], bracket: [0, 292],
+    motor: top ? [0, 358] : [145 * side, 226], fin: [145 * side, 226], stator: [72 * side, 226], winding: [72 * side, 226], chamber: [128 * side, 226] }[id] ?? [0, 226];
+  return [x * P.apart, z * P.apart + P.lift];
+}
+/** The pump part of the way up its rails, or in parts. What is fixed to the well stays on the floor, and with the joint open nothing flows. */
+function raised(view, apart = 0) {
+  if (!P.lift && !apart) return view;
+  const mover = (id, points) => {
+    const xs = points.map(([x]) => x), [dx, dz] = apart ? pumpApart(id, Math.min(...xs) + Math.max(...xs) < 0 ? -1 : 1, points.every(([, z]) => z >= 749)) : STAYS.has(id) ? [0, 0] : [0, P.lift];
+    return ([x, z]) => [x + dx, z + dz];
+  };
+  return { primitives: view.primitives.map((one) => one.points ? { ...one, points: one.points.map(mover(one.id, one.points)) } : { ...one, centre: mover(one.id, [one.centre])(one.centre) }),
+    materials: view.materials.map((one) => ({ ...one, rings: one.rings.map((ring) => ring.map(mover(one.id, ring))) })), fluid: [] };
 }
 const claw = (s, how) => s[how]("claw", [[312, 360], [312, 398], [384, 398], [384, 360], [370, 360], [366, 378], [332, 378], [332, 360]], ...how === "cut" ? [-1] : []);
 const rubber = (s, role) => { for (const z of [140, 306]) s.shape("ring", rect(332, z, 346, z + 14), role); };
@@ -65,10 +85,10 @@ function cable(s) {
   for (const r of [8, -8]) s.line("cable", [[-110 + r, 822], [-110 + r, 850], ...curve([-110 + r, 850], [-110 + r, 890], [-150 + r, 890], [-150 + r, 940])], "secondary");
 }
 function riserPipe(s) {
-  for (const r of [-1, 1]) s.line("riser", [[P.riser + r * P.riserRadius, 420], [P.riser + r * P.riserRadius, 940]]);
+  for (const r of [-1, 1]) s.line("riser", [[P.riser + r * P.riserRadius, 420], [P.riser + r * P.riserRadius, 940 + P.lift]]);
   s.shape("riser", rect(P.riser - 125, 402, P.riser + 125, 420));
   for (const x of [-105, 105]) s.shape("bolt", rect(P.riser + x - 8, 374, P.riser + x + 8, 430), "secondary");
-  for (const r of [-1, 1]) s.line("rail", [[P.rail + r * P.railRadius, 398], [P.rail + r * P.railRadius, 940]], "secondary");
+  for (const r of [-1, 1]) s.line("rail", [[P.rail + r * P.railRadius, 398], [P.rail + r * P.railRadius, 940 + P.lift]], "secondary");
 }
 function floorLine(s) {
   s.line("floor", [[-300, 0], [760, 0]], "section");
@@ -120,9 +140,9 @@ function pumpSection() {
   claw(s, "cut");
   for (const z of [140, 306]) { s.shape("ring", rect(332, z, 346, z + 14)); s.line("ring", [[332, z], [346, z + 14]], "secondary"); }
   for (const [x0, x1] of [[415, 465], [615, 665]]) s.cut("riser", [[x0, 402], [x1, 402], [x1, 420], [x0, 420]]);
-  for (const x of [-1, 1]) for (const r of [75, 82]) s.line("riser", [[P.riser + x * r, 420], [P.riser + x * r, 940]], "section");
+  for (const x of [-1, 1]) for (const r of [75, 82]) s.line("riser", [[P.riser + x * r, 420], [P.riser + x * r, 940 + risen()]], "section");
   for (const x of [-105, 105]) s.shape("bolt", rect(P.riser + x - 8, 374, P.riser + x + 8, 430), "secondary");
-  for (const r of [-1, 1]) s.line("rail", [[P.rail + r * P.railRadius, 398], [P.rail + r * P.railRadius, 940]], "secondary");
+  for (const r of [-1, 1]) s.line("rail", [[P.rail + r * P.railRadius, 398], [P.rail + r * P.railRadius, 940 + risen()]], "secondary");
   floorLine(s);
 
   // The sewage on its way through, in one piece from the eye of the impeller to the riser.
@@ -132,7 +152,7 @@ function pumpSection() {
     [-100, 192], [-82, 186], [-75, 174], [-75, 135]]);
   const view = s.done();
   view.materials.push({ id: "floor", rings: [rect(-300, -56, 760, 0)], lean: 1, pitch: 2 });
-  return view;
+  return raised(view, P.apart);
 }
 
 function pumpPlan(simple = false) {
@@ -175,12 +195,13 @@ function pumpPlan(simple = false) {
 // Membrane disc diffuser on its air pipe. ME-2003:F5-56(d) for the disc, F5-56(c) for how one is held to the pipe.
 // The middle of the pipe is at zero.
 
-const D = Object.freeze({ radius: 135, pipe: 55, bore: 49.7, plate: 104, top: 122, pitch: 600, aboveFloor: 300 });
+let D = Object.freeze({ apart: 0, air: 1, radius: 135, pipe: 55, bore: 49.7, plate: 104, top: 122, pitch: 600, aboveFloor: 300 });
 /** The size of the disc for anything it is put in, in metres. */
 export const DIFFUSER_ENVELOPE = Object.freeze({ radiusM: D.radius / 1000 });
 
-/** The underside of the membrane, blown up by the air below it. */
-const membrane = (r) => r <= 24 ? 112 : r <= 78 ? 112 + 10 * Math.sin(rad(90 * (r - 24) / 54)) : 122 - 12 * ((r - 78) / 52) ** 2;
+/** The underside of the membrane, blown up by the air below it. With no air it lies on its disc. */
+const membrane = (r) => 106 + (blown(r) - 106) * D.air;
+const blown = (r) => r <= 24 ? 112 : r <= 78 ? 112 + 10 * Math.sin(rad(90 * (r - 24) / 54)) : 122 - 12 * ((r - 78) / 52) ** 2;
 
 function diffuserSection() {
   const s = sheet();
@@ -207,20 +228,28 @@ function diffuserSection() {
     s.cut("clamp", m([[133.6, 93], [138, 93], [138, 104], [133.6, 104]]));
     s.flow(m([[0, 100], [22, 100], [22, 106], [130, 106], ...under.slice().reverse()]));
   });
-  s.shape("limiter", [[-24, 114.6], [24, 114.6], [20, 118.5], [-20, 118.5]]);
-  s.shape("limiter", rect(-7, 118.5, 7, 123));
-  s.shape("limiter", [[-3.5, 114.6], [-3.5, 92], [3.5, 92], [3.5, 114.6]]);
-  s.shape("limiter", rect(-6, 87, 6, 92));
+  // The limiter goes up and down with the membrane.
+  const z = membrane(0) - 112;
+  s.shape("limiter", [[-24, z + 114.6], [24, z + 114.6], [20, z + 118.5], [-20, z + 118.5]]);
+  s.shape("limiter", rect(-7, z + 118.5, 7, z + 123));
+  s.shape("limiter", [[-3.5, z + 114.6], [-3.5, z + 92], [3.5, z + 92], [3.5, z + 114.6]]);
+  s.shape("limiter", rect(-6, z + 87, 6, z + 92));
   s.flow([...arc(0, 0, D.bore, 90 + gapIn, 450 - gapIn), [8, 100], [-8, 100]]);
   // What rises off it. The bubbles are a sign of where the air leaves, not a number of them.
-  for (const [i, r] of [34, 52, 70, 88, 106, 124].entries()) for (const side of [-1, 1]) for (const [k, up] of [9, 20, 33].entries()) {
+  for (const [i, r] of [34, 52, 70, 88, 106, 124].entries()) for (const side of [-1, 1]) for (const [k, up] of [9, 20, 33].slice(0, Math.ceil(3 * D.air)).entries()) {
     const wide = (k * 7 + i * 5 + (side > 0 ? 2 : 0)) % 5 - 2;
     s.circle("bubble", side * r + wide, membrane(r) + up + (i % 2) * 5, 1.1 + k * 0.45, "secondary");
   }
   s.shape("stand", rect(-9, -84, 9, -60));
   for (const x of [-5, 5]) s.line("stand", [[x, -84], [x, -100]]);
-  return s.done();
+  const view = s.done();
+  if (!D.apart) return view;
+  const up = (id) => ([x, z]) => [x, z + diffuserApart(id)];
+  return { primitives: view.primitives.filter(({ id }) => id !== "bubble").map((one) => one.points ? { ...one, points: one.points.map(up(one.id)) } : { ...one, centre: up(one.id)(one.centre) }),
+    materials: view.materials.map((one) => ({ ...one, rings: one.rings.map((ring) => ring.map(up(one.id))) })), fluid: [] };
 }
+/** How far up each part of the disc goes when it is taken apart. */
+export const diffuserApart = (id) => D.apart * { clamp: 135, membrane: 100, slit: 100, limiter: 63, disc: 36, thread: 36, saddle: 5, pipe: -30, wedge: -85, stand: -104 }[id];
 
 /** A short run of pipe with two discs, from beside. */
 function diffuserElevation() {
@@ -235,7 +264,7 @@ function diffuserElevation() {
     s.shape("clamp", rect(x - 138, 93, x + 138, 104));
     const top = Array.from({ length: 65 }, (_, i) => -128 + i * 4).map((r) => [x + r, membrane(Math.abs(r)) + 2.6]);
     s.line("membrane", [[x - 133, 104], ...top, [x + 133, 104]]);
-    s.shape("limiter", rect(x - 7, 114.6, x + 7, 123), "secondary");
+    s.shape("limiter", rect(x - 7, membrane(0) + 2.6, x + 7, membrane(0) + 11), "secondary");
   }
   const x = D.pitch / 2;
   s.shape("stand", rect(x - 12, -61, x + 12, 61));
@@ -320,21 +349,84 @@ export const EQUIPMENT = freeze({
   ...each("about"),
 });
 
-const VIEWS = {
+export const EQUIPMENT_VIEWS = {
   "pump-submersible": { section: pumpSection, elevation: pumpElevation, plan: pumpPlan },
   "diffuser-disc": { section: diffuserSection, elevation: diffuserElevation, plan: diffuserPlan },
   ...each("views"),
 };
 export const EQUIPMENT_SIZES = freeze({ "pump-submersible": P, "diffuser-disc": D, ...each("sizes") });
 
-/** How the assets that bring their own sheet are laid out on it, and their table of sizes. */
+/** How the assets that bring their own sheet are laid out on it, and their table of sizes. Each is made for the sizes in use. */
 export const EQUIPMENT_SHEETS = freeze(Object.fromEntries(Object.entries(others).map(([id, { layout, table }]) => [id, { layout, table }])));
 
-/** One view of an asset: `primitives` with their Plotter roles, `materials` to hatch and the `fluid` going through. */
-export function equipmentView(id, view = "section") {
+/**
+ * What can be changed on each asset. `settings` are what a reader changes, `resize` turns them into the asset's sizes, and `put`
+ * gives those to its drawings. `known` and `notes` replace what the sheet says where a setting makes that untrue.
+ */
+const ADJUST = {
+  "pump-submersible": {
+    settings: [{ key: "lift", name: "Raised", unit: "mm", min: 0, max: 600, step: 20, value: 0, on: "section", along: "y" },
+      { key: "apart", name: "Taken apart", unit: "%", min: 0, max: 100, step: 1, value: 0, on: "section", along: "x" }],
+    resize: ({ lift, apart }) => ({ lift, apart: apart / 100 }), put: (sizes) => { P = sizes; },
+    notes: () => P.apart ? [EQUIPMENT["pump-submersible"].notes[0], "Taken apart to show how the parts fit. It is not the order to service them in."] : P.lift ? [EQUIPMENT["pump-submersible"].notes[0], "Raised on its rails: the claw has left the foot, and no bolt had to be undone."] : undefined,
+  },
+  "diffuser-disc": {
+    settings: [{ key: "air", name: "Air", unit: "%", min: 0, max: 100, step: 5, value: 100, on: "section", along: "y" },
+      { key: "apart", name: "Taken apart", unit: "%", min: 0, max: 100, step: 1, value: 0, on: "section", along: "x" },
+      { key: "pitch", name: "Disc to disc", unit: "mm", min: 400, max: 900, step: 10, value: 600, on: "outside", along: "x" },
+      { key: "aboveFloor", name: "Above floor", unit: "mm", min: 300, max: 600, step: 10, value: 300, on: "outside", along: "y" }],
+    resize: ({ air, apart, pitch, aboveFloor }) => ({ apart: apart / 100, air: air / 100, pitch, aboveFloor }), put: (sizes) => { D = sizes; },
+    notes: () => D.apart ? ["Taken apart to show how the parts fit.", EQUIPMENT["diffuser-disc"].notes[2]] : D.air < 1 ? [D.air ? "The membrane is shown partly lifted, with less air." : "The air is off: the membrane lies on its disc and its slits are shut.", ...EQUIPMENT["diffuser-disc"].notes.slice(1)] : undefined,
+  },
+  ...each("adjust"),
+};
+/** The settings of each asset: `{ key, name, unit, min, max, step, value }`, and the drawing and the way along it that each changes most. */
+export const EQUIPMENT_SETTINGS = freeze(Object.fromEntries(Object.entries(ADJUST).map(([id, { settings }]) => [id, settings])));
+
+/** Smaller pieces that belong to a numbered part. */
+const BELONGS = {
+  "pump-submersible": { vane: "impeller", fin: "motor", "motor-bolt": "motor", winding: "stator", cable: "gland" }, "diffuser-disc": { slit: "membrane" },
+  "mixer-top-entry": { pinion: "gear", cap: "hub" }, "scraper-rotary": { motor: "drive", squeegee: "plough" }, "decanter-floating": { strap: "float", foam: "float" },
+  "pressure-sand-filter": { deflector: "distributor" }, "activated-carbon-filter": { deflector: "distributor" },
+  "ultrafiltration-skid": { ring: "clamp", skin: "membrane", module: "shell", header: "permeate" }, "dewatering-centrifuge": { mount: "base", guard: "sheave" },
+  "filter-press": { pip: "drainage", weave: "cloth" }, "belt-press": { tension: "tension-arm" },
+};
+/** What is tinted in the views of each. */
+const FLUIDS = { "pump-submersible": "sewage", "diffuser-disc": "air", "decanter-floating": "water", "scraper-rotary": "water", "pressure-sand-filter": "water",
+  "activated-carbon-filter": "water", "ultrafiltration-skid": "feed", "dewatering-centrifuge": "process-liquid", "filter-press": "sludge", "belt-press": "sludge" };
+/** How the marks of an asset are named in its SVG: every one with its own ID as `data-feature`, and those of a numbered part also with `data-part`. */
+export function equipmentMarks(id) {
+  const parts = new Set(EQUIPMENT[id].parts.map(([part]) => part)), belongs = BELONGS[id] ?? {};
+  return { fluid: FLUIDS[id], identify: ({ id: feature }) => ({ feature, part: parts.has(feature) ? feature : belongs[feature] }) };
+}
+/** The part number of every primitive ID of an asset that belongs to a part. */
+export function partNumbers(id) {
+  const numbers = Object.fromEntries(EQUIPMENT[id].parts.map(([part], i) => [part, i + 1]));
+  return { ...numbers, ...Object.fromEntries(Object.entries(BELONGS[id] ?? {}).map(([piece, part]) => [piece, numbers[part]])) };
+}
+
+/** Runs `draw` with an asset's settings in place of its own, and then puts its own back. Answers what `draw` does. */
+export function withSettings(id, given = {}, draw) {
   if (!Object.hasOwn(EQUIPMENT, id)) throw new RangeError(`Unknown equipment ${id}`);
-  if (!Object.hasOwn(VIEWS[id], view)) throw new RangeError(`Unknown view ${view} of ${id}`);
-  return VIEWS[id][view]();
+  const { settings, resize, put, known, notes } = ADJUST[id], own = EQUIPMENT_SIZES[id];
+  for (const [key, value] of Object.entries(given)) {
+    const one = settings.find((setting) => setting.key === key);
+    if (!one) throw new RangeError(`Unknown setting ${key} of ${id}. It has ${settings.map((setting) => setting.key).join(", ")}`);
+    if (!Number.isFinite(value) || value < one.min || value > one.max) throw new RangeError(`${key} of ${id} must be from ${one.min} to ${one.max} ${one.unit}`);
+    if (one.whole && !Number.isInteger(value)) throw new RangeError(`${key} of ${id} must be a whole number`);
+  }
+  const changed = settings.some(({ key, value }) => given[key] !== undefined && given[key] !== value);
+  const sizes = changed ? freeze({ ...own, ...resize({ ...Object.fromEntries(settings.map(({ key, value }) => [key, value])), ...given }) }) : own;
+  put(sizes);
+  try { return draw({ sizes, known: known?.() ?? {}, notes: notes?.() ?? EQUIPMENT[id].notes }); } finally { put(own); }
+}
+
+/** One view of an asset: `primitives` with their Plotter roles, `materials` to hatch and the `fluid` going through. */
+export function equipmentView(id, view = "section", settings) {
+  return withSettings(id, settings, () => {
+    if (!Object.hasOwn(EQUIPMENT_VIEWS[id], view)) throw new RangeError(`Unknown view ${view} of ${id}`);
+    return EQUIPMENT_VIEWS[id][view]();
+  });
 }
 
 const pumpEnd = () => {

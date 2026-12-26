@@ -64,12 +64,15 @@ const vector = (point, size, name) => {
   }
   return point;
 };
-const countLimits = {
+/** The most of each that a review drawing takes. The least is one. */
+export const COUNT_LIMITS = {
   screenBars: 30, pumpCount: 6, diffuserRows: 20, diffusersPerRow: 40, carrierRows: 16,
   carrierColumns: 32, tubeRows: 30, scraperArms: 12, flightMarkers: 30, baffleCount: 15,
   discCount: 20, membraneModuleCount: 20, picketCount: 60, plateCount: 30, rollerCount: 16,
 };
-const parameterInputs = new Set([...Object.keys(countLimits), "feedwellDiameterFraction",
+/** Parameters that must lie strictly between two numbers. */
+export const PARAMETER_RANGES = { feedwellDiameterFraction: [0, 0.5], baffleEndOpeningFraction: [0, 0.5], tubeInclinationDeg: [0, 90] };
+export const PARAMETER_INPUTS = new Set([...Object.keys(COUNT_LIMITS), "feedwellDiameterFraction",
   "baffleEndOpeningFraction", "tubeInclinationDeg", "sumpDropM"]);
 
 function createWater(record, options, shift, floorRL, wallTopRL) {
@@ -83,7 +86,7 @@ function createWater(record, options, shift, floorRL, wallTopRL) {
   let previous = floorRL;
   for (const key of keys) {
     const value = finite(options[key] ?? supplied[key] + shift, key);
-    if (value < previous - epsilon || value > wallTopRL + epsilon) throw new RangeError(`Invalid water level order at ${key}`);
+    if (value < previous - epsilon || value > wallTopRL + epsilon) throw new RangeError(`Invalid water level order at ${key}: ${value} is not between ${previous} and ${wallTopRL}`);
     water[key] = value;
     previous = value;
   }
@@ -203,22 +206,19 @@ export function createStructureModel(kind, options = {}) {
   const geometry = { shape, lengthM, widthM, depthM, floorRL, wallTopRL };
   const water = createWater(record, own ? { wlRL: floorRL + own.waterM, ...options.water } : options.water ?? {}, shift, floorRL, wallTopRL);
   for (const key of Object.keys(options.parameters ?? {})) {
-    if (!parameterInputs.has(key) || !Object.hasOwn(record.featureParameters,key)) {
+    if (!PARAMETER_INPUTS.has(key) || !Object.hasOwn(record.featureParameters,key)) {
       throw new RangeError(`Unknown ${kind} feature parameter ${key}`);
     }
   }
   const parameters = { ...record.featureParameters, ...options.parameters };
-  for (const [key, max] of Object.entries(countLimits)) {
+  for (const [key, max] of Object.entries(COUNT_LIMITS)) {
     if (!(key in parameters)) continue;
     if (!Number.isInteger(parameters[key]) || parameters[key] < 1 || parameters[key] > max) {
       throw new RangeError(`Invalid review feature count ${key} (1–${max})`);
     }
   }
-  for (const key of ["feedwellDiameterFraction", "baffleEndOpeningFraction"]) {
-    if (key in parameters && !(parameters[key] > 0 && parameters[key] < 0.5)) throw new RangeError(`Invalid ${key}`);
-  }
-  if ("tubeInclinationDeg" in parameters && !(parameters.tubeInclinationDeg > 0 && parameters.tubeInclinationDeg < 90)) {
-    throw new RangeError("Tube inclination must be between 0 and 90 degrees");
+  for (const [key, [low, high]] of Object.entries(PARAMETER_RANGES)) {
+    if (key in parameters && !(parameters[key] > low && parameters[key] < high)) throw new RangeError(`${key === "tubeInclinationDeg" ? "Tube inclination" : `Invalid ${key}: it`} must be between ${low} and ${high}`);
   }
   if ("sumpDropM" in parameters && !(parameters.sumpDropM > 0 && parameters.sumpDropM < depthM)) {
     throw new RangeError("Sump drop must be positive and less than overall depth");
@@ -239,7 +239,7 @@ export function createStructureModel(kind, options = {}) {
     return { id, medium, direction, surface, anchorM, phase: media.get(medium), attachmentKind: entry.attachment_kind,
       status: options.portAnchors?.[id] ? "user-placement" : construction ? construction.status : entry.anchorStatus, assetId };
   });
-  const decanter = buildDecanter(record, construction?.decanterX ? { xM: construction.decanterX, ...options.decanter } : options.decanter, scale, widthM, shift);
+  const decanter = buildDecanter(record, construction?.decanterX && (options.decanter?.id ?? DECANTER_IDS[0]) === DECANTER_IDS[0] ? { xM: construction.decanterX, ...options.decanter } : options.decanter, scale, widthM, shift);
   const components = record.components.flatMap((entry) => {
     const { symbolId } = entry;
     const spec = references[symbolId];

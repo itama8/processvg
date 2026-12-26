@@ -24,7 +24,7 @@ and labels, and checks the joints. The format is in `docs/scenes.md`, with examp
 ```
 
 `validateScene(scene)` answers `{ ok, errors, warnings }`, each with a `path` and what to write instead. Fix every error, and fix
-or explain every warning. `renderScene(scene).svg` is the drawing. Use the code below only for what a scene cannot say.
+or explain every warning. `renderScene(scene).svg` is the drawing. A line to another drawing is a `links` entry, and `validateSheets(scenes)` checks that both ends of a set agree. Use the code below only for what a scene cannot say.
 
 Compose from the library. Never hand-write symbol geometry or invent a symbol ID.
 
@@ -69,7 +69,14 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
   them all to `drawings/assets/`: open `index.html`, or read `catalogue.json` for names, parts, sizes,
   sources and files.
   The rectangular clarifier's `construction` also takes `hopper`, `floorSlope` and `launders`: `docs/family-09.md`.
+  `assetDrawings("filter-press", { settings: { plates: 30, open: 400 } })` changes a machine; `EQUIPMENT_SETTINGS[id]` lists what each takes, with its range.
+  `apart: 100` takes the submersible pump or the disc diffuser apart. `parts: true` adds `data-part-number` to each shape; `data-part`, the ID of its part, is always there.
   `moveCut(model, "A-A", metres)` moves a section line parallel to a wall; the sheet and all views follow.
+
+- In a host with no imports, such as a chat widget: `dist/processvg.units.browser.js` (structures and machines) or
+  `dist/processvg.browser.js` (everything) is the library as one script. `compactView(asset, { view })` draws one view for a phone,
+  `validateStructure(kind, options, cuts)` answers what is wrong in place of throwing, and `assetInfo(id)` lists parts by the
+  `data-part` that finds them in the SVG. Read `docs/embed.md`.
 
 ## Before delivering
 
@@ -80,7 +87,7 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 
 ## Rules of the house
 
-- A valve or gate drawn filled is normally closed; hollow is open.
+- A valve or gate drawn filled is normally closed; hollow is open. A closed butterfly valve says `NC` instead.
 - Tags stay simple (`FIT-1`, `LIT-2`); a computed difference is `DLT-1`.
 - Labels follow Plotter: 10 units, weight 400, never bold or all caps for emphasis.
 - Embedding hosts set ink with the `--plotter-ink` CSS custom property; do not edit the
@@ -92,6 +99,8 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 
 ```sh
 npm run build    # regenerate drawings/ and the Family 01 gallery
+npm run build:inline # dist/ from src/; needs `npm ci` for esbuild. Never edit dist/ by hand
+npm run check:embed  # the offline example in headless Chromium, at phone and desktop widths
 npm run check    # processvg check (Plotter + P&ID exceptions) on every drawing, plus node tests
 npm run review   # review/index.html
 npm run build:gifs  # the README's moving pictures; needs Chromium and ffmpeg, so not part of build

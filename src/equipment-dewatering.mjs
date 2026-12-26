@@ -5,10 +5,11 @@ import { arc, brokenOff, freeze, rect, sheet } from "./equipment-draft.mjs";
 // ---------------------------------------------------------------------------------------------------------------------
 // Solid-bowl centrifuge, countercurrent. ME-2003:F14-40(a) for the parts. The axis is at y = 0.
 
-const C = freeze({ bowl: 250, wall: 18, left: -900, cone: 480, right: 1180, small: 138, hub: 118, hubWall: 14, pond: 168, pitch: 150, shaft: 62, feed: 34, cover: 390,
+let C = freeze({ bowl: 250, wall: 18, left: -900, cone: 480, right: 1180, small: 138, hub: 118, hubWall: 14, pond: 168, pitch: 150, shaft: 62, feed: 34, cover: 390,
   base: -760, length: 2990, coverLeft: -1050, coverRight: 1270 });
 const bowlAt = (x) => x <= C.cone ? C.bowl : C.bowl + (C.small - C.bowl) * (x - C.cone) / (C.right - C.cone);
-const beach = C.cone + (C.bowl - C.pond) / (C.bowl - C.small) * (C.right - C.cone);
+/** Where the cone comes up out of the liquid. */
+const beach = () => C.cone + (C.bowl - C.pond) / (C.bowl - C.small) * (C.right - C.cone);
 
 function centrifugeSection() {
   const s = sheet(), { wall, left, right, cone, hub, hubWall, pond, shaft, feed, cover, coverLeft, coverRight, base } = C, port = [1060, 1130];
@@ -44,7 +45,7 @@ function centrifugeSection() {
     s.line("feed", m([[430, feed], [right + 680, feed]])); s.line("feed", m([[430, feed], [430, feed + 8], [right + 680, feed + 8], [right + 680, feed]]));
     // Where the bowl turns: a bearing at each end, outside the cover.
     for (const x of [left - 230, right + 110]) { s.shape("bearing", m(rect(x, shaft + 30, x + 70, shaft + 74))); s.circle("bearing", x + 35, k * (shaft + 52), 18); }
-    s.flow(m([[left, pond], [left, C.bowl], [cone, C.bowl], [beach, pond]]));
+    s.flow(m([[left, pond], [left, C.bowl], [cone, C.bowl], [beach(), pond]]));
   }
   for (const x of [left - 250, right + 90]) s.shape("bearing", rect(x, base + 190, x + 110, -92));
   for (const x of [left - 250, right + 90]) s.shape("bearing", rect(x, 92, x + 110, 160));
@@ -135,10 +136,16 @@ export const CENTRIFUGE = {
   },
   sizes: C,
   views: { section: centrifugeSection, across: centrifugeAcross, elevation: centrifugeElevation, plan: centrifugePlan },
-  table: [["Bowl inside", "⌀ 500 mm"], ["Bowl length", "2080 mm"], ["Liquid ring", "82 mm deep"], ["Scroll pitch", "150 mm"], ["Base", "3120 mm long"]],
-  layout: {
+  adjust: {
+    // The liquid has to stay below the cake's way out, or it would leave with the cake.
+    settings: [{ key: "liquid", name: "Liquid", unit: "mm", min: 40, max: 110, step: 2, value: 82, on: "section", along: "y" },
+      { key: "pitch", name: "Scroll pitch", unit: "mm", min: 100, max: 240, step: 5, value: 150, on: "section", along: "x" }],
+    resize: ({ liquid, pitch }) => ({ pond: C.bowl - liquid, pitch }), put: (sizes) => { C = sizes; },
+  },
+  table: () => [["Bowl inside", "⌀ 500 mm"], ["Bowl length", "2080 mm"], ["Liquid ring", `${C.bowl - C.pond} mm deep`], ["Scroll pitch", `${C.pitch} mm`], ["Base", "3120 mm long"]],
+  layout: () => ({
     section: { placements: [["section", 0.142, [262, 116]], ["across", 0.21, [280, 336]]],
-      callouts: [["right", [255, -45], 330, 1], ["top", [190, 215]], ["top", [560, 112]], ["top", [1700, 0]], ["left", [-945, 200], 60], ["left", [-1300, 60], 100], ["right", [1460, 60], 66], ["left", [-1095, 125], 26], ["top", [820, 390]], ["left", [-1250, -650], 206]],
+      callouts: [["right", [255, -45], 330, 1], ["top", [C.pitch * Math.round(1050 / C.pitch) - 860, 215]], ["top", [560, 112]], ["top", [1700, 0]], ["left", [-945, Math.max(200, C.pond + 10)], 60], ["left", [-1300, 60], 100], ["right", [1460, 60], 66], ["left", [-1095, 125], 26], ["top", [820, 390]], ["left", [-1250, -650], 206]],
       columns: { top: 24 },
       arrows: [{ from: [1960, 0], to: [1880, 0] }, { from: [-945, -500], to: [-945, -900] }, { from: [1145, -500], to: [1145, -900] }] },
     outside: {
@@ -150,15 +157,15 @@ export const CENTRIFUGE = {
       ],
       labels: [{ at: [-945, -1010], text: "Centrate" }, { at: [1145, -1010], text: "Cake" }, { at: [2010, 110], text: "Sludge" }],
     },
-  },
+  }),
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Recessed-plate filter press. ME-2003:14-13/3, figures 14-43 for the machine and 14-44 for a plate, SEW-2013-A:6.7.8 for how it works.
 
-const F = freeze({ plate: 1000, thick: 60, recess: 15, rim: 90, eye: 60, ports: 32, count: 20, head: 120, axis: 1350, bracket: 2500, ram: 60, stroke: 700, length: 3250 });
-const press = { first: F.head, last: F.head + F.count * F.thick };
-press.moving = press.last + F.head;
+let F = freeze({ open: 0, plate: 1000, thick: 60, recess: 15, rim: 90, eye: 60, ports: 32, count: 20, head: 120, axis: 1350, bracket: 2500, ram: 60, stroke: 700, length: 3250 });
+/** Along the press: the first plate, the end of the last, the moving head as it stands now, and where that is when closed. */
+const along = () => { const last = F.head + F.count * F.thick; return { first: F.head, last, moving: last + F.open + F.head, closed: last + F.head }; };
 
 /** Three plates and the ends of two more, cut through the middle of the feed eye and one corner. Two bands of the height are shown. */
 function plateSection() {
@@ -216,10 +223,10 @@ function plateFace() {
 }
 
 function pressElevation() {
-  const s = sheet(), { axis, plate, thick, count, head, bracket } = F, half = plate / 2, low = axis - half, high = axis + half;
+  const s = sheet(), press = along(), { axis, plate, thick, count, head, bracket } = F, half = plate / 2, low = axis - half, high = axis + half;
   s.shape("head", rect(0, low - 60, head, high + 60)); s.line("head", [[head - 24, low - 60], [head - 24, high + 60]], "secondary");
   for (let i = 0; i < count; i++) { const x = press.first + i * thick; s.shape("plate", rect(x, low, x + thick, high)); s.shape("handle", rect(x + 15, axis + 62, x + thick - 15, axis + 100), "secondary"); }
-  s.shape("moving-head", rect(press.last, low - 40, press.moving, high + 40));
+  s.shape("moving-head", rect(press.last + F.open, low - 40, press.moving, high + 40));
   s.shape("beam", rect(head, axis - 40, bracket, axis + 60));
   s.shape("ram", rect(press.moving, axis - F.ram - 20, bracket, axis - 40)); s.shape("ram", rect(press.moving, axis + 60, bracket, axis + F.ram + 20));
   s.shape("bracket", rect(bracket, low - 60, bracket + 110, high + 60));
@@ -228,18 +235,18 @@ function pressElevation() {
   for (const y of [low + 45, high - 45]) { s.shape("filtrate", rect(-190, y - 30, 0, y + 30)); s.shape("filtrate", rect(-216, y - 60, -190, y + 60)); }
   for (const x of [0, bracket]) { s.shape("leg", rect(x + 10, 24, x + 100, low - 60)); s.shape("leg", rect(x - 40, 0, x + 150, 24)); }
   // The cake falls between the plates when they are drawn apart, one after another.
-  s.shape("chute", [[head + 30, low - 90], [press.moving + 620, low - 90], [press.moving + 160, 420], [head + 420, 420]]);
-  s.shape("conveyor", rect(head + 330, 200, press.moving + 250, 420)); s.shape("conveyor", rect(head + 400, 0, head + 460, 200)); s.shape("conveyor", rect(press.moving + 120, 0, press.moving + 180, 200));
+  s.shape("chute", [[head + 30, low - 90], [press.closed + 620, low - 90], [press.closed + 160, 420], [head + 420, 420]]);
+  s.shape("conveyor", rect(head + 330, 200, press.closed + 250, 420)); s.shape("conveyor", rect(head + 400, 0, head + 460, 200)); s.shape("conveyor", rect(press.closed + 120, 0, press.closed + 180, 200));
   s.line("floor", [[-300, 0], [bracket + 800, 0]], "section");
   const view = s.done();
   view.materials.push({ id: "floor", rings: [rect(-300, -90, bracket + 800, 0)], lean: 1, pitch: 1.3 });
   return view;
 }
 function pressPlan() {
-  const s = sheet(), { plate, thick, count, head, bracket } = F, half = plate / 2;
+  const s = sheet(), press = along(), { plate, thick, count, head, bracket } = F, half = plate / 2;
   s.shape("head", rect(0, -half - 110, head, half + 110));
   for (let i = 0; i < count; i++) { const x = press.first + i * thick; s.shape("plate", rect(x, -half, x + thick, half)); }
-  s.shape("moving-head", rect(press.last, -half - 20, press.moving, half + 20));
+  s.shape("moving-head", rect(press.last + F.open, -half - 20, press.moving, half + 20));
   for (const k of [-1, 1]) { const y = k * (half + 60); s.shape("beam", rect(head, y - 35, bracket, y + 35)); }
   s.shape("ram", rect(press.moving, -F.ram - 20, bracket, F.ram + 20));
   s.shape("bracket", rect(bracket, -half - 110, bracket + 110, half + 110));
@@ -249,6 +256,8 @@ function pressPlan() {
 }
 
 const chamber = "SEW-2013-A:6.7.8", plates = "ME-2003:14-13/3", inside = "ME-2003:14-13/3";
+/** A longer press is drawn smaller, to fit the sheet. */
+const pressScale = () => 0.115 * Math.min(1, 3456 / (F.bracket + 956));
 export const FILTER_PRESS = {
   about: {
     name: "Filter press",
@@ -267,32 +276,38 @@ export const FILTER_PRESS = {
   },
   sizes: F,
   views: { section: plateSection, face: plateFace, elevation: pressElevation, plan: pressPlan },
-  table: [["Plate", "1000 × 1000 × 60 mm"], ["Plates", "20, closed"], ["Chamber", "30 mm"], ["Feed eye", "⌀ 120 mm"], ["Opening stroke", "at least 700 mm"], ["Overall", "3456 mm"]],
-  layout: {
+  adjust: {
+    settings: [{ key: "chamber", name: "Chamber", unit: "mm", min: 25, max: 40, step: 1, value: 30, on: "section", along: "x" },
+      { key: "plates", name: "Plates", unit: "", min: 8, max: 40, step: 1, value: 20, whole: true, on: "outside", along: "x" },
+      { key: "open", name: "Opened", unit: "mm", min: 0, max: 700, step: 10, value: 0, on: "outside", along: "x" }],
+    resize: ({ chamber, plates: count, open }) => { const bracket = 2 * F.head + count * F.thick + 1060; return { recess: chamber / 2, count, open, bracket, length: bracket + 750 }; }, put: (sizes) => { F = sizes; },
+  },
+  table: () => [["Plate", "1000 × 1000 × 60 mm"], ["Plates", `${F.count}, ${F.open ? `with the moving head drawn back ${F.open} mm` : "closed"}`], ["Chamber", `${2 * F.recess} mm`], ["Feed eye", "⌀ 120 mm"], ["Opening stroke", "at least 700 mm"], ["Overall", `${F.bracket + 956} mm`]],
+  layout: () => ({
     section: { placements: [["section", 0.5, [164, 146]], ["face", 0.19, [396, 210]]],
-      callouts: [["left", [-90, 150]], ["left", [-79, -130]], ["left", [-90, 34]], ["left", [0, -245], 262], ["left", [-90, -300], 306], ["left", [-60, -395], 350], ["right", [560, 55], undefined, 1]],
+      callouts: [["left", [-90, 150]], ["left", [-64 - F.recess, -130]], ["left", [-90, 34]], ["left", [0, -245], 262], ["left", [-90, -300], 306], ["left", [-60, -395], 350], ["right", [560, 55], undefined, 1]],
       arrows: [{ from: [-175, -24], to: [-60, -24] }, { from: [130, -395], to: [205, -395] }] },
     outside: {
-      title: "The press, closed, from beside and from above", placements: [["elevation", 0.115, [92, 252]], ["plan", 0.115, [92, 350]]],
-      axes: [[0, [-300, 1350], [3380, 1350]], [1, [-300, 0], [3380, 0]]],
+      title: `The press, ${F.open ? "opened" : "closed"}, from beside and from above`, placements: [["elevation", pressScale(), [92, 252]], ["plan", pressScale(), [92, 350]]],
+      axes: [[0, [-300, 1350], [F.bracket + 880, 1350]], [1, [-300, 0], [F.bracket + 880, 0]]],
       dimensions: [
-        { axis: "x", from: [120, 1850], to: [1320, 1850], position: 22, text: "1200" },
-        { axis: "y", from: [3300, 0], to: [2610, 1910], position: 512, text: "1910", beside: true },
+        { axis: "x", from: [120, 1850], to: [along().last, 1850], position: 22, text: String(F.count * F.thick) },
+        { axis: "y", from: [F.bracket + 800, 0], to: [F.bracket + 110, 1910], position: 132.5 + (F.bracket + 800) * pressScale(), text: "1910", beside: true },
       ],
-      labels: [{ at: [-30, 1490], text: "Sludge", align: "end" }, { at: [-30, 1040], text: "Filtrate", align: "end" }, { at: [1920, 260], text: "Cake" }],
+      labels: [{ at: [-30, 1490], text: "Sludge", align: "end" }, { at: [-30, 1040], text: "Filtrate", align: "end" }, { at: [along().closed + 480, 260], text: "Cake" }],
     },
-  },
+  }),
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Belt press. SEW-2013-A:F6.17 and ME-2003:F14-41 for the zones, the rollers and what keeps the belts clean and straight.
 
-const B = freeze({ width: 1500, body: 1900, length: 4300, high: 2150, belt: 14 });
+let B = freeze({ wrap: 130, width: 1500, body: 1900, length: 4300, high: 2150, belt: 14 });
 /** A roller: where, how large, and on which side the belt goes round it (1: over the top, going right). */
-const lower = [["drive", 330, 1330, 130, 1], ["table", 1500, 1395, 65, 1], ["press", 2010, 1290, 170, 1], ["press", 2400, 1160, 145, -1], ["press", 2760, 1290, 125, 1], ["press", 3080, 1180, 105, -1], ["press", 3370, 1290, 90, 1],
-  ["drive", 3820, 1210, 130, 1], ["return", 3560, 700, 65, 1], ["steer", 2650, 600, 65, 1], ["tension", 1500, 760, 65, -1], ["return", 700, 640, 65, 1]];
-const upper = [["return", 1700, 1810, 100, -1], ["press", 2010, 1290, 170, 1], ["press", 2400, 1160, 145, -1], ["press", 2760, 1290, 125, 1], ["press", 3080, 1180, 105, -1], ["press", 3370, 1290, 90, 1],
-  ["drive", 3800, 1580, 120, -1], ["return", 3560, 1960, 65, -1], ["steer", 2900, 1900, 65, 1], ["tension", 2300, 1960, 65, -1]];
+const rollers = ({ wrap }) => ({ lower: [["drive", 330, 1330, 130, 1], ["table", 1500, 1395, 65, 1], ["press", 2010, 1290, 170, 1], ["press", 2400, 1290 - wrap, 145, -1], ["press", 2760, 1290, 125, 1], ["press", 3080, 1290 - wrap * 110 / 130, 105, -1], ["press", 3370, 1290, 90, 1],
+  ["drive", 3820, 1210, 130, 1], ["return", 3560, 700, 65, 1], ["steer", 2650, 600, 65, 1], ["tension", 1500, 760, 65, -1], ["return", 700, 640, 65, 1]],
+  upper: [["return", 1700, 1810, 100, -1], ["press", 2010, 1290, 170, 1], ["press", 2400, 1290 - wrap, 145, -1], ["press", 2760, 1290, 125, 1], ["press", 3080, 1290 - wrap * 110 / 130, 105, -1], ["press", 3370, 1290, 90, 1],
+  ["drive", 3800, 1580, 120, -1], ["return", 3560, 1960, 65, -1], ["steer", 2900, 1900, 65, 1], ["tension", 2300, 1960, 65, -1]] });
 
 /** The line of a belt round its rollers. Where two belts share a roller, the outer one lies on the inner one. */
 function beltPath(rollers, extra) {
@@ -311,7 +326,8 @@ function beltPath(rollers, extra) {
   });
 }
 const shared = ([id, , , , side], own) => id === "press" ? (side === own ? 0 : B.belt) : 0;
-const LOWER = beltPath(lower, (one) => shared(one, 1)), UPPER = beltPath(upper, (one) => shared(one, -1));
+const belts = (sizes) => { const { lower, upper } = rollers(sizes); return { lower, upper, LOWER: beltPath(lower, (one) => shared(one, 1)), UPPER: beltPath(upper, (one) => shared(one, -1)) }; };
+let { lower, upper, LOWER, UPPER } = belts(B);
 
 function beltSection() {
   const s = sheet();
@@ -407,19 +423,24 @@ export const BELT_PRESS = {
   },
   sizes: B,
   views: { section: beltSection, elevation: beltElevation, plan: beltPlan },
-  table: [["Belt width", "1500 mm", "SEW-2013-A:6.7.7, 1 to 2 m is usual"], ["Press rollers", "⌀ 340 to 180 mm"], ["Overall length", "4386 mm"], ["Frame", "3840 × 1900 mm"], ["Height of the frame", "2150 mm"]],
-  layout: {
+  adjust: {
+    settings: [{ key: "wrap", name: "Roller drop", unit: "mm", min: 40, max: 190, step: 5, value: 130, on: "section", along: "y" },
+      { key: "width", name: "Belt width", unit: "mm", min: 1000, max: 2000, step: 50, value: 1500, on: "outside", along: "y" }],
+    resize: ({ wrap, width }) => ({ wrap, width, body: width + 400 }), put: (sizes) => { B = sizes; ({ lower, upper, LOWER, UPPER } = belts(B)); },
+  },
+  table: () => [["Belt width", `${B.width} mm`, "SEW-2013-A:6.7.7, 1 to 2 m is usual"], ["Press rollers", "⌀ 340 to 180 mm"], ["Overall length", "4386 mm"], ["Frame", `3840 × ${B.body} mm`], ["Height of the frame", "2150 mm"]],
+  layout: () => ({
     section: { placements: [["section", 0.106, [54, 320]]],
-      callouts: [["top", [300, 2180]], ["top", [1088, 1630]], ["bottom", [493, 862]], ["top", [2000, 1978]], ["bottom", [2400, 1160]], ["bottom", [3820, 1150]], ["top", [4030, 1470]], ["top", [3230, 1840]], ["bottom", [1330, 760]], ["top", [2900, 1900]], ["bottom", [2100, 912]]],
+      callouts: [["top", [300, 2180]], ["top", [1088, 1630]], ["bottom", [493, 862]], ["top", [2000, 1978]], ["bottom", [2400, 1290 - B.wrap]], ["bottom", [3820, 1150]], ["top", [4030, 1470]], ["top", [3230, 1840]], ["bottom", [1330, 760]], ["top", [2900, 1900]], ["bottom", [2100, 912]]],
       columns: { top: 60, bottom: 356 },
       arrows: [{ from: [-300, 1740], to: [-110, 1740] }, { from: [4170, 1040], to: [4170, 640] }] },
     outside: {
-      title: "In its frame, from beside and from above", placements: [["elevation", 0.087, [74, 216]], ["plan", 0.087, [74, 312]]],
+      title: "In its frame, from beside and from above", placements: [["elevation", 0.087, [74, 216]], ["plan", 0.087 * Math.min(1, 1900 / B.body), [74, 312]]],
       axes: [[1, [-180, 0], [4400, 0]]],
       dimensions: [
         { axis: "y", from: [4350, 0], to: [3960, 2150], position: 494, text: "2150", beside: true },
-        { on: 1, axis: "y", from: [4300, -750], to: [4300, 750], position: 494, text: "1500", beside: true },
+        { on: 1, axis: "y", from: [4300, -B.width / 2], to: [4300, B.width / 2], position: 494, text: String(B.width), beside: true },
       ],
     },
-  },
+  }),
 };

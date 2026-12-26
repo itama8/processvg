@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ProcessVG embed example</title>
+<!-- What a chat host takes is everything from here on: one element, one style, the runtime and one script. -->
+<style>
+:root{color-scheme:light dark}
+#pv{font:16px/1.45 system-ui,sans-serif;max-width:960px;margin:0 auto;padding:16px;box-sizing:border-box}
+#pv *{box-sizing:border-box}#pv h1{font-size:20px;font-weight:600;margin:0 0 12px}#pv h2{font-size:15px;font-weight:600;margin:0 0 6px}
+#pv button,#pv select{font:inherit;color:inherit;background:transparent;border:1px solid color-mix(in srgb,currentColor 35%,transparent);border-radius:6px;min-height:44px;padding:8px 14px}
+#pv option{color:CanvasText;background:Canvas}#pv button[aria-pressed=true]{background:color-mix(in srgb,currentColor 14%,transparent);border-color:currentColor}
+#pv :focus-visible{outline:2px solid #2f7fc4;outline-offset:2px}
+#pv .row{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}#pv .views{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:20px 28px;align-items:start}
+#pv figure{margin:0;min-width:0}#pv svg{display:block;width:100%;height:auto}
+#pv .controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:4px 28px;margin:16px 0}
+#pv label{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center}#pv input[type=range]{width:100%;height:36px;margin:0;accent-color:#2f7fc4}
+#pv [data-out]{font-variant-numeric:tabular-nums}#pv .problem{min-height:1.45em;margin:0 0 8px;color:#c8500f}@media(prefers-color-scheme:dark){#pv .problem{color:#ff9a5c}}
+#pv .parts{list-style:none;margin:0;padding:0;display:grid;gap:4px}#pv .parts button{width:100%;text-align:left;border-color:transparent;padding:8px 10px}#pv .parts button[aria-pressed=true]{border-color:#d9541e}
+#pv small{display:block;font-size:13px;opacity:.75}#pv-from{margin-top:20px}#pv dl{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;margin:0}#pv dd{margin:0;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+</style>
+<div id="pv">
+  <h1>ProcessVG explorer</h1>
+  <div class="row" role="group" aria-label="What to explore">
+    <button type="button" data-page="well">Wet well</button><button type="button" data-page="sbr">SBR basin</button><button type="button" data-page="machine">Machines</button>
+  </div>
+  <div id="pv-page"></div>
+  <small id="pv-from"></small>
+</div>
+<script src="../../dist/processvg.units.browser.js"></script>
+<script>
+(() => {
+  const P = ProcessVG, root = document.getElementById("pv"), page = document.getElementById("pv-page"), $ = (selector) => page.querySelector(selector);
+  const ACCENT = "#d9541e", WATER = "#2f7fc4", metres = (value) => `${value.toFixed(2)} m`;
+  let redraw = () => {};
+
+  /** Puts a view in its place at its true width, so that its numbers are 12 px high. The host colours what the names point at. */
+  function show(place, asset, options) {
+    const drawn = P.compactView(asset, { width: Math.max(200, Math.round(place.clientWidth / 1.2)), labels: true, ...options });
+    place.innerHTML = drawn.svg;
+    for (const fluid of place.querySelectorAll("[data-fluid]")) { fluid.setAttribute("fill", WATER); fluid.setAttribute("fill-opacity", ".18"); }
+    return drawn;
+  }
+  function highlight(place, part) {
+    for (const mark of place.querySelectorAll("path,circle,text")) {
+      if (!part || mark.hasAttribute("data-fluid")) continue;
+      if (mark.getAttribute("data-part") !== part) { mark.setAttribute("opacity", ".4"); continue; }
+      if (mark.tagName !== "text") mark.setAttribute("stroke", ACCENT);
+      const outline = mark.tagName === "path" && mark.getAttribute("d").endsWith("Z") && !mark.hasAttribute("data-callout");
+      if (outline || mark.tagName === "text" || mark.getAttribute("fill") === "currentColor") mark.setAttribute("fill", ACCENT);
+      if (outline) mark.setAttribute("fill-opacity", ".25");
+      mark.parentNode.setAttribute("opacity", "1");
+    }
+  }
+  const slider = (name, text, { min, max, step = 0.05, value }) => `<label><span>${text}</span><span data-out="${name}"></span><input type="range" data-in="${name}" min="${min}" max="${max}" step="${step}" value="${value}"></label>`;
+  const value = (name) => Number($(`[data-in="${name}"]`).value);
+  const views = (names) => `<div class="views">${names.map(([id, title]) => `<figure><h2>${title}</h2><div data-view="${id}"></div></figure>`).join("")}</div>`;
+  /** Draws a checked model. A wrong input is explained, and the last good drawing stays. */
+  function draw(checked, plates) {
+    $(".problem").textContent = checked.ok ? "" : `${checked.errors.map(({ message }) => message.replace(/\.?$/, ".")).join(" ")} The last drawing is still shown.`;
+    if (checked.ok) for (const [id, options] of plates) show($(`[data-view="${id}"]`), checked.model, options);
+    return checked.ok;
+  }
+  const onInput = (update) => { for (const input of page.querySelectorAll("[data-in]")) input.oninput = update; redraw = update; update(); };
+
+  const pages = {
+    well() {
+      const kind = "raw-sewage-wet-well", { cuts, inputs } = P.structureSchema(kind), start = (path) => inputs.find((one) => one.path === path).default;
+      page.innerHTML = `${views([["plan", "Plan"], ["a", "Section A–A"], ["b", "Section B–B"]])}<p class="problem" role="status"></p><div class="controls">
+        ${slider("length", "Length", { min: 6, max: 14, step: 0.1, value: start("lengthM") })}${slider("width", "Width", { min: 2, max: 9, step: 0.1, value: start("widthM") })}
+        ${slider("pumps", "Pumps", { min: 1, max: inputs.find((one) => one.path === "parameters.pumpCount").maximum, step: 1, value: start("parameters.pumpCount") })}
+        ${cuts.map(({ id, default: at, exclusiveMaximum }) => slider(id, `Section line ${id.replace("-", "–")}, from the ${id === "A-A" ? "south" : "inlet"} wall`, { min: 0.05, max: exclusiveMaximum - 0.05, value: at })).join("")}</div>`;
+      const moved = {};
+      for (const { id } of cuts) $(`[data-in="${id}"]`).addEventListener("input", () => { moved[id] = true; });
+      onInput(() => {
+        const size = { A: value("width"), B: value("length") };
+        for (const { id } of cuts) $(`[data-in="${id}"]`).max = size[id[0]] - 0.05;
+        // A line that nobody moved stays where the structure itself puts it.
+        const at = Object.fromEntries(cuts.filter(({ id }) => moved[id]).map(({ id }) => [id, value(id)]));
+        const checked = P.validateStructure(kind, { construction: true, lengthM: value("length"), widthM: value("width"), parameters: { pumpCount: value("pumps") } }, at);
+        draw(checked, [["plan", { view: "plan" }], ["a", { cut: "A-A" }], ["b", { cut: "B-B" }]]);
+        for (const name of ["length", "width"]) $(`[data-out="${name}"]`).textContent = metres(value(name));
+        $('[data-out="pumps"]').textContent = value("pumps");
+        for (const { id } of cuts) {
+          if (checked.ok) $(`[data-in="${id}"]`).value = checked.model.cuts.find((one) => one.id === id).perpendicular;
+          $(`[data-out="${id}"]`).textContent = metres(value(id));
+        }
+      });
+    },
+    sbr() {
+      const kind = "sbr-basin", { inputs } = P.structureSchema(kind), input = (path) => inputs.find((one) => one.path === path), level = input("water.currentRL"), arm = input("decanter.armLengthM");
+      let id = "decanter-floating";
+      page.innerHTML = `<div class="row" role="group" aria-label="Decanter">${input("decanter.id").enum.map((one) => `<button type="button" data-decanter="${one}">${one === "decanter-floating" ? "Floating" : "Swing arm"}</button>`).join("")}</div>
+        ${views([["a", "Section A–A"], ["plan", "Plan"]])}<p class="problem" role="status"></p>
+        <div class="controls">${slider("level", "Water level", { min: level.minimum, max: level.maximum, step: 0.01, value: level.default })}<div data-arm>${slider("arm", "Arm length", { min: 0.5, max: 4, value: arm.default })}</div></div><dl></dl>`;
+      onInput(() => {
+        const swing = id === "decanter-swing-arm";
+        for (const button of page.querySelectorAll("[data-decanter]")) button.setAttribute("aria-pressed", button.dataset.decanter === id);
+        $("[data-arm]").hidden = !swing;
+        const checked = P.validateStructure(kind, { construction: true, water: { currentRL: value("level") }, decanter: { id, ...(swing && { armLengthM: value("arm") }) } });
+        $('[data-out="level"]').textContent = `RL ${metres(value("level"))}`;
+        $('[data-out="arm"]').textContent = metres(value("arm"));
+        if (!draw(checked, [["a", { cut: "A-A" }], ["plan", { view: "plan" }]])) return;
+        const { intakeM: [x, , z], angleDeg } = P.solveStructureDecanter(checked.model);
+        $("dl").innerHTML = [["Intake level", `RL ${metres(z)}`], ["Intake from the inlet wall", metres(x)], ...(angleDeg === null ? [] : [["Arm below horizontal", `${angleDeg.toFixed(1)}°`]])].map(([what, much]) => `<dt>${what}</dt><dd>${much}</dd>`).join("");
+      });
+      for (const button of page.querySelectorAll("[data-decanter]")) button.onclick = () => { id = button.dataset.decanter; redraw(); };
+    },
+    machine() {
+      const ids = ["pump-submersible", "diffuser-disc", "mixer-top-entry", "decanter-floating"];
+      let part = "impeller";
+      page.innerHTML = `<div class="row"><select aria-label="Machine" id="pv-machine">${ids.map((id) => `<option value="${id}">${P.EQUIPMENT[id].name}</option>`).join("")}</select><select aria-label="View" id="pv-view"></select></div>
+        <div class="views"><figure><div data-view="machine"></div><small id="pv-about"></small></figure><ul class="parts"></ul></div>`;
+      const machine = $("#pv-machine"), view = $("#pv-view");
+      redraw = () => {
+        const info = P.assetInfo(machine.value);
+        show($("[data-view]"), machine.value, { view: view.value });
+        highlight($("[data-view]"), info.parts.some(({ id, views: seen }) => id === part && seen.includes(view.value)) && part);
+        $("#pv-about").textContent = info.summary;
+        $(".parts").innerHTML = info.parts.map(({ id, number, name, known, source, views: seen }) => `<li><button type="button" data-id="${id}" aria-pressed="${id === part}">${number}. ${name}<small>${known}. ${source ? `Source: ${source}` : "Assumed"}.${seen.includes(view.value) ? "" : ` Seen in: ${seen.join(", ")}.`}</small></button></li>`).join("");
+      };
+      const choose = () => { const { views: all, parts } = P.assetInfo(machine.value); view.innerHTML = all.map((one) => `<option value="${one}">${one[0].toUpperCase()}${one.slice(1)}</option>`).join(""); if (!parts.some(({ id }) => id === part)) part = null; redraw(); };
+      machine.onchange = choose;
+      view.onchange = () => redraw();
+      $(".parts").onclick = ({ target }) => { const button = target.closest("button"); if (!button) return; part = part === button.dataset.id ? null : button.dataset.id; redraw(); $(`[data-id="${button.dataset.id}"]`).focus({ preventScroll: true }); };
+      choose();
+    },
+  };
+  const open = (name) => { for (const button of root.querySelectorAll("[data-page]")) button.setAttribute("aria-pressed", button.dataset.page === name); pages[name](); };
+  for (const button of root.querySelectorAll("[data-page]")) button.onclick = () => open(button.dataset.page);
+  document.getElementById("pv-from").textContent = `Illustrative, and not for construction. Sizes are assumed. Drawn by processvg ${P.RUNTIME.version}, commit ${P.RUNTIME.commit.replace(/^(.{7})[^+]*/, "$1")}.`;
+  let wide = root.clientWidth;
+  new ResizeObserver(() => { if (root.clientWidth !== wide) { wide = root.clientWidth; redraw(); } }).observe(root);
+  open("well");
+})();
+</script>

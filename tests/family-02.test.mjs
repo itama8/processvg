@@ -191,6 +191,24 @@ test("mount and process normals rotate together while identification stays uprig
   const needle = build("valve-needle", { actuator: { type: "float", behavior: "close-on-rise" } });
   assert.deepEqual(needle.anchors.mount.point, [0, -9]);
   assert.equal(needle.metadata.actuator.behavior, "close-on-rise");
-  assert.throws(() => build("valve-pinch", { actuator: { type: "hand" } }), /mount/);
+  assert.deepEqual(build("valve-pinch", { actuator: { type: "hand" } }).anchors.mount, { point: [0, -5], normal: [0, -1] });
   assert.deepEqual(place([{ d: "M-8 0 A8 3 0 0 1 8 0" }], { q: 1 }), [{ d: "M0 -8 A3 8 0 0 1 0 8" }]);
+});
+
+test("a closed butterfly valve says NC and is never filled, at any size", () => {
+  for (const s of [0.65, 1, 1.5, 4]) {
+    const closed = placeSymbol("valve-butterfly", { s }, { closed: true });
+    assert.deepEqual(labels(closed), ["NC"]);
+    assert.deepEqual(drawing(closed), drawing(placeSymbol("valve-butterfly", { s }, { closed: false })));
+  }
+  assert.deepEqual(byId["valve-butterfly"].draw({ closed: true }).filter(({ t }) => t).map(({ t }) => t[2]), ["NC"]);
+});
+
+test("a pinch valve is a casing and a sleeve pressed in from both sides, filled when closed", () => {
+  const open = byId["valve-pinch"].draw({}), closed = byId["valve-pinch"].draw({ closed: true });
+  assert.deepEqual(open.map(({ d }) => d), ["M-8 -5 L8 -5 L8 5 L-8 5 Z", "M-8 -5 Q0 4 8 -5 M-8 5 Q0 -4 8 5"]);
+  assert.equal(closed[0].fill, "solid");
+  assert.equal(closed[0].knockout[0].d, open[1].d);
+  assert.deepEqual(closed.slice(1), open);
+  assert.ok(!byId["valve-pinch"].src.some(({ std }) => std === "Proposed"));
 });

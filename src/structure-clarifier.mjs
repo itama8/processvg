@@ -11,7 +11,7 @@ const LAUNDERS = Object.freeze({ thicknessM: 0.08, clearM: 0.1, waterM: 0.2 });
 const SCUM = Object.freeze({ baffleM: 0.45, baffleThickM: 0.05, pipeM: 0.5, radiusM: 0.1, fromInletM: 0.3 });
 const INLET_BAFFLE = Object.freeze({ endM: 0.78, deepM: 0.625 });
 /** Steeper than this the flights, which are drawn level, would no longer lie along the floor. */
-const STEEPEST = 0.1;
+export const STEEPEST_FLOOR = 0.1;
 
 export const CLARIFIER_OPTIONS = Object.freeze(["hopper", "floorSlope", "launders"]);
 
@@ -112,7 +112,7 @@ function laundersAt({ W, WL }, given, edgeX) {
 export const clarifierLayout = ({ launderAt, channel, flight }) => (tank) => {
   const { L, W, F, WL, built = {} } = tank, mid = W / 2, slope = built.floorSlope ?? 0;
   const { pit, middle, hopper } = hopperAt(tank, built.hopper), rise = pit.rise, lipX = pit.rim[2], lipRL = F + rise;
-  if (!Number.isFinite(slope) || slope < 0 || slope > STEEPEST) throw new RangeError(`floorSlope is the fall in metres per metre towards the hopper, from 0 to ${STEEPEST}: 0.01 is 1 in 100`);
+  if (!Number.isFinite(slope) || slope < 0 || slope > STEEPEST_FLOOR) throw new RangeError(`floorSlope is the fall in metres per metre towards the hopper, from 0 to ${STEEPEST_FLOOR}: 0.01 is 1 in 100`);
   const floorAt = (x) => lipRL + slope * Math.max(0, x - lipX), outletFloorRL = floorAt(L), edgeX = L - channel.widthM;
   const launders = built.launders === undefined || built.launders === null ? null : laundersAt(tank, built.launders, edgeX);
   const own = launderAt(WL, outletFloorRL);

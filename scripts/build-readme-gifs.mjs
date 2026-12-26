@@ -108,8 +108,9 @@ async function gallery(theme) {
   await page.until(`document.querySelector('[data-figure="plan"] svg')`);
   await page.shoot(16);
 
-  // The pointer takes the line where it leaves the plan on the left, clear of the bridge.
-  const [x0, y0, metre] = await page.run(`(() => { const svg = document.querySelector('[data-figure="plan"] .art svg'), mark = [...svg.querySelectorAll("text")].find((one) => one.textContent === "A").getBoundingClientRect(), box = svg.getBoundingClientRect(), circles = [...svg.querySelectorAll("circle")].map((one) => one.getBoundingClientRect().width); return [box.x + box.width * .34, mark.y + mark.height / 2 - 5, box.width / 560 * 30]; })()`);
+  // The pointer takes the letter at the left end of the line. The tank is 9 m across inside its walls.
+  const [x0, y0] = await middle('.cut[data-cut="A-A"]');
+  const metre = await page.run(`Math.max(...[...document.querySelectorAll('[data-figure="plan"] svg circle')].map((one) => one.getBoundingClientRect().width)) / 9.6`);
   await move([x0, y0], 14);
   await press();
   await move([x0, y0 + metre * 4], 44, true);

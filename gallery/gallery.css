@@ -51,6 +51,7 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .cards .art { height: 190px; margin-bottom: 10px; }
 .cards.small .art { height: 74px; }
 .none { padding: 48px 0; }
+.about { margin: 0; max-width: 60ch; }
 
 .back { display: inline-block; margin: 24px 0 16px; }
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 56px; align-items: start; }
@@ -62,11 +63,84 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .figure .tools button { font-size: 13px; min-height: 30px; padding: 2px 10px; }
 .figure .art { max-width: 820px; margin: 12px auto 0; }
 .figure .art svg { height: auto; }
-/* The plan and the section stay in sight together, so a reader sees the cut change while dragging its line. */
-@media (min-width: 1160px) {
-  .detail:has(.views) { grid-template-columns: minmax(0, 1fr) 260px; column-gap: 40px; }
-  .views figcaption { flex-direction: column; align-items: flex-start; }
-  .views { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
+/* A tank fills the window: its views in the middle, and each size at the edge of the drawing that it runs along. */
+.bench { display: grid; gap: 12px 20px; padding-top: 16px; }
+.bench > header { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 20px; }
+.bench h1 { font-size: 24px; max-width: none; }
+.bench > header p { margin: 0; }
+.bench > header .row { margin-left: auto; gap: 4px 20px; }
+/* A picked part stands out by its weight, and what is round it goes back. */
+.pick { flex-basis: 100%; display: flex; align-items: center; gap: 4px 16px; min-height: 34px; }
+.pick select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; height: 34px; padding: 0 8px; }
+.pick p { flex: 1; min-width: 0; }
+.pick [hidden] { display: none; }
+.machine [data-part-number] { pointer-events: all; cursor: pointer; }
+.machine svg:not([data-picked=""]) :is(path, circle, text):not(.on) { opacity: .3; }
+.machine svg[data-picked=alone] :is(path, circle, text):not(.on) { opacity: 0; }
+.machine svg .on { stroke-width: 2; }
+.machine svg text.on { stroke-width: 0; }
+.bench .figure { margin: 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
+.bench .figure figcaption { flex-flow: row nowrap; }
+.bench .figure h2 { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bench .tools { flex: none; }
+.bench .tools button { border: 0; padding: 2px 6px; color: var(--quiet); }
+.bench .tools button:hover { color: var(--ink); }
+.bench .tools span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.bench .art { position: relative; flex: 1; width: 100%; max-width: none; min-height: 0; margin: 8px 0 0; }
+.bench .plan .art { user-select: none; }
+.bench .art svg { overflow: visible; }
+.bench .slider output { white-space: nowrap; }
+.cutline { stroke-width: 1.5; stroke-dasharray: 14 3 3 3; }
+.plan:has([data-cut="A-A"]:is(:hover, :focus-visible)) [data-line="A-A"], .plan:has([data-cut="B-B"]:is(:hover, :focus-visible)) [data-line="B-B"], .plan[data-held="A-A"] [data-line="A-A"], .plan[data-held="B-B"] [data-line="B-B"] { stroke-width: 2.5; }
+.cut { position: absolute; width: 26px; height: 26px; min-height: 0; margin: -13px; padding: 0; border-radius: 50%; border: 0; background: var(--ink); color: var(--paper); font-size: 13px; line-height: 26px; text-align: center; touch-action: none; user-select: none; -webkit-user-select: none; }
+.cut:hover { background: var(--ink); }
+.north { cursor: ns-resize; } .east { cursor: ew-resize; }
+.plan[data-held="A-A"] .art { cursor: ns-resize; } .plan[data-held="B-B"] .art { cursor: ew-resize; }
+/* The point shows which way the section is seen. The part that a finger can take is larger than the letter. */
+.cut::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; background: linear-gradient(var(--ink), var(--ink)) center / 100% 100%; clip-path: polygon(calc(50% - 7px) 11px, 50% 3px, calc(50% + 7px) 11px); }
+.east::before { rotate: 90deg; }
+.cut::after { content: attr(data-at); position: absolute; padding: 0 6px; border-radius: 3px; background: var(--ink); color: var(--paper); line-height: 22px; white-space: nowrap; opacity: 0; pointer-events: none; }
+.north::after { top: calc(100% + 6px); left: 50%; translate: -50% 0; }
+.east::after { right: calc(100% + 6px); top: 2px; }
+.cut:is(:hover, :focus-visible)::after, .plan[data-held="A-A"] .north::after, .plan[data-held="B-B"] .east::after { opacity: 1; }
+@media (min-width: 961px) {
+  .bench { height: calc(100dvh - 108px); min-height: 500px; grid-template: "head head head head" auto "width plan section depth" minmax(0, 1fr) "width plan across depth" minmax(0, 1fr) ". length problem ." auto / 52px minmax(0, 1fr) minmax(0, 1fr) 52px; }
+  .bench.round { grid-template: "head head head" auto "plan section depth" minmax(0, 1fr) "length problem ." auto / minmax(0, 1fr) minmax(0, 1fr) 52px; }
+  .bench.machine { grid-template: "head head head head" auto "left section outside right" minmax(0, 1fr) ". under-section under-outside ." auto / auto minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .bench > header { grid-area: head; }
+  /* The gaps belong to the parts, because a machine may have no slider at one side. */
+  .bench.machine { column-gap: 0; }
+  .outside { grid-area: outside; }
+  .bench .outside, .slot:is(.outside-x, .outside-y) { margin-left: 20px; }
+  .slot { min-width: 0; min-height: 0; display: grid; }
+  .pick p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .section-y { grid-area: left; width: 72px; margin-right: 16px; } .outside-y { grid-area: right; width: 72px; }
+  .section-x { grid-area: under-section; } .outside-x { grid-area: under-outside; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; }
+  .slot .upright span { text-align: center; line-height: 1.25; }
+  .plan { grid-area: plan; } .section { grid-area: section; } .across { grid-area: across; }
+  .bench .art > .ink { position: absolute; inset: 0; }
+  .bench .art svg { height: 100%; }
+  .sizes { display: contents; }
+  .sizes .problem { grid-area: problem; margin: 0; align-self: center; }
+  .slider.lengthM { grid-area: length; }
+  .sizes .slider:not(.upright) { grid-template-columns: auto 1fr auto; align-items: center; }
+  .sizes .slider:not(.upright) input { grid-column: auto; min-width: 0; }
+  .slider.upright { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 0; }
+  .slider.widthM { grid-area: width; } .slider.depthM { grid-area: depth; }
+  .slider.upright input { flex: 1; min-height: 0; width: 24px; height: auto; writing-mode: vertical-lr; direction: rtl; }
+}
+/* On a narrow screen the views are stacked, and the sizes stay at the foot of the screen under whichever is in sight. */
+@media (max-width: 960px) {
+  .bench > header .row { margin-left: 0; gap: 4px 14px; }
+  .pick { flex-wrap: wrap; }
+  .pick p { flex-basis: 100%; min-height: 3em; }
+  .cut { width: 20px; height: 20px; margin: -10px; font-size: 12px; line-height: 20px; }
+  .cut::before { inset: -12px; clip-path: polygon(calc(50% - 6px) 14px, 50% 7px, calc(50% + 6px) 14px); }
+  .bench .art svg { height: auto; max-height: 60vh; }
+  .sizes { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px; padding: 6px 16px max(6px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); }
+  .sizes .slider { grid-template-columns: 84px 1fr 64px; align-items: center; padding: 0; }
+  .sizes .slider input { grid-column: auto; height: 34px; }
+  .sizes output { text-align: right; }
 }
 /* A scene is written beside its drawing. */
 #scene { width: 100%; height: min(58vh, 620px); min-height: 280px; margin-bottom: 8px; padding: 12px; resize: vertical; font: 12px/1.55 ui-monospace, "SF Mono", Menlo, Consolas, monospace; color: inherit; background: var(--hover); border: 1px solid var(--rule); border-radius: 4px; tab-size: 2; }
@@ -77,15 +151,11 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 @media (min-width: 1160px) { .detail:has(#scene) { grid-template-columns: minmax(0, 1fr) minmax(0, 520px); column-gap: 40px; } }
 .symbol .art { height: 300px; max-width: 520px; padding: 24px 0; }
 .symbol .art svg { height: 100%; }
-.drag .art { cursor: grab; touch-action: pan-y; user-select: none; }
-.drag.held .art { cursor: grabbing; }
-.cutline { stroke-width: 1.5; stroke-dasharray: 14 3 3 3; }
-.drag:is(:hover, .held) .cutline { stroke-width: 2.5; }
 .symbol .art svg { overflow: visible; }
 .port { fill: var(--paper); }
 .portname { fill: var(--quiet); stroke: none; }
 aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding: 4px; }
-.below { grid-column: 1; display: grid; gap: 28px; margin-top: 16px; }
+.below { grid-column: 1; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; margin-top: 16px; }
 .detail:has(.below) aside { grid-row: 1 / span 2; grid-column: 2; }
 .below .parts { columns: 2 260px; column-gap: 40px; }
 .below .parts li { break-inside: avoid; }

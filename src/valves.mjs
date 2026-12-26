@@ -11,6 +11,8 @@ const inline = [[-8, 0], [8, 0]];
 const angle = [[-8, 0], [0, 8]];
 const nrv = [shape("M-7 -5 L7 0 L-7 5 Z"), shape("M7 -6.2 L7 6.2")];
 const needle = "M0 -9 L0 1 M-3 -5 L0 -1 L3 -5";
+const casing = "M-8 -5 L8 -5 L8 5 L-8 5 Z";
+const sleeve = "M-8 -5 Q0 4 8 -5 M-8 5 Q0 -4 8 5";
 const regulator = [
   shape("M0 0 L0 -9"),
   shape("M-6 -9 A6 6 0 0 1 6 -9 Z"),
@@ -76,11 +78,13 @@ export const VALVES = [
   inlineIsolation("plug", "Plug valve", [is("0413"), bc()],
     isolation(bowtie, [shape("M-2 -4 L2 -4 L2 4 L-2 4 Z", solid)], [shape("M-3 -5 L3 -5 L3 5 L-3 5 Z")]),
     { mount: atTop(-5), minFillScale: 1.25 }),
+  // A filled hub is how legends draw any butterfly valve, open ones too, so a closed one says NC and is never filled.
   inlineIsolation("butterfly", "Butterfly valve", [is("0410"), bc()], ({ closed } = {}) => [
     shape("M-5 -7 L-5 7 M5 -7 L5 7"),
     shape("M-3 6 L-0.89 1.79 M0.89 -1.79 L3 -6"),
-    circle(0, 0, 2, closed ? solid : {}),
-  ], { ports: [[-5, 0], [5, 0]], bounds: [-5, -7, 5, 7], mount: atTop(-2.3, 4.7), minFillScale: 1.5 }),
+    circle(0, 0, 2),
+    ...(closed ? [{ t: [0, -10, "NC"] }] : []),
+  ], { ports: [[-5, 0], [5, 0]], bounds: [-5, -7, 5, 7], mount: atTop(-2.3, 4.7), closedLabel: true }),
   inlineIsolation("knife", "Knife gate valve", [bc()], ({ closed } = {}) => [
     shape("M-4 -7 L-4 7 M4 -7 L4 7"),
     shape("M-1.5 -11 L1.5 -11 L1.5 7 L-1.5 7 Z", closed ? solid : {}),
@@ -112,9 +116,10 @@ export const VALVES = [
   inlineIsolation("needle", "Needle valve", [proposed],
     isolation(bowtie, [shape(needle)], [shape(needle, { cutWidth: 3.4 })]),
     { mount: atTop(-9), bounds: [-8, -9, 8, 5], minFillScale: 1.25 }, design),
-  inlineIsolation("pinch", "Pinch valve", [proposed],
-    isolation("M-8 -6 L-2 -2 L2 -2 L8 -6 L8 6 L2 2 L-2 2 L-8 6 Z", [shape("M0 -12 L0 -3 M0 3 L0 12")]),
-    { mount: null, bounds: [-8, -12, 8, 12], minFillScale: 1.25 }, design),
+  // The casing, and the sleeve pressed in from both sides.
+  inlineIsolation("pinch", "Pinch valve", [bc()],
+    ({ closed } = {}) => [...(closed ? [shape(casing, { ...solid, knockout: [shape(sleeve, { cutWidth: 2.4 })] })] : []), shape(casing), shape(sleeve)],
+    { mount: atTop(-5), minFillScale: 1.25 }, { verification: design.verification }),
   definition("foot", "Foot valve with strainer", [proposed],
     () => [...place(nrv, { q: -1 }), shape("M0 -16 L0 -7 M0 7 L0 10"),
       shape("M-8 10 L8 10 L8 19 L-8 19 Z M-4 12 L-4 17 M0 12 L0 17 M4 12 L4 17")],
@@ -265,7 +270,7 @@ export function assembleValve(library, config, at, display) {
   const position = view === "operating" ? state.operatingPosition?.position ?? null
     : state.normalPosition ?? (legacyClosed === undefined || valve.mode !== "isolation" ? null : legacyClosed ? "closed" : "open");
   const isolationClosed = valve.mode === "isolation" && position === "closed";
-  const fallback = isolationClosed && (closedStyle === "label" || s * renderScale < (valve.minFillScale ?? 0));
+  const fallback = isolationClosed && (closedStyle === "label" || valve.closedLabel || s * renderScale < (valve.minFillScale ?? 0));
   const closed = isolationClosed && !fallback;
   const local = library[bodyId].assemblyPreset && !closed ? library[bodyId].draw({}).slice(0, 1)
     : body.draw({ closed, representation });

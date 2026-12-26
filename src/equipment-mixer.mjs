@@ -2,7 +2,7 @@
 // ME-2003:F5-15(b) for the impeller, T5-11 for what it is good at. x runs along the bridge, z up from the top of its deck.
 import { brokenOff, freeze, inMetres, rect, sheet, turned } from "./equipment-draft.mjs";
 
-const M = freeze({ shaft: 50, hub: 85, impeller: 600, blade: 240, thick: 12, driveHeight: 350, driveRadius: 250, long: 3000 });
+let M = freeze({ shaft: 50, hub: 85, impeller: 600, blade: 240, thick: 12, driveHeight: 350, driveRadius: 250, long: 3000 });
 const RISE = M.blade / 2 * Math.SQRT1_2;
 /** The impeller for anything it is put in, in metres. */
 export const MIXER_ENVELOPE = freeze({ shaftM: M.shaft / 1000, impellerM: M.impeller / 1000, halfHeightM: (RISE + 5) / 1000, driveHeightM: M.driveHeight / 1000 });
@@ -169,20 +169,25 @@ export const MIXER = {
   },
   sizes: M,
   views: { section: mixerSection, elevation: mixerElevation, plan: mixerPlan, impeller: impellerPlan },
-  table: [["Impeller", "⌀ 1200 mm"], ["Blade pitch", "45°", "ME-2003:F5-15, typical"], ["Shaft", "⌀ 100 mm"], ["Deck to impeller", "3000 mm here"], ["Drive above the deck", "350 mm"]],
-  layout: {
+  adjust: {
+    settings: [{ key: "impeller", name: "Impeller", unit: "mm", min: 800, max: 1400, step: 20, value: 1200, on: "section", along: "x" },
+      { key: "long", name: "Depth", unit: "mm", min: 1500, max: 5000, step: 50, value: 3000, on: "outside", along: "y" }],
+    resize: ({ impeller, long }) => ({ impeller: impeller / 2, long }), put: (sizes) => { M = sizes; },
+  },
+  table: () => [["Impeller", `⌀ ${2 * M.impeller} mm`], ["Blade pitch", "45°", "ME-2003:F5-15, typical"], ["Shaft", "⌀ 100 mm"], ["Deck to impeller", `${M.long} mm here`], ["Drive above the deck", "350 mm"]],
+  layout: () => ({
     section: { placements: [["section", 0.285, [245, 130]]], callouts: [["right", [360, 230]], ["left", [-95, 145]], ["left", [-88, 308]], ["left", [-160, 9]], ["left", [-112, -180]],
-      ["right", [20, -340]], ["right", [68, -745]], ["left", [-420, -790]]],
+      ["right", [20, -340]], ["right", [68, -745]], ["left", [-0.7 * M.impeller, -790]]],
       arrows: [{ from: [350, -540], to: [350, -665] }, { from: [350, -915], to: [350, -1030] }] },
     outside: {
       title: "The whole of it from beside, the drive and the impeller from above",
-      placements: [["elevation", 0.112, [130, 60]], ["plan", 0.24, [360, 100]], ["impeller", 0.155, [385, 300]]],
-      axes: [[0, [0, -3200], [0, 420]], [1, [-460, 0], [650, 0]], [1, [0, -340], [0, 340]], [2, [-680, 0], [680, 0]], [2, [0, -640], [0, 680]]],
+      placements: [["elevation", 0.112 * Math.min(1, 3420 / (M.long + 420)), [130, 60]], ["plan", 0.24, [360, 100]], ["impeller", 0.155 * Math.min(1, 600 / M.impeller), [385, 300]]],
+      axes: [[0, [0, -M.long - 200], [0, 420]], [1, [-460, 0], [650, 0]], [1, [0, -340], [0, 340]], [2, [-M.impeller - 80, 0], [M.impeller + 80, 0]], [2, [0, -M.impeller - 40], [0, M.impeller + 80]]],
       dimensions: [
-        { axis: "y", from: [-600, -3000], to: [-600, 0], position: 36, text: "3000" },
-        { on: 2, axis: "x", from: [-600, -RISE], to: [600, -RISE], position: 420, text: "⌀ 1200" },
+        { axis: "y", from: [-600, -M.long], to: [-600, 0], position: 36, text: String(M.long) },
+        { on: 2, axis: "x", from: [-M.impeller, -RISE], to: [M.impeller, -RISE], position: 420, text: `⌀ ${2 * M.impeller}` },
         { on: 1, axis: "y", from: [620, -300], to: [620, 300], position: 530, text: "600", after: true },
       ],
     },
-  },
+  }),
 };

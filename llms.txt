@@ -1,0 +1,15 @@
+# processvg
+
+> Drawings for water and wastewater process engineers, made by a JavaScript library: P&ID symbols, machines cut open, and treatment structures in plan and section. Illustrative, and not for construction.
+
+Use the library's own geometry. Do not draw equipment or tanks from memory.
+
+- [How to embed live drawings](https://itama8.github.io/processvg/docs/embed.md): start here for a chat widget or any HTML page
+- [Browser runtime, structures and machines](https://itama8.github.io/processvg/dist/processvg.units.browser.js): one script, global `ProcessVG`
+- [Browser runtime, everything](https://itama8.github.io/processvg/dist/processvg.browser.js): also symbols and scenes
+- [Manifest](https://itama8.github.io/processvg/dist/manifest.json): version, commit, sizes, licences, IDs
+- [Structure inputs and diagnostics](https://itama8.github.io/processvg/dist/structures.json)
+- [Machines and structures](https://itama8.github.io/processvg/drawings/assets/catalogue.json): parts, sizes, sources and finished SVG files
+- [Offline example](https://itama8.github.io/processvg/dist/explorer.html)
+- [Scenes](https://itama8.github.io/processvg/docs/scenes.md): P&IDs as JSON
+- [Repository](https://github.com/itama8/processvg)

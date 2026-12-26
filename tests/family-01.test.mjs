@@ -9,7 +9,7 @@ const catalogue = JSON.parse(readFileSync(new URL("../drawings/symbols/catalogue
 const points = (d) => [...d.matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map((match) => match.slice(1).map(Number));
 
 test("catalogue preserves Family 01 IDs and declares independent connectivity groups", () => {
-  for (const id of ["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic",
+  for (const id of ["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic", "line-hydraulic", "spec-break",
     "junction", "crossover", "inflow", "outflow", "dead-end", "water-level"]) {
     const exported = catalogue.symbols.find((entry) => entry.id === id);
     assert.deepEqual(exported.portNames, byId[id].portNames);
@@ -99,8 +99,8 @@ test("off-sheet rotation swaps available dimensions and preserves upright labels
   assert.equal(compact.metadata.service, common.service);
   assert.equal(compact.metadata.sheetRef, "Sheet A");
   assert.equal(compact.shapes.length, 2);
-  assert.equal(outbound.shapes[2].t[2], "TO Sheet B");
-  assert.equal(inbound.shapes[2].t[2], "FROM Sheet A");
+  assert.equal(outbound.shapes[2].t[2], "To Sheet B");
+  assert.equal(inbound.shapes[2].t[2], "From Sheet A");
   assert.match(render(inbound.shapes), /Waste &lt;&amp;&gt; &quot;route&quot;/);
   for (const orientation of [0, 90, 180, 270]) {
     for (const direction of ["in", "out"]) {
@@ -158,4 +158,25 @@ test("stylesheet lets hosts set ink, keeps signal dashes and print ink under Plo
   assert.match(svgDoc("l", "t", "d", "", { theme: "light" }), /\[data-theme=light\]\{color:#171717\}/);
   // The Python section generator duplicates the stylesheet; keep them identical.
   assert.ok(readFileSync(new URL("../examples/drawings.py", import.meta.url), "utf8").includes(THEME_STYLE));
+});
+
+test("hydraulic marks read upright whichever way the line runs", () => {
+  const marks = (...route) => routeLine("line-hydraulic", route).shapes.slice(1).map(({ d }) => d);
+  assert.deepEqual(marks([0, 0], [40, 0]), ["M10 -4 L10 4 L13 4", "M30 -4 L30 4 L33 4"]);
+  assert.deepEqual(marks([40, 0], [0, 0]), ["M30 -4 L30 4 L33 4", "M10 -4 L10 4 L13 4"]);
+  assert.deepEqual(marks([0, 0], [0, 20]), marks([0, 20], [0, 0]));
+  assert.deepEqual(marks([0, 0], [6, 0]), [], "too short for a mark");
+  assert.equal(marks([0, 0], [16, 0]).length, 1);
+  assert.equal(routeLine("line-hydraulic", [[0, 0], [40, 0]]).shapes[0].dash, undefined);
+});
+
+test("a specification break keeps each pipe class on its own side, at every turn", () => {
+  assert.equal(placeSymbol("spec-break").shapes.filter(({ t }) => t).length, 0);
+  for (const q of [0, 1, 2, 3]) {
+    const placed = placeSymbol("spec-break", { x: 50, y: 60, q, s: 1.5 }, { classIn: "PVC", classOut: "SS316" });
+    const words = Object.fromEntries(placed.shapes.filter(({ t }) => t).map(({ t }) => [t[2], t])), k = q % 2;
+    for (const [name, word] of [["in", "PVC"], ["out", "SS316"]]) assert.equal(Math.sign(placed.port(name)[k] - [50, 60][k]), Math.sign(words[word][k] - (k ? 63.6 : 50)), `${q} ${word}`);
+    assert.deepEqual(placed.connectivity, [[0, 1]]);
+  }
+  assert.throws(() => placeSymbol("spec-break", {}, { classIn: "A\nB" }), /one line/);
 });

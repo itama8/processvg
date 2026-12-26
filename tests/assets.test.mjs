@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { seenBeyond } from "../src/structure-beyond.mjs";
-import { CONSTRUCTION_DEFAULTS, EQUIPMENT, assetDrawings, assetSheet, assetSheetHtml, createStructureModel, equipmentView, moveCut, projectStructure } from "../src/index.mjs";
+import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_SETTINGS, assetDrawings, assetSheet, assetSheetHtml, createStructureModel, equipmentView, moveCut, projectStructure } from "../src/index.mjs";
 
 const structures = Object.keys(CONSTRUCTION_DEFAULTS).map((kind) => createStructureModel(kind, { construction: true }));
 
@@ -165,4 +165,60 @@ test("the saved catalogue lists every asset, and its files are there", () => {
   assert.deepEqual(equipment.map(({ id }) => id), Object.keys(EQUIPMENT));
   assert.equal(tanks.length, 2 * structures.length);
   for (const { sheet, views } of [...equipment, ...tanks]) for (const file of [sheet, ...views.map(({ file }) => file)]) assert.ok(existsSync(new URL(file, root)), file);
+});
+
+test("a page that draws its own section lines can leave them out of the plan", () => {
+  const model = createStructureModel("asp-aeration-tank", { construction: true });
+  const [marked, bare] = [true, false].map((cutMarks) => assetDrawings(model, { cutMarks }));
+  const plan = (drawings) => drawings.find(({ id }) => id.endsWith("plan")).svg;
+  for (const letter of ["A", "B"]) {
+    assert.equal(plan(marked).split(`>${letter}</text>`).length - 1, 2);
+    assert.ok(!plan(bare).includes(`>${letter}</text>`));
+  }
+  for (const [i, { id, svg }] of marked.entries()) if (!id.endsWith("plan")) assert.equal(bare[i].svg, svg);
+});
+
+test("equipment can be changed to either end of its settings, and its dimensions still measure what they say", () => {
+  assert.deepEqual(Object.keys(EQUIPMENT_SETTINGS), Object.keys(EQUIPMENT));
+  for (const [id, own] of Object.entries(EQUIPMENT_SETTINGS)) {
+    const before = assetDrawings(id).map(({ svg }) => svg), at = (pick) => Object.fromEntries(own.map((one) => [one.key, pick(one)]));
+    for (const settings of [at(({ min }) => min), at(({ max }) => max), ...own.flatMap(({ key, min, max }) => [{ [key]: min }, { [key]: max }])]) {
+      const drawings = assetDrawings(id, { settings }).map(({ svg }) => svg), why = `${id} ${JSON.stringify(settings)}`;
+      for (const svg of drawings) assert.doesNotMatch(svg, /NaN|Infinity|undefined/, why);
+      if (own.some(({ key, value }) => settings[key] !== undefined && settings[key] !== value)) assert.notDeepEqual(drawings, before, why);
+      for (const { axis, from, to, text } of assetSheet(id, { settings }).figures[1].dimensions) {
+        const k = axis === "x" ? 0 : 1;
+        assert.ok(Math.abs(Math.abs(to[k] - from[k]) - Number(text.match(/\d+/)[0])) < 1.5, `${why} ${text}`);
+      }
+    }
+    // A change is for one drawing only: the asset is itself again afterwards, and also after a setting that is refused.
+    assert.throws(() => assetDrawings(id, { settings: { [own[0].key]: own[0].max + 1 } }), /must be from/);
+    assert.throws(() => assetDrawings(id, { settings: { colour: 1 } }), /Unknown setting colour/);
+    assert.deepEqual(assetDrawings(id, { settings: at(({ value }) => value) }).map(({ svg }) => svg), before, id);
+    assert.deepEqual(assetDrawings(id).map(({ svg }) => svg), before, id);
+  }
+  assert.throws(() => assetSheet("filter-press", { settings: { plates: 9.5 } }), /whole number/);
+  assert.throws(() => assetSheet(structures[0], { settings: {} }), /Only equipment takes settings/);
+});
+
+test("shapes carry the number of their part only when a page asks for it", () => {
+  for (const id of Object.keys(EQUIPMENT)) {
+    const plain = assetDrawings(id), marked = assetDrawings(id, { parts: true }), numbers = new Set();
+    for (const [i, { svg }] of marked.entries()) {
+      for (const [, number] of svg.matchAll(/ data-part-number="([^"]*)"/g)) numbers.add(Number(number));
+      assert.doesNotMatch(plain[i].svg, /data-part-number/);
+      assert.equal(svg.replace(/ data-part-number="[^"]*"/g, ""), plain[i].svg, id);
+    }
+    assert.deepEqual([...numbers].sort((a, b) => a - b), EQUIPMENT[id].parts.map((_, i) => i + 1), id);
+  }
+});
+
+test("a pump and a diffuser come apart in their section, with every number still on its part, and nothing flows", () => {
+  for (const id of ["pump-submersible", "diffuser-disc"]) {
+    const [whole, outside] = assetDrawings(id), [apart, same] = assetDrawings(id, { settings: { apart: 100 } });
+    assert.notEqual(apart.svg, whole.svg);
+    assert.equal(same.svg, outside.svg);
+    assert.equal(equipmentView(id, "section", { apart: 100 }).fluid.length, 0);
+    assert.equal(assetSheet(id, { settings: { apart: 100 } }).parts.length, assetSheet(id).parts.length);
+  }
 });

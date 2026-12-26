@@ -2,7 +2,7 @@
 // arrangement, for its parts and their names. x runs towards the outlet, z up from the hinge.
 import { arc, bar, brokenOff, curve, freeze, rad, rect, sheet, turned } from "./equipment-draft.mjs";
 
-const T = freeze({ tube: 110, wall: 6, float: 150, floatUp: 270, level: 300, pipe: 100, hinge: 900, arm: 3000, span: 3000, outlet: 700, twl: 2400, bwl: 900 });
+let T = freeze({ now: 900, swing: 28, tube: 110, wall: 6, float: 150, floatUp: 270, level: 300, pipe: 100, hinge: 900, arm: 3000, span: 3000, outlet: 700, twl: 2400, bwl: 900 });
 /** The decanter for anything it is put in, in metres. */
 export const DECANTER_ENVELOPE = freeze({ tubeM: T.tube / 1000, floatM: T.float / 1000, floatUpM: T.floatUp / 1000, belowWaterM: T.level / 1000, pipeM: T.pipe / 1000, hingeFromWallM: T.outlet / 1000, spanM: T.span / 1000 });
 
@@ -70,9 +70,9 @@ function outlet(s, wall = true) {
 }
 function hingeSection() {
   const s = sheet(), { hinge, outlet: at } = T;
-  hingeView(s, 28, { long: 1000 });
+  hingeView(s, T.swing, { long: 1000 });
   outlet(s);
-  const c = turned([[1000, -150], [1000, 150]], 152);
+  const c = turned([[1000, -150], [1000, 150]], 180 - T.swing);
   s.line("break", brokenOff(...c, 26), "secondary");
   s.shape("stand", [[430, -hinge + 20], [430, -118], [410, -118], [410, -100], [510, -100], [510, -118], [490, -118], [490, -hinge + 20]]);
   s.shape("stand", rect(370, -hinge, 550, -hinge + 20));
@@ -85,7 +85,7 @@ function hingeSection() {
 /** Where it goes: up at the top water level, down at the bottom one, and at rest when the tank is empty. */
 function decanterElevation() {
   const s = sheet(), { tube, float, floatUp, level, hinge, outlet: at } = T;
-  for (const [rise, role] of [[T.bwl, null], [T.twl, "hidden"], [0, "hidden"]]) {
+  for (const [rise, role] of [[T.now, null], [T.twl, "hidden"], [0, "hidden"]]) {
     const [x, z] = armAt(rise), part = sheet();
     hingeView(part, Math.asin(rise / T.arm) * 180 / Math.PI, { long: T.arm - tube, simple: true });
     part.circle("tube", x, z, tube);
@@ -94,6 +94,7 @@ function decanterElevation() {
     s.keep(part.done().primitives.filter(({ id }) => !(role && id === "spool")).map((one) => ({ ...one, role: role ?? one.role })));
     if (rise) s.line("water", [[-3500, z + level], [at, z + level]], role ?? "secondary");
   }
+  if (T.now !== T.bwl) s.line("water", [[-3500, T.bwl + level], [at, T.bwl + level]], "hidden");
   outlet(s);
   s.circle("brace", 0, 0, 40);
   s.line("swing", arc(0, 0, T.arm, 180, 180 - Math.asin(T.twl / T.arm) * 180 / Math.PI), "centerline");
@@ -107,12 +108,12 @@ function decanterElevation() {
 }
 
 function decanterPlan() {
-  const s = sheet(), { tube, float, span, pipe, outlet: at } = T, [x] = armAt(T.bwl), half = span / 2;
+  const s = sheet(), { tube, float, span, pipe, outlet: at } = T, [x] = armAt(T.now), half = span / 2;
   s.shape("float", rect(x - float, -half, x + float, half));
   for (const y of [-half + 80, half - 80]) s.line("float", [[x - float, y], [x + float, y]], "secondary");
   for (const y of [-1000, -500, 500, 1000]) s.shape("strap", rect(x - float, y - 30, x + float, y + 30), "secondary");
   for (const k of [-1, 1]) { s.line("tube", [[x - tube, k * half], [x - tube, k * (half + 60)], [x + tube, k * (half + 60)], [x + tube, k * half]]); }
-  const c = Math.cos(Math.asin(T.bwl / T.arm));
+  const c = Math.cos(Math.asin(T.now / T.arm));
   for (const y of [-pipe, pipe]) { s.line("arm", [[x + float, y], [-254 * c, y]]); s.line("hose", [[-210 * c, y], [210, y]]); s.line("spool", [[254, y], [at, y]]); s.line("spool", [[at + 300, y], [at + 420, y]]); s.line("spool", [[at + 690, y], [at + 820, y]]); }
   for (const u of [-254 * c, 210]) s.shape("spool", rect(u, -140, u + 44, 140));
   for (let u = -150; u < 200; u += 50) s.line("hose", [[u, -pipe], [u, pipe]], "secondary");
@@ -147,20 +148,27 @@ export const DECANTER = {
   },
   sizes: T,
   views: { section: tubeSection, detail: hingeSection, elevation: decanterElevation, plan: decanterPlan },
-  table: [["Draw tube", "⌀ 220 × 3120 mm"], ["Float", "⌀ 300 mm"], ["Tube below the water", "300 mm to its middle"], ["Arm", "3000 mm"], ["Hinge above the floor", "900 mm"]],
-  layout: {
+  adjust: {
+    settings: [{ key: "water", name: "Water", unit: "mm", min: 2100, max: 3600, step: 50, value: 2100, on: "outside", along: "y" },
+      { key: "span", name: "Float", unit: "mm", min: 2400, max: 3200, step: 50, value: 3000, on: "outside", along: "x" }],
+    // The hinge is drawn a little further round than the arm is at the bottom level, so that its bend can be seen.
+    resize: ({ water, span }) => { const now = water - T.hinge - T.level; return { now, span, swing: 28 + 25 * (now - T.bwl) / (T.twl - T.bwl) }; }, put: (sizes) => { T = sizes; },
+    notes: () => T.now === T.bwl ? undefined : [`Solid: with ${T.now + T.hinge + T.level} mm of water. Dashed: at the top water level, and at rest with the tank empty.`, ...DECANTER.about.notes.slice(1)],
+  },
+  table: () => [["Draw tube", `⌀ 220 × ${T.span + 120} mm`], ["Float", "⌀ 300 mm"], ["Tube below the water", "300 mm to its middle"], ["Arm", "3000 mm"], ["Hinge above the floor", "900 mm"]],
+  layout: () => ({
     section: { placements: [["section", 0.3, [280, 140]], ["detail", 0.135, [235, 290]]],
-      callouts: [["left", [-105, 320], 40], ["right", [107, 20], 110], ["left", [-88, -88], 166], ["left", [-700, 372], 240, 1], ["left", [-60, 10], 312, 1], ["right", [130, 70], 236, 1], ["left", [440, -560], 374, 1], ["right", [1255, 0], 312, 1]],
+      callouts: [["left", [-105, 320], 40], ["right", [107, 20], 110], ["left", [-88, -88], 166], ["left", [Math.round(-792.7 * Math.cos(rad(T.swing))), Math.round(792.7 * Math.sin(rad(T.swing)))], 240, 1], ["left", [-60, 10], 312, 1], ["right", [130, 70], 236, 1], ["left", [440, -560], 374, 1], ["right", [1255, 0], 312, 1]],
       arrows: [{ from: [-190, -30], to: [-130, -70] }, { from: [190, -30], to: [130, -70] }] },
     outside: {
       title: "How far it swings, and from above",
       placements: [["elevation", 0.052, [315, 166]], ["plan", 0.052, [315, 328]]],
       axes: [[1, [-3250, 0], [1600, 0]]],
       dimensions: [
-        { on: 1, axis: "y", from: [-3010, -1500], to: [-3010, 1500], position: 112, text: "3000" },
+        { on: 1, axis: "y", from: [Math.round((armAt(T.now)[0] - T.float) / 10) * 10, -T.span / 2], to: [Math.round((armAt(T.now)[0] - T.float) / 10) * 10, T.span / 2], position: 112, text: String(T.span) },
         { axis: "y", from: [-3500, -900], to: [-60, 0], position: 112, text: "900" },
       ],
       labels: [{ at: [-3230, 2790], text: "TWL" }, { at: [-3230, 1290], text: "BWL" }],
     },
-  },
+  }),
 };

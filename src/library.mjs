@@ -9,6 +9,8 @@
 //   ISA-5.1       ANSI/ISA-5.1-2009 Instrumentation symbols and identification
 //   B&C           Brown and Caldwell legend sheets P-002 and P-003, Pahala WWTP design-build
 //                 documents (County of Hawaii, 2021; published by US EPA)
+//   Morro Bay     Morro Bay WRF, IFC drawings, legend sheet 00-I-001 (City of Morro Bay, 2020)
+//   Sandpoint     Sandpoint lift station replacements, legend sheet EI-002 (Keller Associates)
 //   Proposed      Not in those sources; drafted here, to agree with the firm before use
 //
 // Conventions agreed with the user: a valve or gate drawn filled is normally closed.
@@ -37,8 +39,10 @@ export { createStructureModel, assertStructurePortConnection, structureInventory
   DECANTER_IDS, moveCut, solveStructureDecanter } from "./structures.mjs";
 export { projectStructure } from "./structure-projections.mjs";
 export { CONSTRUCTION_DEFAULTS } from "./structure-construction.mjs";
-export { EQUIPMENT, equipmentView } from "./equipment.mjs";
+export { EQUIPMENT, EQUIPMENT_SETTINGS, equipmentView } from "./equipment.mjs";
 export { assetDrawings, assetSheet, assetSheetHtml, structureView } from "./asset-sheet.mjs";
+export { assetInfo, compactView } from "./compact.mjs";
+export { STRUCTURE_DIAGNOSTICS, structureSchema, validateStructure } from "./structure-schema.mjs";
 
 /** Render one of the four Family 09 views from a validated metric assembly. */
 export function composeStructure(model, options = {}) {
@@ -63,6 +67,8 @@ export { place, placePoint };
 const IS = (no) => ({ std: "IS 3232", ref: no });
 const ISA = (ref) => ({ std: "ISA-5.1", ref });
 const BC = (sheet) => ({ std: "B&C", ref: sheet });
+const MORRO_BAY = { std: "Morro Bay", ref: "00-I-001" };
+const SANDPOINT = { std: "Sandpoint", ref: "EI-002" };
 const PROPOSED = { std: "Proposed", ref: "to agree" };
 const primaryApproval = { designApproval: "Family 06 Revision 03", verification: "Workshop convention; standards verification pending" };
 const primaryCatalogueSymbols = Object.entries({ ...PRIMARY_DEFINITIONS, ...ANALYTE_PRESETS })
@@ -115,6 +121,18 @@ export function crossover({ radius = 4, clearance = 1.5 } = {}) {
 function fitting(id, name, d, ports, flatSide) {
   return { id, name, cat: "Lines", src: [PROPOSED], draw: () => [S(d)], ports,
     portNames: ENDS, connectivity: THROUGH, verification: "Proposed", flatSide };
+}
+
+const oneLine = (value) => typeof value === "string" && value.trim() !== "" && !/[\t\r\n]/.test(value);
+
+/** The pipe classes on the two sides of a specification break, set upright beside their own side at any turn. */
+function pipeClasses({ classIn, classOut }, { x = 0, y = 0, s = 1, q = 0 }) {
+  return [[-1, classIn], [1, classOut]].filter(([, value]) => value !== undefined).map(([side, value]) => {
+    if (!oneLine(value)) throw new RangeError("A pipe class is one line of text");
+    const [dx, dy] = placePoint([side, 0], { q }).map(Math.sign);
+    return dx ? { t: [x + dx * 4 * s, y - 4 * s - 3, value], align: dx < 0 ? "end" : "start" }
+      : { t: [x + 9 * s + 4, y + dy * (4 * s + 5) + 3.6, value], align: "start" };
+  });
 }
 
 const candidateInstruments = [
@@ -187,6 +205,13 @@ export const SYMBOLS = [
     "M-16 0 L-8 0 M8 0 L16 0 M-8 -5 L8 -5 L8 5 L-8 5 Z M-4 -5 L-4 5 M4 -5 L4 5", [[-16, 0], [16, 0]]),
   fitting("line-break", "Pipe break",
     "M-20 0 L-4 0 M4 0 L20 0 M-7 5 L-3 -5 M3 5 L7 -5", [[-20, 0], [20, 0]]),
+  { id: "line-hydraulic", name: "Hydraulic signal", cat: "Lines", src: [MORRO_BAY], w: 40,
+    draw: () => [S("M-20 0 L20 0", { role: "secondary" }), S("M-10 -4 L-10 4 L-7 4 M10 -4 L10 4 L13 4", { role: "secondary" })],
+    ports: [[-20, 0], [20, 0]], portNames: ENDS, connectivity: THROUGH },
+  // Slim arrows and a mark that hangs below the pipe keep it from reading as a closed valve.
+  { id: "spec-break", name: "Specification break", cat: "Lines", src: [SANDPOINT], w: 32,
+    draw: () => [S("M-16 0 L16 0 M0 -5 L0 9"), S("M-1 0 L-8 -1.6 L-8 1.6 Z M1 0 L8 -1.6 L8 1.6 Z", { fill: "solid" })],
+    words: pipeClasses, ports: [[-16, 0], [16, 0]], portNames: ENDS, connectivity: THROUGH },
 
   ...VALVES,
   legacyActuator("valve-control", "Control valve, modulating", [IS("0414"), BC("P-002")], "diaphragm",
@@ -439,7 +464,7 @@ function placeBare(id, at, options) {
     }
   }
   return {
-    shapes: place(symbol.draw(drawOptions), at),
+    shapes: [...place(symbol.draw(drawOptions), at), ...(symbol.words?.(options, at) ?? [])],
     ports: symbol.ports.map((point) => placePoint(point, at).map(round)),
     portNames: symbol.portNames,
     connectivity: symbol.connectivity,
