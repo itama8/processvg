@@ -10,9 +10,11 @@ The crossover uses a radius of 4 and centerline clearance of 1.5 drawing units p
 
 The fitted reducers are schematic. Optional fitting placement metadata can include `diameterIn`, `diameterOut`, and `nominalUnits`. The eccentric entries export `flatSide` in local coordinates and placement also gives `drawingFlatSide`. The fitting geometry, four-way junction, and revised crossover geometry are proposed. See [source notes](sources.md).
 
+A specification break marks where the pipe class changes. `placeSymbol("spec-break", at, { classIn, classOut })` writes each class upright on its own side at any turn. Its slim arrows and hanging mark keep it apart from a closed valve, and the pipe is continuous through it. The pipe break, `line-break`, is something else: a length left out of the drawing. The hydraulic signal is for oil or water that works an actuator. The sensing line of a pressure-reducing valve only passes pressure on, so it keeps its own plain dashed line.
+
 ## Routed lines
 
-`routeLine(id, points)` accepts at least two distinct drawing-space vertices ordered downstream and skips consecutive duplicates. Process and electrical routes keep a continuous polyline, with electrical dashed 6/4 in both profiles. Data circles and paired pneumatic slashes use a nominal pitch of 16 drawing units. Flow arrows use a pitch of 64. The phase follows accumulated arc length from the start. Mark centers within 8 units of a vertex are skipped, or within 10 for flow arrows. Treat route vertices as equipment boundaries when supplying separate routed runs. If the pattern fits no marks, the longest eligible run gets one centered mark. If all runs are shorter than 16 units (20 for flow), use the connecting line alone. A data circle replaces a four-unit section of the line at its center.
+`routeLine(id, points)` accepts at least two distinct drawing-space vertices ordered downstream and skips consecutive duplicates. Process and electrical routes keep a continuous polyline, with electrical dashed 6/4 in both profiles. Data circles and paired pneumatic slashes use a nominal pitch of 16 drawing units. Hydraulic signals carry an L every 20 units, which reads upright whichever way the line runs. Flow arrows use a pitch of 64. The phase follows accumulated arc length from the start. Mark centers within 8 units of a vertex are skipped, or within 10 for flow arrows. Treat route vertices as equipment boundaries when supplying separate routed runs. If the pattern fits no marks, the longest eligible run gets one centered mark. If all runs are shorter than 16 units (20 for flow), use the connecting line alone. A data circle replaces a four-unit section of the line at its center.
 
 The inlet-works example shows standby process runs with a labeled 3/2 dash pattern as well as secondary screen ink.
 
@@ -23,6 +25,8 @@ The inlet-works example shows standby process runs with a labeled 3/2 dash patte
 Pass a text measurer that returns nonnegative `{ left, right, ascent, descent }` centered ink extents using the supplied 10 px, weight 400, sans-serif font. For example, use a Canvas 2D context with the font set to the supplied values and `textAlign = "center"`. Map `actualBoundingBoxLeft`, `actualBoundingBoxRight`, `actualBoundingBoxAscent` and `actualBoundingBoxDescent` to the four fields, clamping negative values to zero. The gallery records measured bounds for its fixture labels so building does not require a browser.
 
 The outline grows around upright labels after rotation. Full connectors include the sheet direction and an external service label when supplied. The external label sits above the outline when the port faces down and below it otherwise. Compact connectors retain the metadata and show the stream ID. The returned bounds include the external text and exclude stroke width. Long labels are never truncated. Allow the returned extents when setting drawing placement and canvas size.
+
+In a scene, write these as `links`, and check both ends across a set with `validateSheets`: see [scenes](scenes.md#more-than-one-sheet).
 
 ## Elevation annotations
 

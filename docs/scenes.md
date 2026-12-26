@@ -34,7 +34,7 @@ Larger examples are in [`examples/scenes/`](../examples/scenes/), and the galler
 [dosing](https://itama8.github.io/processvg/#/drawings/chemical-dosing) and
 [inlet works](https://itama8.github.io/processvg/#/drawings/inlet-works).
 
-See the [engineering references](scene-references.md) for the equipment choices, operating assumptions and omissions in all five examples.
+See the [engineering references](scene-references.md) for the equipment choices, operating assumptions and omissions in the examples.
 
 ## The parts of a scene
 
@@ -42,10 +42,12 @@ See the [engineering references](scene-references.md) for the equipment choices,
 |---|---|
 | `title` | Needed. The drawing's name, for screen readers and files. It is not drawn |
 | `desc` | What the drawing shows, for readers who do not see it. Written for you if you leave it out |
+| `sheet` | The number of this drawing, such as `"P-102"`. Needed when it has links |
 | `size` | `[width, height]` of the sheet. `[560, 440]` if you leave it out |
 | `symbols` | Symbols from the library, by a name you choose |
 | `units` | Plain boxes and circles, for tanks and process units |
 | `joints` | Dots where lines branch |
+| `links` | Flags where a line goes to another drawing, or comes from one |
 | `lines` | What joins what |
 | `notes` | Words of their own |
 | `tank` | A built tank in section or plan. A tank is a drawing by itself, with no other items |
@@ -94,13 +96,44 @@ name its port, and `[x, y]` makes the line pass a point.
 | `flow` | A process line with an arrow. The usual one |
 | `process` | A process line without an arrow |
 | `electric` | A signal. Chosen for you when a line joins an instrument |
-| `data`, `pneumatic` | Other signals |
+| `data` | A data link |
+| `pneumatic`, `hydraulic` | Instrument air, and oil or water that works an actuator. They go through valves: `["AIR", "SV1", "XV1"]` passes a solenoid valve and ends at the actuator |
 | `shaft` | A drive |
 
 `label` names the line, and `standby` draws it faint and dashed. A line that branches needs a joint, and a second line that
 starts there.
 
 `notes` are `{ "text", "next", "side", "gap" }`, or `{ "text", "at" }`. A note with neither goes to the foot of the sheet.
+
+## More than one sheet
+
+A link is a flag with the line's number and the other drawing's. It says `from` or `to`, never both, and has a place like any other
+item. `label` says where the line goes, and `turn` and `standby` work as they do for a symbol.
+
+```json
+{
+  "title": "Sludge pump",
+  "sheet": "P-301",
+  "links": {
+    "IN": { "from": "P-201", "line": "150-WAS-201", "label": "Clarifiers" },
+    "OUT": { "to": "P-302", "line": "100-WAS-301", "next": "P1.discharge", "label": "Thickening" }
+  },
+  "symbols": { "P1": { "id": "pump-pc", "next": "IN.out", "tag": "P-301" } },
+  "lines": [{ "path": ["IN", "P1", "OUT"] }]
+}
+```
+
+```js
+import { validateSheets } from "processvg";
+
+const { ok, errors, warnings } = validateSheets([p301, p302]); // each { sheet, path, message }
+```
+
+`validateSheets` checks each scene, and then that every line that leaves a drawing arrives on the other one with the same number. An
+end that is missing, a number that differs, a line that is there twice and two drawings with one number are errors. A link to a
+drawing that is not in the list is a warning, because its other end cannot be checked.
+
+[Sheet P-301](../examples/scenes/sludge-pumping.json) and [sheet P-302](../examples/scenes/sludge-thickening.json) are such a pair.
 
 ## Tanks
 
@@ -118,7 +151,7 @@ starts there.
 ## What is checked
 
 **Errors** stop the drawing: a word, symbol, item or port that does not exist (with the nearest name that does), a signal line on
-a process port, flow into a discharge or out of a suction, two lines on one port without a joint, items that wait for each other,
+a process port, flow into a discharge or out of a suction, a link without its line number, two lines on one port without a joint, items that wait for each other,
 and a drawing larger than its sheet.
 
 **Warnings** do not: a process port that nothing joins, items or lines on top of each other, a label with little room, and a

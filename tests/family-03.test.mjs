@@ -173,3 +173,20 @@ test("spring and command metadata remain independent of valve states and failure
   assert.equal(composeActuator(mount, { headId: "operator-gearbox" }).metadata.energySource, null);
   assert.equal(composeActuator(mount, { headId: "operator-diaphragm" }).metadata.energySource, null);
 });
+
+test("an upright head's stem stays two pixels clear of the equipment and of the head", () => {
+  const flat = { point: [0, 0], normal: [0, -1] };
+  for (const renderScale of [1, 0.65]) for (const s of [0.62, 1.25]) for (const clearance of [0, 2]) for (const q of [1, 2, 3]) {
+    for (const headId of ["operator-lever", "operator-float", "operator-motor", cylinder("pneumatic")]) {
+      const { stem, anchors, bounds } = composeActuator({ ...flat, clearance }, { headId, headOrientation: "upright", stemLength: 0 }, { q, s }, { renderScale });
+      const out = ([x, y]) => (x * anchors.mount.normal[0] + y * anchors.mount.normal[1] - clearance * s) * renderScale, note = `${headId} ${q} ${s} ${renderScale}`;
+      assert.ok(out(stem[1]) > 1.97, note);
+      // Under the equipment the way back passes between it and the head.
+      const extent = byId[headId].operator.extent;
+      if (q === 2) assert.ok(out([0, anchors.head.point[1] + extent[1] * s]) - out(stem[1]) > 1.97, note);
+      assert.ok(Object.values(bounds).every(Number.isFinite));
+    }
+  }
+  const plain = composeActuator(flat, { headId: cylinder("pneumatic"), stemLength: 0 });
+  assert.deepEqual(plain.anchors.mount, plain.anchors.head, "a head that follows its mount still sits flush");
+});

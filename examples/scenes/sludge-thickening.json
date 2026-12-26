@@ -1,0 +1,31 @@
+{
+  "title": "Waste sludge thickening, sheet P-302",
+  "sheet": "P-302",
+  "links": {
+    "IN": {"from": "P-301", "line": "100-WAS-301", "label": "Waste sludge pump"},
+    "AIR": {"from": "P-501", "line": "25-IA-501", "next": "SV.in", "gap": 44, "label": "Instrument air"},
+    "LIQ": {"to": "P-101", "line": "150-CEN-302", "next": "CF.liquid", "gap": 40, "label": "Inlet works"},
+    "TS": {"to": "P-401", "line": "100-TS-303", "next": "CF.solids", "gap": 40, "label": "Thickened sludge tank"}
+  },
+  "symbols": {
+    "XV": {"id": "valve-pinch", "next": "IN.out", "gap": 76, "tag": "XV-1", "options": {"actuator": {"type": "pneumatic-cylinder", "modifiers": ["modifier-spring-return"]}, "failPosition": "closed", "failEvent": "loss of air"}},
+    "SV": {"id": "valve-3way", "next": "XV", "gap": [-60, -110], "tag": "SV-1", "labelAt": "right", "options": {"actuator": {"type": "solenoid", "stemLength": 18}}},
+    "VENT": {"id": "outflow", "next": "SV.branch", "gap": 22, "turn": 90, "label": "Exhaust", "labelAt": "right"},
+    "XC": {"id": "inst-plc", "next": "SV.signal", "gap": 26, "side": "above", "tag": "XC-2", "label": "Feed permit", "labelAt": "right"}
+  },
+  "units": {
+    "CF": {"next": "XV.out", "gap": 80, "width": 84, "height": 100, "label": ["Centrifuge", "CF-301"], "ports": {"liquid": ["right", 0.15], "solids": ["right", 0.85]}}
+  },
+  "lines": [
+    {"path": ["IN", "XV", "CF.left"]},
+    {"path": ["CF.liquid", "LIQ"]},
+    {"path": ["CF.solids", "TS"]},
+    {"path": ["AIR", "SV", "XV"], "type": "pneumatic"},
+    {"path": ["SV.branch", "VENT"], "type": "pneumatic"},
+    {"path": ["XC", "SV"]}
+  ],
+  "notes": [
+    {"text": "XC-2 opens SV-1, which sends air to XV-1. Without the signal SV-1 exhausts the air and the spring closes XV-1."}
+  ],
+  "desc": "Waste sludge arrives from sheet P-301 through an air-operated pinch valve that fails closed, and enters a centrifuge. Centrate returns to the inlet works and thickened sludge goes to its tank. A solenoid valve directs instrument air to the pinch valve."
+}

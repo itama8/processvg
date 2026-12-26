@@ -14,6 +14,8 @@ const DRAWINGS = [
   { id: "raw-sewage-pumping", name: "Raw sewage pumping", file: "examples/scenes/raw-sewage-pumping.json", about: "Wet-well level controls a duty and standby pair of dry-installed pumps." },
   { id: "aeration-control", name: "Aeration control", file: "examples/scenes/aeration-control.json", about: "Dissolved oxygen in the tank sets the speed of the duty blower." },
   { id: "chemical-dosing", name: "Coagulant dosing", file: "examples/scenes/chemical-dosing.json", about: "A dosing pump with its relief valve and dampener, joined to a raw water main." },
+  { id: "sludge-pumping", name: "Sludge pumping, sheet P-301", file: "examples/scenes/sludge-pumping.json", about: "A line arrives from one sheet and leaves for the next. The pipe changes class on the way." },
+  { id: "sludge-thickening", name: "Sludge thickening, sheet P-302", file: "examples/scenes/sludge-thickening.json", about: "The sheet that follows. A solenoid valve sends instrument air to a pinch valve that fails closed." },
   { id: "inlet-works", name: "Inlet works as a scene", file: "examples/scenes/inlet-works.json", about: "Two mechanical fine screens, a manual standby and two manually cleaned grit channels." },
 ];
 

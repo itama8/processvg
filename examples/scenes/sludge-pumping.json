@@ -1,0 +1,30 @@
+{
+  "title": "Waste sludge pumping, sheet P-301",
+  "sheet": "P-301",
+  "links": {
+    "IN": {"from": "P-201", "line": "150-WAS-201", "label": "Secondary clarifiers"},
+    "OUT": {"to": "P-302", "line": "100-WAS-301", "next": "SB.out", "gap": 34, "label": "Thickening centrifuge"}
+  },
+  "symbols": {
+    "V1": {"id": "valve-knife", "next": "IN.out", "gap": 30, "tag": "V-301"},
+    "P1": {"id": "pump-pc", "next": "V1.out", "gap": 30, "tag": "P-301"},
+    "DS": {"id": "fe-diaphragm-seal", "next": "J1", "side": "above", "gap": 16, "port": "process"},
+    "PSH": {"id": "inst-field", "next": "DS.instrument", "gap": 0, "side": "above", "port": "bottom", "tag": "PSH-1"},
+    "XC": {"id": "inst-plc", "next": "PSH.left", "gap": 46, "tag": "XC-1", "label": "Pump trip"},
+    "NRV1": {"id": "valve-check", "next": "J1", "gap": 26},
+    "V2": {"id": "valve-knife", "next": "NRV1.out", "gap": 26, "tag": "V-302"},
+    "SB": {"id": "spec-break", "next": "V2.out", "gap": 24, "options": {"classIn": "DI", "classOut": "SS316"}}
+  },
+  "joints": {
+    "J1": {"next": "P1.discharge", "gap": 30}
+  },
+  "lines": [
+    {"path": ["IN", "V1", "P1", "J1", "NRV1", "V2", "SB", "OUT"]},
+    {"path": ["J1", "DS.process"], "type": "process"},
+    {"path": ["PSH", "XC"]}
+  ],
+  "notes": [
+    {"text": "PSH-1 stops P-301 on high discharge pressure. The pipe changes from ductile iron to stainless steel after V-302."}
+  ],
+  "desc": "Waste activated sludge arrives from sheet P-201, passes an isolation valve, a progressing cavity pump, a check valve and a second isolation valve, and leaves for sheet P-302. A high pressure switch trips the pump."
+}

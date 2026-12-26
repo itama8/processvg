@@ -77,7 +77,7 @@ So the inline mode is:
 |---|---|---|
 | 1 | One port vocabulary | **Done.** `placed.port(name)`, `placed.connections` and `connections` in the catalogue use the same words for every symbol. See `docs/ports.md`. Tanks (Family 09) keep `port.id`, named by what flows through. |
 | 2 | `inline` render profile | **Done.** `profile: "inline"` in `render` and `svgDoc`. Knockout mask IDs are scoped per drawing. See "Plotter alignment". |
-| 3 | Scenes | **Done.** `src/scene.mjs` and `src/route.mjs`, pure, with no DOM and no fs. Off-sheet connectors are not in scenes yet. There is no JSON Schema: `validateScene` is the one description of what is allowed. |
+| 3 | Scenes | **Done.** `src/scene.mjs` and `src/route.mjs`, pure, with no DOM and no fs. Off-sheet connectors are `links`, and `validateSheets` checks them across a set. There is no JSON Schema: `validateScene` is the one description of what is allowed. |
 | 4 | Inline snippet builder and parity tests | Size budget a few KB per drawing. |
 | 5 | `skills/processvg/SKILL.md`, `agents/openai.yaml` | Generated from the catalogue. Covers how to write a scene, paste the snippet, wire sliders to scene parameters, and verify. |
 | 6 | A/B trial | In separate fresh chats, with the same brief: (A) repo only, (B) repo and skill. Record the model, commit, transcript, SVG and checker output. Repeat the trial. |
