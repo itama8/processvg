@@ -55,6 +55,38 @@ npm install github:itama8/processvg
 
 Everything in the public API is exported from [`src/index.mjs`](src/index.mjs).
 
+### Describe a drawing and let the library lay it out
+
+A scene is a drawing written as JSON. Name the items, say what each one is next to and what joins what. The library finds the places, routes the lines, checks the joints and draws it:
+
+```json
+{
+  "title": "Raw sewage pump",
+  "symbols": {
+    "IN": { "id": "inflow", "label": "From wet well" },
+    "P1": { "id": "pump-centrifugal", "next": "IN.out", "tag": "P-101" },
+    "NRV1": { "id": "valve-check", "next": "P1.discharge" },
+    "V1": { "id": "valve-gate", "next": "NRV1.out", "gap": 24 },
+    "OUT": { "id": "outflow", "next": "V1.out", "label": "To inlet works" }
+  },
+  "lines": [{ "path": ["IN", "P1", "NRV1", "V1", "OUT"] }]
+}
+```
+
+```js
+import { renderScene } from "processvg";
+
+const { svg, warnings } = renderScene(scene);
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/scene-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/scene-light.svg">
+  <img alt="The drawing made from the scene: an arrow from the wet well, pump P-101, a check valve, a gate valve and an arrow to the inlet works" src="docs/images/scene-light.svg" width="1000">
+</picture>
+
+A mistake is named with its place and a fix, such as `P1 has no port "dischrge". Did you mean "discharge"?` The format is in [`docs/scenes.md`](docs/scenes.md), and you can [change a larger scene in the gallery](https://itama8.github.io/processvg/#/drawings/aeration-control) and watch the drawing follow.
+
 ### Render a single symbol
 
 ```js
@@ -138,6 +170,8 @@ processvg is a library of drawings, not a design tool. Nothing here is for const
 Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verification steps. Never hand-write symbol geometry or invent symbol IDs; look up IDs, ports and sources in:
 
 - [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 149 P&ID symbols and 24 structure records
+- [`docs/scenes.md`](docs/scenes.md) — how to describe a P&ID as JSON, which is the easiest way for an agent to draw one
+- [Engineering references](docs/scene-references.md) — why the examples use these arrangements and what they leave out
 - [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 6 machines and 12 built structures, with parts, sizes and file paths
 
 See [`docs/agents.md`](docs/agents.md) for the inline render profile, Plotter role mapping and check exceptions.

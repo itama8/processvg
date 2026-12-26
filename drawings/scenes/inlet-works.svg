@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="fine-screening-duty-and-standby-title" aria-describedby="fine-screening-duty-and-standby-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fine-screening-duty-and-standby-title">Fine screening, duty and standby</title>
+<desc id="fine-screening-duty-and-standby-desc">Coarse-screened sewage arrives through a full pipe. Two mechanical fine screens and a gated manual standby feed two manually cleaned grit channels. Differential level measurement is shown on the first screen.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M79 253 L89 253" />
+<path d="M117 253 L127 253" />
+<path d="M171 253 L182 253" />
+<path d="M182 253 L182 179 L197 179" />
+<path d="M202 179 L212 179" />
+<path d="M322 179 L332 179" />
+<path d="M337 179 L352 179 L352 217" />
+<path d="M182 253 L182 327 L197 327" />
+<path d="M202 327 L212 327" />
+<path d="M322 327 L332 327" />
+<path d="M337 327 L352 327 L352 289" />
+<path d="M352 253 L352 217" />
+<path d="M352 217 L371 217" />
+<path d="M376 217 L390 217" />
+<path d="M450 217 L464 217" />
+<path d="M469 217 L488 217 L488 253" />
+<path d="M352 253 L352 289" />
+<path d="M352 289 L371 289" />
+<path d="M376 289 L390 289" />
+<path d="M450 289 L464 289" />
+<path d="M469 289 L488 289 L488 253" />
+<path d="M488 253 L498 253" />
+<path d="M178 219 L182 213 L186 219" />
+<path d="M186 287 L182 293 L178 287" />
+<path d="M348 238 L352 232 L356 238" />
+<path d="M356 268 L352 274 L348 268" />
+<path d="M43 248 L55 248 L55 244 L65 253 L55 262 L55 258 L43 258 Z" />
+<path d="M65 253 L79 253" />
+<path d="M89 253 L96 253 M110 253 L117 253" />
+<path d="M96 246 L110 246 L110 260 L96 260 Z" />
+<circle cx="103" cy="200" r="16" />
+<path d="M197 169 L202 169 L202 189 L197 189 Z" />
+<path d="M197 189 L202 169" />
+<path d="M332 169 L337 169 L337 189 L332 189 Z" />
+<path d="M332 189 L337 169" />
+<path d="M197 317 L202 317 L202 337 L197 337 Z" />
+<path d="M197 337 L202 317" />
+<path d="M332 317 L337 317 L337 337 L332 337 Z" />
+<path d="M332 337 L337 317" />
+<path d="M230 152 L238 152 L238 162 L230 162 Z" />
+<circle cx="234" cy="116" r="16" />
+<path d="M290.5 152 L298.5 152 L298.5 162 L290.5 162 Z" />
+<circle cx="294.5" cy="116" r="16" />
+<path d="M340.5 100 L372.5 100 L372.5 132 L340.5 132 Z" />
+<circle cx="356.5" cy="116" r="16" />
+<path d="M340.5 116 L372.5 116" stroke-linecap="butt" />
+<path d="M498 253 L510 253" />
+<path d="M510 248 L522 248 L522 244 L532 253 L522 262 L522 258 L510 258 Z" />
+<path d="M371 207 L376 207 L376 227 L371 227 Z" />
+<path d="M371 227 L376 207" />
+<path d="M464 207 L469 207 L469 227 L464 227 Z" />
+<path d="M464 227 L469 207" />
+<path d="M371 279 L376 279 L376 299 L371 299 Z" />
+<path d="M371 299 L376 279" />
+<path d="M464 279 L469 279 L469 299 L464 299 Z" />
+<path d="M464 299 L469 279" />
+<path d="M127 231 H171 V275 H127 Z" />
+<path d="M212 170 H322 V188 H212 Z" />
+<path d="M212 318 H322 V336 H212 Z" />
+<path d="M390 200 H450 V234 H390 Z" />
+<path d="M390 272 H450 V306 H390 Z" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M182 253 L197 253" stroke-dasharray="3 2" />
+<path d="M202 253 L212 253" stroke-dasharray="3 2" />
+<path d="M322 253 L332 253" stroke-dasharray="3 2" />
+<path d="M337 253 L352 253" stroke-dasharray="3 2" />
+<path d="M197 243 L202 243 L202 263 L197 263 Z" />
+<path d="M197 263 L202 243" />
+<path d="M332 243 L337 243 L337 263 L332 263 Z" />
+<path d="M332 263 L337 243" />
+<path d="M229 166 A7 7 0 0 0 239 166 M227 170 A10 10 0 0 0 241 170" />
+<path d="M289.5 166 A7 7 0 0 0 299.5 166 M287.5 170 A10 10 0 0 0 301.5 170" />
+<path d="M212 244 H322 V262 H212 Z" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="6 4" stroke-linecap="butt">
+<path d="M103 246 L103 216" stroke-dasharray="6 4" />
+<path d="M234 152 L234 132" stroke-dasharray="6 4" />
+<path d="M294.5 152 L294.5 132" stroke-dasharray="6 4" />
+<path d="M310.5 116 L340.5 116" stroke-dasharray="6 4" />
+<path d="M234 100 L234 90 L356.5 90 L356.5 100" stroke-dasharray="6 4" />
+</g>
+<g fill="currentColor">
+<circle cx="182" cy="253" r="2" fill="currentColor" stroke="none" />
+<circle cx="352" cy="253" r="2" fill="currentColor" stroke="none" />
+<circle cx="352" cy="217" r="2" fill="currentColor" stroke="none" />
+<circle cx="352" cy="289" r="2" fill="currentColor" stroke="none" />
+<circle cx="488" cy="253" r="2" fill="currentColor" stroke="none" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="103" y="256.6" text-anchor="middle">M</text>
+<text x="199.5" y="278" text-anchor="middle">NC</text>
+<text x="334.5" y="278" text-anchor="middle">NC</text>
+<text x="149" y="256.6" text-anchor="middle">Stilling</text>
+<text x="267" y="256.6" text-anchor="middle">Manual standby</text>
+<text x="267" y="182.6" text-anchor="middle">Fine screen 1</text>
+<text x="267" y="330.6" text-anchor="middle">Fine screen 2</text>
+<text x="420" y="214.1" text-anchor="middle">Grit 1</text>
+<text x="420" y="286.1" text-anchor="middle">Grit 2</text>
+<text x="61" y="276" text-anchor="middle">After coarse</text>
+<text x="515" y="276" text-anchor="middle">To SBR</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="420" y="227.1" text-anchor="middle">Manual</text>
+<text x="420" y="299.1" text-anchor="middle">Manual</text>
+<text x="61" y="289" text-anchor="middle">screening</text>
+<text x="280" y="424" text-anchor="middle">Full pipe at FIT-1 · Dashed channel = standby · DLT-1 measures the difference between levels</text>
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="FIT" aria-description="FIT-1" transform="translate(97.45375 196.7) scale(0.00375)"><title>FIT</title><path transform="translate(0 0)" d="M173 0V-1440H995V-1276H355V-802H985V-636H355V0Z" /><path transform="translate(1135 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1659 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(101.53 208.7) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LIT" aria-description="LIT-1" transform="translate(228.55875 112.7) scale(0.00375)"><title>LIT</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1603 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(232.53 124.7) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LIT" aria-description="LIT-2" transform="translate(289.05875 112.7) scale(0.00375)"><title>LIT</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1603 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="2" transform="translate(292.338125 124.74875) scale(0.00375)"><title>2</title><path transform="translate(0 0)" d="M99 0V-158L672 -707Q762 -793 804.0 -875.0Q846 -957 846 -1020Q846 -1103 811.0 -1166.0Q776 -1229 714.0 -1264.5Q652 -1300 572 -1300Q454 -1300 370.0 -1216.0Q286 -1132 286 -968H100Q100 -1115 160.5 -1227.5Q221 -1340 328.0 -1403.0Q435 -1466 576 -1466Q685 -1466 770.0 -1429.0Q855 -1392 914.5 -1330.0Q974 -1268 1005.0 -1191.0Q1036 -1114 1036 -1034Q1036 -950 993.5 -851.0Q951 -752 847 -647L540 -339Q489 -288 435.5 -241.0Q382 -194 339 -164V-158L1054 -162L1052 0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="DLT" aria-description="DLT-1" transform="translate(349.27 112.7) scale(0.00375)"><title>DLT</title><path transform="translate(0 0)" d="M173 0V-1440H609Q835 -1440 1010.5 -1353.5Q1186 -1267 1286.5 -1105.5Q1387 -944 1387 -718Q1387 -494 1286.5 -333.0Q1186 -172 1010.5 -86.0Q835 0 609 0ZM351 -164H613Q788 -164 921.5 -228.5Q1055 -293 1130.0 -416.5Q1205 -540 1205 -718Q1205 -897 1130.0 -1021.5Q1055 -1146 921.5 -1211.0Q788 -1276 613 -1276H351Z" /><path transform="translate(1478 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(2557 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(355.03 124.7) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+</g>
+</svg>

@@ -7,7 +7,7 @@ EXCEPTIONS, each for a stated reason and a stated scope. Every waived message is
 `excepted`, so nothing disappears silently. See docs/agents.md, "Checking".
 
 Usage: python3 scripts/check.py [--compact] [file.svg ...]
-With no files, checks every committed drawing (drawings/*.svg, drawings/symbols/*.svg, drawings/assets/**/*.svg).
+With no files, checks every committed drawing (drawings/*.svg, drawings/symbols/*.svg, drawings/scenes/*.svg, drawings/assets/**/*.svg).
 """
 
 import argparse
@@ -89,7 +89,7 @@ def main():
     parser.add_argument("input", type=Path, nargs="*")
     parser.add_argument("--compact", action="store_true", help="Check a compact version (Plotter's --compact).")
     args = parser.parse_args()
-    inputs = args.input or sorted([*ROOT.glob("drawings/*.svg"), *ROOT.glob("drawings/symbols/*.svg"), *ROOT.glob("drawings/assets/**/*.svg")])
+    inputs = args.input or sorted([*ROOT.glob("drawings/*.svg"), *ROOT.glob("drawings/symbols/*.svg"), *ROOT.glob("drawings/scenes/*.svg"), *ROOT.glob("drawings/assets/**/*.svg")])
     failed = False
     for path in inputs:
         shown = path.relative_to(ROOT) if path.is_absolute() and path.is_relative_to(ROOT) else path

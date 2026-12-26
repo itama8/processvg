@@ -6,8 +6,9 @@
   "type": "module",
   "description": "SVG library for process engineers: P&ID symbols, machines and treatment structures, ready to use or to compose into drawings.",
   "scripts": {
-    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs && npm run build:assets && node scripts/build-readme-images.mjs",
+    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs && npm run build:assets && npm run build:scenes && node scripts/build-readme-images.mjs",
     "build:assets": "node scripts/build-assets.mjs",
+    "build:scenes": "node scripts/build-scenes.mjs",
     "gallery": "python3 -m http.server 8000 --bind 127.0.0.1",
     "build:gifs": "node scripts/build-readme-gifs.mjs",
     "review": "node scripts/build-review.mjs",
@@ -34,6 +35,7 @@
     "drawings/symbols/catalogue.json",
     "drawings/symbols/svg",
     "drawings/assets",
+    "examples/scenes",
     "vendor/plotter/assets/foundation",
     "vendor/plotter/LICENSE",
     "vendor/plotter/NOTICE.md",

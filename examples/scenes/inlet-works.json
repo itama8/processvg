@@ -1,0 +1,56 @@
+{
+  "title": "Fine screening, duty and standby",
+  "symbols": {
+    "IN": {"id": "inflow", "label": ["After coarse", "screening"]},
+    "FE1": {"id": "fe-mag", "next": "IN.out", "gap": 10},
+    "FIT1": {"id": "inst-field", "next": "FE1.instrument", "gap": 30, "tag": "FIT-1"},
+    "G1": {"id": "gate-slide", "next": "S1.left", "gap": 10},
+    "G2": {"id": "gate-slide", "next": "S1.right", "gap": 10},
+    "G3": {"id": "gate-slide", "next": "M1.left", "gap": 10, "closed": true, "standby": true},
+    "G4": {"id": "gate-slide", "next": "M1.right", "gap": 10, "closed": true, "standby": true},
+    "G5": {"id": "gate-slide", "next": "S2.left", "gap": 10},
+    "G6": {"id": "gate-slide", "next": "S2.right", "gap": 10},
+    "LE1": {"id": "fe-ultrasonic", "next": "S1.up", "gap": 18, "port": "instrument"},
+    "LIT1": {"id": "inst-field", "next": "LE1.instrument", "gap": 20, "tag": "LIT-1"},
+    "LE2": {"id": "fe-ultrasonic", "next": "S1.down", "gap": 18, "port": "instrument"},
+    "LIT2": {"id": "inst-field", "next": "LE2.instrument", "gap": 20, "tag": "LIT-2"},
+    "DLT1": {"id": "inst-scada", "next": "LIT2.right", "gap": 30, "tag": "DLT-1"},
+    "OUT": {"id": "outflow", "next": "J5", "gap": 10, "label": "To SBR"},
+    "GI1": {"id": "gate-slide", "next": "GC1.left", "gap": 14},
+    "GO1": {"id": "gate-slide", "next": "GC1.right", "gap": 14},
+    "GI2": {"id": "gate-slide", "next": "GC2.left", "gap": 14},
+    "GO2": {"id": "gate-slide", "next": "GC2.right", "gap": 14}
+  },
+  "units": {
+    "ST": {"next": "FE1.out", "gap": 10, "label": "Stilling"},
+    "M1": {"next": "J1", "gap": 30, "width": 110, "height": 18, "label": "Manual standby", "standby": true},
+    "S1": {"next": "M1", "side": "above", "gap": 56, "width": 110, "height": 18, "label": "Fine screen 1", "ports": {"up": ["top", 0.2], "down": ["top", 0.75]}},
+    "S2": {"next": "M1", "side": "below", "gap": 56, "width": 110, "height": 18, "label": "Fine screen 2"},
+    "GC1": {"next": "J3", "gap": 38, "width": 60, "height": 34, "label": ["Grit 1", "Manual"]},
+    "GC2": {"next": "J4", "gap": 38, "width": 60, "height": 34, "label": ["Grit 2", "Manual"]}
+  },
+  "joints": {
+    "J1": {"next": "ST.out", "gap": 11},
+    "J2": {"next": "M1.right", "gap": 30},
+    "J3": {"next": "J2", "side": "above", "gap": 36},
+    "J4": {"next": "J2", "side": "below", "gap": 36},
+    "J5": {"next": "J2", "gap": 136}
+  },
+  "lines": [
+    {"path": ["IN", "FE1", "ST", "J1"]},
+    {"path": ["J1", "G1", "S1", "G2", "J3"]},
+    {"path": ["J1", "G3", "M1", "G4", "J2"], "standby": true},
+    {"path": ["J1", "G5", "S2", "G6", "J4"]},
+    {"path": ["J2", "J3", "GI1", "GC1", "GO1", "J5"]},
+    {"path": ["J2", "J4", "GI2", "GC2", "GO2", "J5"]},
+    {"path": ["J5", "OUT"]},
+    {"path": ["FE1", "FIT1"]},
+    {"path": ["LE1", "LIT1"]},
+    {"path": ["LE2", "LIT2", "DLT1"]},
+    {"path": ["LIT1.top", "DLT1.top"]}
+  ],
+  "notes": [
+    {"text": "Full pipe at FIT-1 · Dashed channel = standby · DLT-1 measures the difference between levels"}
+  ],
+  "desc": "Coarse-screened sewage arrives through a full pipe. Two mechanical fine screens and a gated manual standby feed two manually cleaned grit channels. Differential level measurement is shown on the first screen."
+}

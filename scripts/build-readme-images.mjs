@@ -1,7 +1,7 @@
 // The pictures in the README, in a light and a dark version for GitHub's two themes. They are drawings from the library,
 // set side by side in one file because GitHub shows a README's SVG as an image, without the page's fonts or colours.
 import { readFileSync, writeFileSync } from "node:fs";
-import { SYMBOLS, assetDrawings, createStructureModel, symbolSvg } from "../src/index.mjs";
+import { SYMBOLS, assetDrawings, createStructureModel, renderScene, symbolSvg } from "../src/index.mjs";
 import { INK, OUT, inset, picture, words } from "./readme-picture.mjs";
 
 const save = (name, title, width, height, parts) => {
@@ -37,4 +37,7 @@ save("structures", "Six treatment structures in section", 1200, 640, built.flatM
 }));
 
 save("inlet-works", "Inlet works P&ID", 1120, 740, [inset(readFileSync(new URL("../drawings/inlet-works-pid.svg", import.meta.url), "utf8"), [0, 0, 1120, 740], "-32 38 560 370")]);
+// The scene is read from the README itself, so the picture is always of what is written there.
+const written = JSON.parse(readFileSync(new URL("../README.md", import.meta.url), "utf8").match(/```json\n([\s\S]*?)```/)[1]);
+save("scene", written.title, 1000, 200, [inset(renderScene(written).svg, [0, 0, 1000, 200], "90 170 380 76")]);
 console.log("README pictures in docs/images");

@@ -1,5 +1,5 @@
 // The gallery: everything in the library, drawn in the browser by the library itself. No build and no dependencies.
-import { CONSTRUCTION_DEFAULTS, EQUIPMENT, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, symbolOptions, symbolSvg } from "../src/index.mjs";
+import { CONSTRUCTION_DEFAULTS, EQUIPMENT, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, renderScene, symbolOptions, symbolSvg } from "../src/index.mjs";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const main = $("#main"), search = $("#search"), REPO = "https://github.com/itama8/processvg/blob/main/";
@@ -11,6 +11,10 @@ const first = (kind) => isRound(kind) ? { lengthM: 9, widthM: 9 } : {};
 const DRAWINGS = [
   { id: "inlet-works-pid", name: "Inlet works P&ID", file: "drawings/inlet-works-pid.svg", code: "examples/inlet-works-pid.mjs", about: "Screens, grit removal and their instruments, composed from the symbols." },
   { id: "sbr-basin-section", name: "SBR basin section", file: "drawings/sbr-basin-section.svg", code: "examples/drawings.py", about: "One basin with its levels, diffusers and decanter." },
+  { id: "raw-sewage-pumping", name: "Raw sewage pumping", file: "examples/scenes/raw-sewage-pumping.json", about: "Wet-well level controls a duty and standby pair of dry-installed pumps." },
+  { id: "aeration-control", name: "Aeration control", file: "examples/scenes/aeration-control.json", about: "Dissolved oxygen in the tank sets the speed of the duty blower." },
+  { id: "chemical-dosing", name: "Coagulant dosing", file: "examples/scenes/chemical-dosing.json", about: "A dosing pump with its relief valve and dampener, joined to a raw water main." },
+  { id: "inlet-works", name: "Inlet works as a scene", file: "examples/scenes/inlet-works.json", about: "Two mechanical fine screens, a manual standby and two manually cleaned grit channels." },
 ];
 
 /** An SVG for this page: its ink comes from the page, and its IDs are its own even when it is shown twice. */
@@ -66,11 +70,12 @@ const near = new IntersectionObserver((entries) => {
   for (const { isIntersecting, target } of entries) if (isIntersecting) {
     near.unobserve(target);
     const item = items.find(({ id }) => id === target.dataset.item);
-    if (item.drawing) load(item.drawing).then((svg) => { if (target.isConnected) { target.innerHTML = quietly(fitted(here(svg))); fit(target); } }, () => {});
+    if (item.drawing) load(item.drawing).then(drawingOf).then((svg) => { if (target.isConnected) { target.innerHTML = quietly(fitted(here(svg))); fit(target); } }, () => {});
     else { target.innerHTML = picture(item); fit(target); }
   }
 }, { rootMargin: "500px" });
-const files = new Map();
+const isScene = (id) => DRAWINGS.find((one) => one.id === id).file.endsWith(".json");
+const files = new Map(), drawingOf = (text) => text.trimStart().startsWith("{") ? renderScene(JSON.parse(text)).svg : text;
 /** The text of a finished drawing. One that did not arrive is asked for again the next time. */
 function load(id) {
   if (!files.has(id)) files.set(id, fetch(DRAWINGS.find((one) => one.id === id).file).then((answer) => { if (!answer.ok) throw new Error(answer.statusText); return answer.text(); }).catch((error) => { files.delete(id); throw error; }));
@@ -310,6 +315,7 @@ ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))
 // ---- One finished drawing
 
 function drawingPage(id) {
+  if (isScene(id)) return scenePage(id);
   const { name, about, file, code: from } = DRAWINGS.find((one) => one.id === id);
   page(name, about, figure("drawing", "Drawing"), `<section><h2>About</h2><dl class="facts"><dt>File</dt><dd><a href="${REPO + file}">${file}</a></dd><dt>Code</dt><dd><a href="${REPO + from}">${from}</a></dd></dl></section>`);
   const art = $(".art", main);
@@ -318,6 +324,42 @@ function drawingPage(id) {
     art.innerHTML = here(svg);
     tools("drawing", id, ({ profile }) => profile ? svg.replace(/@media\s*\(prefers-color-scheme:\s*dark\)\s*\{(?:[^{}]|\{[^{}]*\})*\}/g, "") : svg);
   }, () => { art.textContent = "The drawing did not load. Open the file instead, or try again."; });
+}
+
+// ---- One scene, which can be written over
+
+function scenePage(id) {
+  const { name, about, file } = DRAWINGS.find((one) => one.id === id);
+  page(name, `${about} Change the text and the drawing follows.`, `${figure("drawing", "Drawing")}<div id="problems" role="status"></div>`,
+    `<section><h2><label for="scene">Scene</label></h2><textarea id="scene" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button type="button" id="copyscene">Copy scene</button><button type="button" id="reset">Start again</button></div></section>`,
+    `${codeBlock}<section><h2>How to write one</h2><p class="quiet">Name each item, and say what it is next to. The library finds the places and the routes. <a href="${REPO}docs/scenes.md">The words of a scene</a>. <a href="${REPO}docs/scene-references.md#${id}">Engineering references for the original example</a>. <a href="${REPO + file}">${file}</a></p></section>`);
+  const art = $(".art", main), text = $("#scene"), problems = $("#problems");
+  let good, soon;
+  const update = () => {
+    let errors = [], warnings = [];
+    try {
+      const scene = JSON.parse(text.value), made = renderScene(scene);
+      good = scene; warnings = made.warnings;
+      art.innerHTML = fitted(here(made.svg));
+      fit(main, 8, true);
+    } catch (error) { errors = error.errors ?? [{ path: "", message: error instanceof SyntaxError ? `This is not JSON yet: ${error.message}` : error.message }]; warnings = error.warnings ?? []; }
+    const lines = [...errors, ...warnings].map(({ path, message }) => `<li>${path ? `<code>${esc(path)}</code> ` : ""}${esc(message)}</li>`).join("");
+    problems.innerHTML = lines && `<p>${errors.length ? "Not drawn yet. The last drawing is still shown." : "Drawn. Look at this:"}</p><ul>${lines}</ul>`;
+  };
+  tools("drawing", id, (options) => renderScene(good, options).svg);
+  code(`import { renderScene } from "processvg";
+import { readFileSync } from "node:fs";
+
+const scene = JSON.parse(readFileSync("scene.json", "utf8"));
+const { svg, warnings } = renderScene(scene);`);
+  load(id).then((first) => {
+    if (!text.isConnected) return;
+    text.value = first;
+    update();
+    text.oninput = () => { clearTimeout(soon); soon = setTimeout(() => { if (text.isConnected) update(); }, 150); };
+    $("#copyscene").onclick = () => copy(text.value, "Scene");
+    $("#reset").onclick = () => { text.value = first; update(); };
+  }, () => { art.textContent = "The scene did not load. Open the file instead, or try again."; });
 }
 
 // ---- Getting about

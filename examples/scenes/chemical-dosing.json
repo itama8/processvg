@@ -1,0 +1,39 @@
+{
+  "title": "Ferric chloride dosing, one train",
+  "units": {
+    "TK1": {"width": 60, "height": 70, "label": ["Ferric", "chloride"], "ports": {"outlet": ["right", 0.8], "return": ["top", 0.84]}},
+    "CAL": {"next": "VC.in", "gap": 22, "width": 70, "height": 40, "label": ["Calibration", "column"]}
+  },
+  "symbols": {
+    "LT1": {"id": "fe-level-radar", "next": "TK1.top", "gap": 0, "port": "instrument", "turn": 0},
+    "LIT1": {"id": "inst-field", "next": "LT1.instrument", "gap": 30, "tag": "LIT-1"},
+    "V1": {"id": "valve-ball", "next": "TK1.outlet", "gap": 16},
+    "STR1": {"id": "accessory-suction-strainer", "next": "V1.out", "gap": 14},
+    "P1": {"id": "pump-diaphragm", "next": "JC", "gap": 24, "tag": "P-301"},
+    "PD1": {"id": "accessory-pulsation-dampener", "next": "J1", "side": "above", "gap": 20},
+    "PRV1": {"id": "valve-relief", "next": "J2", "side": "above", "gap": 100, "port": "in", "tag": "PRV-1"},
+    "NRV1": {"id": "valve-check", "next": "J3", "gap": 24, "side": "above", "port": "out", "label": "Injection"},
+    "MX1": {"id": "mixer-static", "next": "J3", "gap": 20},
+    "RAW": {"id": "inflow", "next": "J3", "side": "left", "gap": 70, "label": "Raw water"},
+    "OUT": {"id": "outflow", "next": "MX1.out", "gap": 16, "label": "To flocculation"},
+    "VC": {"id": "valve-ball", "next": "JC", "gap": 30, "side": "above", "port": "out", "closed": true}
+  },
+  "joints": {
+    "J1": {"next": "P1.discharge", "gap": 24},
+    "J2": {"next": "J1", "gap": 34},
+    "J3": {"next": "J2", "gap": [54, 92]},
+    "JC": {"next": "STR1.out", "gap": 24}
+  },
+  "lines": [
+    {"path": ["TK1.outlet", "V1", "STR1", "JC", "P1", "J1", "J2", "NRV1", "J3"]},
+    {"path": ["J1", "PD1.branch"], "type": "process"},
+    {"path": ["J2", "PRV1", "TK1.return"], "label": "Relief return"},
+    {"path": ["RAW", "J3", "MX1", "OUT"]},
+    {"path": ["LT1", "LIT1"]},
+    {"path": ["CAL.bottom", "VC", "JC"], "type": "process"}
+  ],
+  "desc": "A diaphragm metering pump feeds a pressurised raw water main through an injection check valve before static mixing. The isolated calibration column is on the suction side. Relief returns separately to the supply tank.",
+  "notes": [
+    {"text": "One train shown · Main pressure assumed sufficient for metering and to prevent siphoning"}
+  ]
+}

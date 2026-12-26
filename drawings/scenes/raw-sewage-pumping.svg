@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="dry-well-sewage-pumping-duty-and-standby-title" aria-describedby="dry-well-sewage-pumping-duty-and-standby-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="dry-well-sewage-pumping-duty-and-standby-title">Dry-well sewage pumping, duty and standby</title>
+<desc id="dry-well-sewage-pumping-duty-and-standby-desc">A wet well feeds two dry-installed centrifugal pumps through separate flooded suctions. Level control calls the duty pump and selects the standby on failure. Both discharge gates are normally open.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M57 242.2 L85 242.2" />
+<path d="M185 191 L209 191" />
+<path d="M225 191 L255 191" />
+<path d="M278 182 L302 182" />
+<path d="M316 182 L346 182" />
+<path d="M362 182 L402 182" />
+<path d="M402 182 L432 182" />
+<path d="M460 182 L482 182" />
+<path d="M68 238.2 L74 242.2 L68 246.2" />
+<path d="M237 187 L243 191 L237 195" />
+<path d="M379 178 L385 182 L379 186" />
+<circle cx="264" cy="191" r="9" />
+<path d="M264 182 L278 182" />
+<path d="M302 177 L316 182 L302 187 Z" />
+<path d="M316 175.8 L316 188.2" />
+<path d="M346 177 L354 182 L346 187 Z M362 177 L362 187 L354 182 Z" />
+<path d="M432 182 L439 182 M453 182 L460 182" />
+<path d="M439 175 L453 175 L453 189 L439 189 Z" />
+<circle cx="446" cy="129" r="16" />
+<path d="M482 182 L494 182" />
+<path d="M494 177 L506 177 L506 173 L516 182 L506 191 L506 187 L494 187 Z" />
+<path d="M209 186 L217 191 L209 196 Z M225 186 L225 196 L217 191 Z" />
+<path d="M21 237.2 L33 237.2 L33 233.2 L43 242.2 L33 251.2 L33 247.2 L21 247.2 Z" />
+<path d="M43 242.2 L57 242.2" />
+<path d="M171 162.2 L179 162.2 L179 172.2 L171 172.2 Z" />
+<circle cx="175" cy="120.2" r="16" />
+<path d="M237 103.2 L271 103.2 L271 137.2 L237 137.2 Z" />
+<path d="M254 103.2 L271 120.2 L254 137.2 L237 120.2 Z" />
+<path d="M95 162.2 L95 173.2 L101 180.2" />
+<circle cx="104" cy="183.2" r="4" />
+<circle cx="95" cy="120.2" r="16" />
+<path d="M135 162.2 L135 173.2 L141 180.2" />
+<circle cx="144" cy="183.2" r="4" />
+<circle cx="135" cy="120.2" r="16" />
+<path d="M85 162.2 H185 V322.2 H85 Z" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M185 293 L209 293" stroke-dasharray="3 2" />
+<path d="M225 293 L255 293" stroke-dasharray="3 2" />
+<path d="M278 284 L302 284" stroke-dasharray="3 2" />
+<path d="M316 284 L346 284" stroke-dasharray="3 2" />
+<path d="M362 284 L402 284 L402 182" stroke-dasharray="3 2" />
+<path d="M237 289 L243 293 L237 297" />
+<path d="M398 236 L402 230 L406 236" />
+<circle cx="264" cy="293" r="9" />
+<path d="M264 284 L278 284" />
+<path d="M302 279 L316 284 L302 289 Z" />
+<path d="M316 277.8 L316 290.2" />
+<path d="M346 279 L354 284 L346 289 Z M362 279 L362 289 L354 284 Z" />
+<path d="M209 288 L217 293 L209 298 Z M225 288 L225 298 L217 293 Z" />
+<path d="M170 175.2 Q175 179.2 180 175.2 M167 179.2 Q175 186.2 183 179.2" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="6 4" stroke-linecap="butt">
+<path d="M175 162.2 L175 136.2" stroke-dasharray="6 4" />
+<path d="M191 120.2 L237 120.2" stroke-dasharray="6 4" />
+<path d="M446 175 L446 145" stroke-dasharray="6 4" />
+<path d="M95 162.2 L95 136.2" stroke-dasharray="6 4" />
+<path d="M135 162.2 L135 136.2" stroke-dasharray="6 4" />
+</g>
+<g fill="currentColor">
+<circle cx="402" cy="182" r="2" fill="currentColor" stroke="none" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="446" y="185.6" text-anchor="middle">M</text>
+<text x="135" y="245.8" text-anchor="middle">Wet well</text>
+<text x="266.5" y="214" text-anchor="middle">P-101</text>
+<text x="266.5" y="316" text-anchor="middle">P-102</text>
+<text x="499" y="205" text-anchor="middle">To inlet works</text>
+<text x="39" y="265.2" text-anchor="middle">Sewage</text>
+<text x="254" y="151.2" text-anchor="middle">Duty selection</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="280" y="424" text-anchor="middle">LIC-1 starts the selected pump on high level and stops it on low level. Dashed branch = standby.</text>
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="FIT" aria-description="FIT-1" transform="translate(440.45375 125.7) scale(0.00375)"><title>FIT</title><path transform="translate(0 0)" d="M173 0V-1440H995V-1276H355V-802H985V-636H355V0Z" /><path transform="translate(1135 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1659 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(444.53 137.7) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LIT" aria-description="LIT-1" transform="translate(169.55875 116.9) scale(0.00375)"><title>LIT</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1603 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(173.53 128.9) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LIC" aria-description="LIC-1" transform="translate(248.105 116.9) scale(0.00375)"><title>LIC</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1603 0)" d="M840 26Q680 26 543.5 -30.5Q407 -87 305.5 -188.5Q204 -290 147.5 -426.0Q91 -562 91 -720Q91 -878 147.0 -1013.5Q203 -1149 304.5 -1250.5Q406 -1352 544.0 -1409.0Q682 -1466 845 -1466Q997 -1466 1126.5 -1411.5Q1256 -1357 1358 -1240L1229 -1130Q1147 -1226 1049.0 -1263.5Q951 -1301 843 -1301Q718 -1301 614.0 -1257.5Q510 -1214 435.0 -1135.5Q360 -1057 319.5 -952.0Q279 -847 279 -723Q279 -596 322.0 -488.5Q365 -381 442.5 -303.5Q520 -226 624.5 -182.5Q729 -139 849 -139Q972 -139 1070.0 -182.5Q1168 -226 1243 -314L1368 -210Q1275 -98 1141.0 -36.0Q1007 26 840 26Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(252.53 128.9) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LSH" aria-description="LSH-1" transform="translate(87.91625 116.9) scale(0.00375)"><title>LSH</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M608 26Q446 26 315.0 -46.5Q184 -119 98 -254L252 -356Q320 -247 410.0 -192.5Q500 -138 620 -138Q694 -138 758.5 -167.0Q823 -196 862.5 -252.0Q902 -308 902 -390Q902 -462 863.0 -509.5Q824 -557 759.0 -589.5Q694 -622 617.0 -649.0Q540 -676 463.0 -707.0Q386 -738 321.0 -782.5Q256 -827 217.0 -895.0Q178 -963 178 -1064Q178 -1164 230.5 -1256.0Q283 -1348 383.5 -1407.0Q484 -1466 628 -1466Q786 -1466 896.0 -1398.0Q1006 -1330 1076 -1220L930 -1122Q873 -1212 795.5 -1258.0Q718 -1304 626 -1304Q496 -1304 428.0 -1236.5Q360 -1169 360 -1074Q360 -1004 399.5 -959.0Q439 -914 503.5 -883.0Q568 -852 645.5 -826.5Q723 -801 800.5 -770.0Q878 -739 942.5 -693.0Q1007 -647 1046.5 -576.5Q1086 -506 1086 -400Q1086 -270 1023.5 -174.5Q961 -79 853.0 -26.5Q745 26 608 26Z" /><path transform="translate(2284 0)" d="M173 0V-1440H351V-830H1143V-1440H1321V0H1143V-666H351V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(93.53 128.9) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="LSL" aria-description="LSL-1" transform="translate(128.595 116.9) scale(0.00375)"><title>LSL</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M608 26Q446 26 315.0 -46.5Q184 -119 98 -254L252 -356Q320 -247 410.0 -192.5Q500 -138 620 -138Q694 -138 758.5 -167.0Q823 -196 862.5 -252.0Q902 -308 902 -390Q902 -462 863.0 -509.5Q824 -557 759.0 -589.5Q694 -622 617.0 -649.0Q540 -676 463.0 -707.0Q386 -738 321.0 -782.5Q256 -827 217.0 -895.0Q178 -963 178 -1064Q178 -1164 230.5 -1256.0Q283 -1348 383.5 -1407.0Q484 -1466 628 -1466Q786 -1466 896.0 -1398.0Q1006 -1330 1076 -1220L930 -1122Q873 -1212 795.5 -1258.0Q718 -1304 626 -1304Q496 -1304 428.0 -1236.5Q360 -1169 360 -1074Q360 -1004 399.5 -959.0Q439 -914 503.5 -883.0Q568 -852 645.5 -826.5Q723 -801 800.5 -770.0Q878 -739 942.5 -693.0Q1007 -647 1046.5 -576.5Q1086 -506 1086 -400Q1086 -270 1023.5 -174.5Q961 -79 853.0 -26.5Q745 26 608 26Z" /><path transform="translate(2284 0)" d="M173 0V-1440H351V-164H959V0Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="1" transform="translate(133.53 128.9) scale(0.00375)"><title>1</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+</g>
+</svg>

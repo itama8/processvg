@@ -6,6 +6,26 @@ contributors) working in or with this repo.
 
 ## Make a drawing
 
+**Write a scene first.** Name the items, say what each is next to and what joins what. The library finds the places, routes
+and labels, and checks the joints. The format is in `docs/scenes.md`, with examples in `examples/scenes/`.
+
+```json
+{
+  "title": "Raw sewage pump",
+  "symbols": {
+    "IN": { "id": "inflow", "label": "From wet well" },
+    "P1": { "id": "pump-centrifugal", "next": "IN.out", "tag": "P-101" },
+    "NRV1": { "id": "valve-check", "next": "P1.discharge" },
+    "V1": { "id": "valve-gate", "next": "NRV1.out", "gap": 24 },
+    "OUT": { "id": "outflow", "next": "V1.out", "label": "To inlet works" }
+  },
+  "lines": [{ "path": ["IN", "P1", "NRV1", "V1", "OUT"] }]
+}
+```
+
+`validateScene(scene)` answers `{ ok, errors, warnings }`, each with a `path` and what to write instead. Fix every error, and fix
+or explain every warning. `renderScene(scene).svg` is the drawing. Use the code below only for what a scene cannot say.
+
 Compose from the library. Never hand-write symbol geometry or invent a symbol ID.
 
 ```js

@@ -1,0 +1,4 @@
+{
+  "title": "SBR basin, cut 2 m from the wall",
+  "tank": { "kind": "sbr-basin", "lengthM": 18, "widthM": 8, "cuts": { "A-A": 2 }, "view": "section" }
+}

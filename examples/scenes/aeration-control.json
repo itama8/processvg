@@ -1,0 +1,52 @@
+{
+  "title": "Aeration, controlled on dissolved oxygen",
+  "desc": "The dissolved oxygen controller sends a speed demand to the selected rotary-lobe blower drive. Each air train has filtration, silencers, pressure relief and a check valve.",
+  "units": {
+    "T1": {"width": 170, "height": 80, "label": "Aeration tank", "ports": {"air": ["bottom", 0.25], "do": ["top", 0.7]}}
+  },
+  "symbols": {
+    "IN": {"id": "inflow", "next": "T1.left", "gap": 50, "label": "Settled sewage"},
+    "OUT": {"id": "outflow", "next": "T1.right", "gap": 50, "label": "To clarifier"},
+    "AE1": {"id": "fe-analysis-do", "next": "T1.do", "gap": 0, "port": "instrument"},
+    "AIT1": {"id": "inst-field", "next": "AE1.instrument", "gap": 34, "tag": "AIT-1"},
+    "AIC": {"id": "inst-scada", "next": "AIT1.left", "gap": 48, "tag": "AIC-1"},
+    "SEL": {"id": "inst-plc", "next": "AIC.left", "gap": 54, "tag": "YS-1"},
+    "VFD1": {"id": "drive-vfd", "next": "SEL.left", "gap": 38, "port": "power-out", "tag": "VFD-101"},
+    "C1": {"id": "valve-check", "next": "J", "gap": 30, "side": "left"},
+    "DS1": {"id": "accessory-silencer", "next": "C1.in", "gap": 16, "scale": 0.65},
+    "B1": {"id": "blower-lobe", "next": "R1", "gap": 26, "side": "left", "tag": "B-101", "options": {"variant": "legacy"}},
+    "IS1": {"id": "accessory-silencer", "next": "B1.suction", "gap": 16, "scale": 0.65},
+    "F1": {"id": "accessory-air-filter", "next": "IS1.in", "gap": 16, "scale": 0.65},
+    "RV1": {"id": "valve-relief", "next": "R1", "gap": 24, "side": "above", "port": "in"},
+    "VENT1": {"id": "outflow", "next": "RV1.out", "gap": 18, "label": "Vent", "turn": 0},
+    "VFD2": {"id": "drive-vfd", "next": "VFD1", "gap": 46, "side": "below", "tag": "VFD-102", "standby": true},
+    "C2": {"id": "valve-check", "next": "C1", "gap": 88, "side": "below", "standby": true},
+    "DS2": {"id": "accessory-silencer", "next": "C2.in", "gap": 16, "scale": 0.65, "standby": true},
+    "B2": {"id": "blower-lobe", "next": "R2", "gap": 26, "side": "left", "tag": "B-102", "options": {"variant": "legacy"}, "standby": true},
+    "IS2": {"id": "accessory-silencer", "next": "B2.suction", "gap": 16, "scale": 0.65, "standby": true},
+    "F2": {"id": "accessory-air-filter", "next": "IS2.in", "gap": 16, "scale": 0.65, "standby": true},
+    "RV2": {"id": "valve-relief", "next": "R2", "gap": 24, "side": "above", "port": "in", "standby": true},
+    "VENT2": {"id": "outflow", "next": "RV2.out", "gap": 18, "label": "Vent", "turn": 0, "standby": true}
+  },
+  "joints": {
+    "J": {"next": "T1.air", "gap": 92},
+    "R1": {"next": "DS1.in", "gap": 18},
+    "R2": {"next": "DS2.in", "gap": 18}
+  },
+  "lines": [
+    {"path": ["IN", "T1", "OUT"]},
+    {"path": ["AE1", "AIT1"]},
+    {"path": ["AIT1", "AIC"]},
+    {"path": ["AIC", "SEL"]},
+    {"path": ["J", "T1.air"], "label": "To diffusers"},
+    {"path": ["SEL.top", "VFD1.control"]},
+    {"path": ["F1.out", "IS1", "B1", "R1", "DS1", "C1", "J"]},
+    {"path": ["R1", "RV1", "VENT1"], "type": "process"},
+    {"path": ["SEL.bottom", "VFD2.control"]},
+    {"path": ["F2.out", "IS2", "B2", "R2", "DS2", "C2", "J"], "standby": true},
+    {"path": ["R2", "RV2", "VENT2"], "type": "process"}
+  ],
+  "notes": [
+    {"text": "YS-1 selects the duty drive · VFD-101 for B-101 or VFD-102 for B-102"}
+  ]
+}

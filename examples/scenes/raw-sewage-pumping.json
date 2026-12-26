@@ -1,0 +1,46 @@
+{
+  "title": "Dry-well sewage pumping, duty and standby",
+  "symbols": {
+    "P1": {"id": "pump-centrifugal", "tag": "P-101"},
+    "NRV1": {"id": "valve-check", "next": "P1.discharge", "gap": 24},
+    "V1": {"id": "valve-gate", "next": "NRV1.out", "gap": 30},
+    "P2": {"id": "pump-centrifugal", "next": "P1", "side": "below", "gap": 84, "tag": "P-102", "standby": true},
+    "NRV2": {"id": "valve-check", "next": "P2.discharge", "standby": true, "gap": 24},
+    "V2": {"id": "valve-gate", "next": "NRV2.out", "gap": 30, "standby": true},
+    "FE1": {"id": "fe-mag", "next": "J2", "gap": 30},
+    "FIT1": {"id": "inst-field", "next": "FE1.instrument", "gap": 30, "tag": "FIT-1"},
+    "OUT": {"id": "outflow", "next": "FE1.out", "gap": 22, "label": "To inlet works"},
+    "SV1": {"id": "valve-gate", "next": "P1.suction", "gap": 30},
+    "SV2": {"id": "valve-gate", "next": "P2.suction", "gap": 30, "standby": true},
+    "IN": {"id": "inflow", "next": "WW.left", "gap": 28, "label": "Sewage"},
+    "LE": {"id": "fe-level-ultrasonic", "next": "WW.level", "gap": 0, "port": "instrument", "turn": 0},
+    "LT": {"id": "inst-field", "next": "LE.instrument", "gap": 26, "tag": "LIT-1"},
+    "LC": {"id": "inst-plc", "next": "LT.right", "gap": 46, "tag": "LIC-1", "label": "Duty selection"},
+    "H": {"id": "fe-float", "next": "WW.high", "gap": 0, "port": "instrument", "turn": 0},
+    "SWH": {"id": "inst-field", "next": "H.instrument", "gap": 26, "side": "above", "port": "bottom", "tag": "LSH-1"},
+    "L": {"id": "fe-float", "next": "WW.low", "gap": 0, "port": "instrument", "turn": 0},
+    "SWL": {"id": "inst-field", "next": "L.instrument", "gap": 26, "side": "above", "port": "bottom", "tag": "LSL-1"}
+  },
+  "joints": {
+    "J2": {"next": "V1.out", "gap": 40}
+  },
+  "lines": [
+    {"path": ["IN", "WW.left"]},
+    {"path": ["WW.a", "SV1", "P1.suction"]},
+    {"path": ["WW.b", "SV2", "P2.suction"], "standby": true},
+    {"path": ["LE", "LT"]},
+    {"path": ["LT", "LC"]},
+    {"path": ["P1.discharge", "NRV1", "V1", "J2", "FE1", "OUT"]},
+    {"path": ["P2.discharge", "NRV2", "V2", "J2"], "standby": true},
+    {"path": ["FE1", "FIT1"], "type": "electric"},
+    {"path": ["H", "SWH.bottom"]},
+    {"path": ["L", "SWL.bottom"]}
+  ],
+  "notes": [
+    {"text": "LIC-1 starts the selected pump on high level and stops it on low level. Dashed branch = standby."}
+  ],
+  "desc": "A wet well feeds two dry-installed centrifugal pumps through separate flooded suctions. Level control calls the duty pump and selects the standby on failure. Both discharge gates are normally open.",
+  "units": {
+    "WW": {"next": "SV1.in", "gap": 24, "width": 100, "height": 160, "label": "Wet well", "port": "a", "ports": {"a": ["right", 0.18], "b": ["right", 0.8175], "level": ["top", 0.9], "high": ["top", 0.1], "low": ["top", 0.5]}}
+  }
+}

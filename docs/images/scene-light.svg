@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 200" width="1000" height="200" role="img" aria-label="Raw sewage pump" color="#1f2328" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>:is(path,circle,rect,line){vector-effect:non-scaling-stroke}[data-processvg-fluid]{fill:#cfe0f1;fill-opacity:1}g:has(>[data-processvg-fluid]){fill-opacity:1}</style>
+<rect width="1000" height="200" fill="#ffffff" />
+<svg x="0" y="0" width="1000" height="200" viewBox="90 170 380 76" fill="none" stroke="currentColor" stroke-width="1">
+
+
+
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M181 216 L221 216" />
+<path d="M244 207 L284 207" />
+<path d="M298 207 L322 207" />
+<path d="M338 207 L378 207" />
+<path d="M198 212 L204 216 L198 220" />
+<path d="M145 211 L157 211 L157 207 L167 216 L157 225 L157 221 L145 221 Z" />
+<path d="M167 216 L181 216" />
+<circle cx="230" cy="216" r="9" />
+<path d="M230 207 L244 207" />
+<path d="M284 202 L298 207 L284 212 Z" />
+<path d="M298 200.8 L298 213.2" />
+<path d="M322 202 L330 207 L322 212 Z M338 202 L338 212 L330 207 Z" />
+<path d="M378 207 L390 207" />
+<path d="M390 202 L402 202 L402 198 L412 207 L402 216 L402 212 L390 212 Z" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="163" y="239" text-anchor="middle">From wet well</text>
+<text x="232.5" y="239" text-anchor="middle">P-101</text>
+<text x="395" y="230" text-anchor="middle">To inlet works</text>
+</g>
+</svg>
+</svg>

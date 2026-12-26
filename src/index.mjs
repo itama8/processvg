@@ -4,3 +4,4 @@ export * from "./library.mjs";
 export * from "./lines.mjs";
 export * from "./render.mjs";
 export { symbolOptions, symbolSvg } from "./symbol-svg.mjs";
+export { renderScene, validateScene } from "./scene.mjs";

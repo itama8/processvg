@@ -19,29 +19,27 @@ joins ports by name. The model never writes path data.
 
 ```json
 {
-  "title": "Raw sewage pumping",
-  "desc": "Duty and standby pumps lift from the wet well to the inlet chamber.",
+  "title": "Raw sewage pump",
   "symbols": {
-    "P1": { "id": "pump-submersible", "at": [180, 260], "tag": "P-101" },
-    "V1": { "id": "valve-check", "at": [260, 200] },
-    "V2": { "id": "valve-gate", "at": [320, 200], "closed": true }
+    "IN": { "id": "inflow", "label": "From wet well" },
+    "P1": { "id": "pump-centrifugal", "next": "IN.out", "tag": "P-101" },
+    "NRV1": { "id": "valve-check", "next": "P1.discharge" },
+    "V1": { "id": "valve-gate", "next": "NRV1.out", "gap": 24 },
+    "OUT": { "id": "outflow", "next": "V1.out", "label": "To inlet works" }
   },
-  "lines": [
-    { "type": "line-process", "from": "P1.discharge", "to": "V1.in", "via": [[180, 200]] },
-    { "type": "line-flow", "from": "V1.out", "to": "V2.in" }
-  ],
-  "offSheet": [{ "direction": "out", "streamId": "RS-1", "sheetRef": "P-102", "from": "V2.out" }]
+  "lines": [{ "path": ["IN", "P1", "NRV1", "V1", "OUT"] }]
 }
 ```
 
-Structures use the Family 09 model instead of placed symbols. For example,
-`{ "structure": "sbr-basin", "params": { "water": { "currentRL": 104.2 } }, "view": "section" }`
-is drawn with `createStructureModel` and `composeStructure`. A slider changes the parameter,
-never the paths.
+A tank is a scene too: `{ "title": "SBR basin", "tank": { "kind": "sbr-basin", "lengthM": 18, "view": "section" } }`. A slider changes a
+size, never the paths. The whole format is in `scenes.md`.
 
-- **Verifiable.** `validateScene` rejects unknown IDs, unknown or unconnected ports, lines that
-  miss a port, off-canvas placements, and `Proposed` symbols used without a note. Every error
-  names a path (`lines[1].to`) and a fix.
+This is built: `validateScene` and `renderScene`. It differs from the first proposal in one way that matters. A model says what an
+item is next to, and does not choose coordinates, because models place things badly and join them well.
+
+- **Verifiable.** `validateScene` rejects unknown IDs and ports, lines of the wrong kind for their port,
+  ports joined twice without a joint, and drawings too large for the sheet. It warns about ports that nothing
+  joins, overlaps and `Proposed` symbols. Every message names a path (`lines[1].path[0]`) and a fix.
 - **Small.** A scene fits in a prompt; the geometry stays in the library.
 - **Same pattern as Sushi charts.** That pattern is a bundled skill, a validator tool, and a
   fenced block rendered inline.
@@ -79,7 +77,7 @@ So the inline mode is:
 |---|---|---|
 | 1 | One port vocabulary | **Done.** `placed.port(name)`, `placed.connections` and `connections` in the catalogue use the same words for every symbol. See `docs/ports.md`. Tanks (Family 09) keep `port.id`, named by what flows through. |
 | 2 | `inline` render profile | **Done.** `profile: "inline"` in `render` and `svgDoc`. Knockout mask IDs are scoped per drawing. See "Plotter alignment". |
-| 3 | `src/scene.mjs`, `schema/scene.schema.json` | `validateScene`, `renderScene`. Pure, with no DOM and no fs. Start with Family 09 structures, which the tank and SBR widgets needed. |
+| 3 | Scenes | **Done.** `src/scene.mjs` and `src/route.mjs`, pure, with no DOM and no fs. Off-sheet connectors are not in scenes yet. There is no JSON Schema: `validateScene` is the one description of what is allowed. |
 | 4 | Inline snippet builder and parity tests | Size budget a few KB per drawing. |
 | 5 | `skills/processvg/SKILL.md`, `agents/openai.yaml` | Generated from the catalogue. Covers how to write a scene, paste the snippet, wire sliders to scene parameters, and verify. |
 | 6 | A/B trial | In separate fresh chats, with the same brief: (A) repo only, (B) repo and skill. Record the model, commit, transcript, SVG and checker output. Repeat the trial. |
