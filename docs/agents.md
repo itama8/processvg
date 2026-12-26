@@ -63,8 +63,8 @@ So the inline mode is:
    `vector-effect="non-scaling-stroke"` as an attribute. Roles, opacity, dashes and stroke
    width are already attributes, so the drawing language carries over unchanged.
 2. **Two generated files.** `npm run build:inline` bundles the real source with esbuild, a pinned development dependency. The whole
-   library is about 690 kB, 220 kB gzipped, of which 150 kB is letter outlines for instruments. That is a lot to put in a widget,
-   so there is a second file with structures and machines only, at about 300 kB and 90 kB. `dist/manifest.json` has the exact sizes.
+   library is about 720 kB, 227 kB gzipped, of which 150 kB is letter outlines for instruments. That is a lot to put in a widget,
+   so there is a second file with structures and machines only, at about 340 kB and 104 kB. `dist/manifest.json` has the exact sizes.
    Nobody writes either by hand, and both come from the same geometry. How to use them is in `embed.md`.
 3. **Parity tests.** `tests/browser-runtime.test.mjs` runs both files in a context with no Node and no browser APIs, and compares
    drawings, models, scenes, schemas and error messages with `src/` byte for byte. There are no permitted differences. The one
@@ -80,7 +80,7 @@ So the inline mode is:
 | 1 | One port vocabulary | **Done.** `placed.port(name)`, `placed.connections` and `connections` in the catalogue use the same words for every symbol. See `docs/ports.md`. Tanks (Family 09) keep `port.id`, named by what flows through. |
 | 2 | `inline` render profile | **Done.** `profile: "inline"` in `render` and `svgDoc`. Knockout mask IDs are scoped per drawing. See "Plotter alignment". |
 | 3 | Scenes | **Done.** `src/scene.mjs` and `src/route.mjs`, pure, with no DOM and no fs. Off-sheet connectors are `links`, and `validateSheets` checks them across a set. There is no JSON Schema: `validateScene` is the one description of what is allowed. |
-| 4 | Browser files and parity tests | **Done.** `npm run build:inline`, `dist/`, `embed.md`. Not a snippet of a few KB: structures and machines need about 300 kB. |
+| 4 | Browser files and parity tests | **Done.** `npm run build:inline`, `dist/`, `embed.md`. Not a snippet of a few KB: structures and machines need about 340 kB. |
 | 5 | `skills/processvg/SKILL.md`, `agents/openai.yaml` | Generated from the catalogue. Covers how to write a scene, paste the snippet, wire sliders to scene parameters, and verify. |
 | 6 | A/B trial | In separate fresh chats, with the same brief: (A) repo only, (B) repo and skill. Record the model, commit, transcript, SVG and checker output. Repeat the trial. |
 

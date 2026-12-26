@@ -9,8 +9,8 @@ library runs in the page. You write inputs, controls and explanations. The libra
 
 | File | Size | Has |
 |---|---|---|
-| [`dist/processvg.units.browser.js`](https://itama8.github.io/processvg/dist/processvg.units.browser.js) | about 310 kB, 93 kB gzipped | 24 structures, 12 machines |
-| [`dist/processvg.browser.js`](https://itama8.github.io/processvg/dist/processvg.browser.js) | about 690 kB, 220 kB gzipped | the same, and 151 P&ID symbols, scenes and instruments |
+| [`dist/processvg.units.browser.js`](https://itama8.github.io/processvg/dist/processvg.units.browser.js) | about 340 kB, 104 kB gzipped | 24 structures, 12 machines |
+| [`dist/processvg.browser.js`](https://itama8.github.io/processvg/dist/processvg.browser.js) | about 720 kB, 227 kB gzipped | the same, and 151 P&ID symbols, scenes and instruments |
 | [`dist/manifest.json`](https://itama8.github.io/processvg/dist/manifest.json) | | version, commit, exact sizes, hashes, IDs, licences |
 | [`dist/structures.json`](https://itama8.github.io/processvg/dist/structures.json) | | what each structure takes, and every diagnostic |
 | [`drawings/assets/catalogue.json`](https://itama8.github.io/processvg/drawings/assets/catalogue.json) | | parts, sizes, sources and finished SVG files |
@@ -21,7 +21,7 @@ Take the smaller file unless you need symbols. Download it with a tool and put i
 retype it, shorten it or rebuild it from the source files. It is safe inside `<script>`, needs no other file and makes no requests.
 It needs a browser from 2023 or later.
 
-**If your host cannot take 300 kB of script,** show finished SVG files from `drawings/assets/` and link to the
+**If your host cannot take 340 kB of script,** show finished SVG files from `drawings/assets/` and link to the
 [gallery](https://itama8.github.io/processvg/), where structures can be resized and cut. Say that the picture is not live.
 
 ## Draw
