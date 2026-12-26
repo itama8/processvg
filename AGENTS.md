@@ -68,6 +68,7 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
   come without equipment unless you pass `{ equipment: true }`. `npm run build:assets` writes
   them all to `drawings/assets/`: open `index.html`, or read `catalogue.json` for names, parts, sizes,
   sources and files.
+  The rectangular clarifier's `construction` also takes `hopper`, `floorSlope` and `launders`: `docs/family-09.md`.
   `moveCut(model, "A-A", metres)` moves a section line parallel to a wall; the sheet and all views follow.
 
 ## Before delivering

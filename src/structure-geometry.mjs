@@ -44,10 +44,13 @@ export function structureGeometry(model) {
   const pitFraction = (x, y) => {
     const [a, b, c, d] = pit.bounds;
     const [e, f, g, h] = pit.rim;
-    return Math.min(1, Math.max(0, (a - x) / (a - e), (x - c) / (g - c), (b - y) / (b - f), (y - d) / (h - d)));
+    // An upright side stands against a wall, and has no slope to be on.
+    const part = (past, run) => run ? past / run : 0;
+    return Math.min(1, Math.max(0, part(a - x, a - e), part(x - c, g - c), part(b - y, b - f), part(y - d, h - d)));
   };
   const built = construction?.floor && constructionFloor(construction.floor, centre);
-  const floorAt = built?.floorAt ?? ((x, y) => F + (pit ? pit.rise * pitFraction(x, y) : coneRise *
+  const fall = construction?.levels?.floorSlope;
+  const floorAt = fall ? (x, y) => F + pit.rise * pitFraction(x, y) + fall * Math.max(0, x - pit.rim[2]) : built?.floorAt ?? ((x, y) => F + (pit ? pit.rise * pitFraction(x, y) : coneRise *
     Math.max(0, (Math.hypot(x - centre[0], y - centre[1]) - coneFlatR) / (r - coneFlatR))));
 
   if (construction) constructionParts(model, floorAt, { box, cylinder, line, slope, add: (part) => primitives.push(part) });

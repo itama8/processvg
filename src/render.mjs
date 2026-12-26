@@ -95,8 +95,9 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
     const role = sh.role ?? "primary";
     if (!ROLES.includes(role)) throw new RangeError(`Unknown drawing role: ${role}`);
     const stroke = role === "dot" ? ' stroke="none"' : nonScaling;
-    const el = sh.d ? `<path d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke} />`
-      : `<circle cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke} />`;
+    const owner = sh.part ? ` data-part="${esc(sh.part)}"` : "";
+    const el = sh.d ? `<path${owner} d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke} />`
+      : `<circle${owner} cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke} />`;
     (role === "dot" ? dots : groups[role]).push(el);
   }
   const out = defs.length ? [`<defs>${defs.join("")}</defs>`] : [];

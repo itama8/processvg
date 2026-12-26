@@ -30,9 +30,9 @@ function spread(wanted, gap, low, high) {
  * `placements`: `{ view, scale, at }`, where `at` is where the view's origin goes.
  * Everything else names its placement with `on` (the first by default) and is in that view's own coordinates:
  * `callouts` `{ number, at, side }`, `dimensions` `{ axis, from, to, position, text }` with `position` on the canvas,
- * `arrows` `{ from, to }` and `labels` `{ at, text }`.
+ * `arrows` `{ from, to }` and `labels` `{ at, text }`. `partIds` puts each part's own ID on its lines, as `data-part`.
  */
-export function figureShapes({ placements, callouts = [], columns = {}, dimensions = [], arrows = [], labels = [], marks = [] }) {
+export function figureShapes({ placements, callouts = [], columns = {}, dimensions = [], arrows = [], labels = [], marks = [], partIds = false }) {
   const shapes = [];
   const onto = (index = 0) => {
     const { scale, at: [ox, oy] } = placements[index];
@@ -45,8 +45,9 @@ export function figureShapes({ placements, callouts = [], columns = {}, dimensio
       const lines = hatchRings(rings.map((ring) => ring.map(to)), HATCH * pitch, -lean);
       if (lines.length) shapes.push({ d: lines.map((ends) => draw(ends)).join(""), role: "hatch" });
     }
-    for (const { type, role, points, closed, centre, radius } of view.primitives) {
-      shapes.push(type === "circle" ? { c: [...to(centre), radius * scale], role } : { d: draw(points.map(to), closed), role });
+    for (const { type, role, points, closed, centre, radius, partId } of view.primitives) {
+      const part = partIds && partId ? { part: partId } : {};
+      shapes.push(type === "circle" ? { c: [...to(centre), radius * scale], role, ...part } : { d: draw(points.map(to), closed), role, ...part });
     }
   }
   for (const { on, from, to } of arrows) {
