@@ -1,5 +1,5 @@
 // The gallery: everything in the library, drawn in the browser by the library itself. No build and no dependencies.
-import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_SETTINGS, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, renderScene, symbolOptions, symbolSvg } from "../src/index.mjs";
+import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_DETAILS, EQUIPMENT_SETTINGS, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, renderScene, symbolOptions, symbolSvg } from "../src/index.mjs";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const main = $("#main"), search = $("#search"), REPO = "https://github.com/itama8/processvg/blob/main/";
@@ -218,8 +218,8 @@ const { shapes } = placed;${ports.map(({ name }) => `\nplaced.port("${name}");`)
 // ---- One machine
 
 function machinePage(id) {
-  const { name, summary, figures: own } = assetSheet(id), given = {}, view = (figure) => figure.split("-").at(-1);
-  let annotated = true, waiting = false, picked = 0, link;
+  const { name, summary, figures: own, pieces } = assetSheet(id), closeUps = EQUIPMENT_DETAILS[id], given = {}, view = (figure) => figure.split("-").at(-1);
+  let annotated = true, waiting = false, picked = 0, link, detail;
   const original = Object.fromEntries(EQUIPMENT_SETTINGS[id].map(({ key, value }) => [key, value]));
   const wanted = asked();
   for (const { key, min, max, step } of EQUIPMENT_SETTINGS[id]) { const value = between(wanted.get(key), min, max, step); if (value !== undefined) given[key] = value; }
@@ -229,36 +229,42 @@ function machinePage(id) {
   const slot = (on, along) => { const all = EQUIPMENT_SETTINGS[id].filter((one) => one.on === on && one.along === along); return all.length ? `<div class="slot ${on}-${along}">${all.map((one) => slider({ ...one, text: one.name, upright: along === "y" })).join("")}</div>` : ""; };
   main.innerHTML = `<div class="bench machine"><header><a href="#/">All drawings</a><h1>${esc(name)}</h1>
       <div class="row"><label class="check"><input type="checkbox" id="notes" checked>Numbers and sizes</label><button type="button" id="link">Copy link</button><button type="button" id="reset">Start again</button></div>
-      <div class="pick"><select id="part" aria-label="Part"><option value="0">All parts</option>${assetSheet(id).parts.map((part) => `<option value="${part.number}">${part.number} ${esc(part.name)}</option>`).join("")}</select><label class="check" hidden><input type="checkbox" id="alone">On its own</label><p class="quiet" id="picked" role="status"></p></div></header>
+      <div class="pick"><select id="part" aria-label="Part"><option value="0">All parts</option>${assetSheet(id).parts.map((part) => `<option value="${part.number}">${part.number} ${esc(part.name)}</option>`).join("")}${pieces.length ? `<optgroup label="In the close-ups">${pieces.map((part) => `<option value="${part.number}">${part.number} ${esc(part.name)}</option>`).join("")}</optgroup>` : ""}</select><label class="check" hidden><input type="checkbox" id="alone">On its own</label><p class="quiet" id="picked" role="status"></p></div></header>
     ${own.map((one) => figure(view(one.id), one.title, view(one.id))).join("")}
     <div class="sizes" role="group" aria-label="Settings">${["section", "outside"].flatMap((on) => ["y", "x"].map((along) => slot(on, along))).join("")}</div></div>
-    <div class="below"><section><h2>About</h2><p class="about">${esc(summary)}</p></section><section><h2>Parts</h2><div id="parts"></div></section><section><h2>Sizes</h2><dl class="facts" id="sizes"></dl></section>${codeBlock}<section><h2>Notes</h2><p class="quiet" id="about"></p></section></div>`;
+    <div class="below"><section><h2>About</h2><p class="about">${esc(summary)}</p></section><section><h2>Parts</h2><div id="parts"></div></section>${pieces.length ? `<section><h2>More in the close-ups</h2>${partList(pieces)}</section>` : ""}<section><h2>Sizes</h2><dl class="facts" id="sizes"></dl></section>${codeBlock}<section><h2>Notes</h2><p class="quiet" id="about"></p></section></div>`;
   let frames = framer(), shownParts;
+  // A close-up takes the place of the view from outside, so that the section stays beside it.
+  if (closeUps.length) $(".outside figcaption").insertAdjacentHTML("afterend", `<div class="views" role="group" aria-label="View">${[{ id: "", name: "Outside" }, ...closeUps].map((one) => `<button type="button" data-detail="${one.id}">${esc(one.name)}</button>`).join("")}</div>`);
+  /** The first close-up that shows a piece. */
+  const showing = (number) => closeUps.find((one) => assetSheet(id).details.find((sheet) => sheet.id === `${id}-detail-${one.id}`).callouts.some((callout) => callout.number === number))?.id;
   /** Brings one part forward in every view that shows it. */
   const pick = (number = picked) => {
     picked = number;
-    const part = shownParts.find((one) => one.number === number);
+    if (pieces.some((one) => one.number === number) && !$(`.outside [data-part-number~="${number}"]`) && showing(number)) { look(showing(number)); return; }
+    const part = [...shownParts, ...pieces].find((one) => one.number === number);
     $("#part").value = part ? number : 0;
     $("#alone").parentElement.hidden = !part;
     $("#picked").textContent = part ? [`${part.known.replace(/\.$/, "")}.`, part.source].filter(Boolean).join(" ") : "Click a part to see what it does.";
     for (const svg of main.querySelectorAll(".bench .art svg")) {
-      const own = part ? [...svg.querySelectorAll(`[data-part-number="${number}"]`)] : [];
+      const own = part ? [...svg.querySelectorAll(`[data-part-number~="${number}"]`)] : [];
       for (const one of svg.querySelectorAll(".on")) one.classList.remove("on");
       for (const one of own) one.classList.add("on");
       // A view that does not show the part stays as it is.
       svg.dataset.picked = own.length ? $("#alone").checked ? "alone" : "one" : "";
     }
-    link = remember({ ...settings(), ...(part && { part: number }) });
+    link = remember({ ...settings(), ...(detail && { view: detail }), ...(part && { part: number }) });
   };
+  const look = (to) => { detail = to || undefined; frames = framer(); update(); };
   const update = () => {
     waiting = false;
-    const changed = settings(), { parts, sizes, notes } = assetSheet(id, { settings: changed });
-    for (const { id: one, title, svg } of assetDrawings(id, { annotated, settings: changed, parts: true })) {
-      const root = $(`[data-figure="${view(one)}"]`);
+    const changed = settings(), close = detail && { detail }, { parts, sizes, notes, details } = assetSheet(id, { settings: changed }), note = details.find((one) => one.id === `${id}-detail-${detail}`)?.note;
+    for (const { id: one, title, svg } of assetDrawings(id, { annotated, settings: changed, parts: true, ...close })) {
+      const place = one.includes("-detail-") ? "outside" : view(one), root = $(`[data-figure="${place}"]`);
       $("h2", root).textContent = title;
       $(".art", root).innerHTML = `<div class="ink">${here(svg)}</div>`;
-      frames(view(one), $("svg", $(".art", root)));
-      tools(view(one), one, (options) => assetDrawings(id, { annotated, settings: changed, ...options }).find((drawing) => drawing.id === one).svg);
+      frames(place, $("svg", $(".art", root)));
+      tools(place, one, (options) => assetDrawings(id, { annotated, settings: changed, ...close, ...options }).find((drawing) => drawing.id === one).svg);
     }
     for (const input of main.querySelectorAll("[data-slide]")) {
       const key = input.dataset.slide, value = given[key] ?? original[key];
@@ -266,16 +272,18 @@ function machinePage(id) {
       input.setAttribute("aria-valuetext", shown(key, value));
       $(`[data-out="${key}"]`).textContent = shown(key, value);
     }
+    $(".bench").classList.toggle("close", Boolean(detail));
+    for (const button of main.querySelectorAll("[data-detail]")) button.setAttribute("aria-pressed", button.dataset.detail === (detail ?? ""));
     shownParts = parts;
     pick();
     $("#parts").innerHTML = partList(parts);
     $("#sizes").innerHTML = sizes.map(([what, size]) => `<dt>${esc(what)}</dt><dd>${esc(size)}</dd>`).join("");
-    $("#about").textContent = `${notes.join(" ")} Illustrative, and not for construction. Sizes are assumed where no source is given.`;
-    const options = { ...(Object.keys(changed).length && { settings: changed }), ...(!annotated && { annotated }) };
+    $("#about").textContent = `${notes.join(" ")}${note ? ` In the close-up: ${note[0].toLowerCase()}${note.slice(1)}` : ""} Illustrative, and not for construction. Sizes are assumed where no source is given.`;
+    const options = { ...close, ...(Object.keys(changed).length && { settings: changed }), ...(!annotated && { annotated }) };
     code(`import { assetDrawings } from "processvg";
 
 const drawings = assetDrawings("${id}"${Object.keys(options).length ? `, ${literal(options)}` : ""});
-// ${own.map((one) => one.id).join(", ")}
+// ${detail ? `${own[0].id}, ${id}-detail-${detail}` : own.map((one) => one.id).join(", ")}
 const { svg } = drawings[0];`);
   };
   main.querySelectorAll("[data-slide]").forEach((input) => { input.oninput = () => {
@@ -283,17 +291,23 @@ const { svg } = drawings[0];`);
     if (!waiting) { waiting = true; requestAnimationFrame(() => { if (input.isConnected) update(); }); }
   }; });
   $("#notes").onchange = (event) => { annotated = event.target.checked; update(); };
-  $("#reset").onclick = () => { for (const key of Object.keys(given)) delete given[key]; picked = 0; frames = framer(); update(); };
+  $("#reset").onclick = () => { for (const key of Object.keys(given)) delete given[key]; picked = 0; detail = undefined; frames = framer(); update(); };
+  for (const button of main.querySelectorAll("[data-detail]")) button.onclick = () => {
+    // A piece is only in its own close-ups, so it is let go on the way out of them.
+    if (picked > shownParts.length) picked = 0;
+    look(button.dataset.detail);
+  };
   $("#part").onchange = (event) => pick(Number(event.target.value));
   $("#alone").onchange = () => pick();
   $("#link").onclick = () => copy(link, "Link");
   // Parts lie inside each other, so the smallest one under the pointer is the one that is meant. A click beside them all lets go.
   for (const art of main.querySelectorAll(".bench .art")) art.onclick = ({ clientX, clientY }) => {
     const size = (one) => { const { width, height } = one.getBoundingClientRect(); return width * height; };
-    const [one] = document.elementsFromPoint(clientX, clientY).filter((each) => each.dataset.partNumber && art.contains(each)).sort((a, b) => size(a) - size(b)), number = Number(one?.dataset.partNumber ?? 0);
+    const [one] = document.elementsFromPoint(clientX, clientY).filter((each) => each.dataset.partNumber && art.contains(each)).sort((a, b) => size(a) - size(b)), number = Number.parseInt(one?.dataset.partNumber ?? 0, 10);
     pick(number === picked ? 0 : number);
   };
   picked = Number(wanted.get("part")) || 0;
+  detail = closeUps.find((one) => one.id === wanted.get("view"))?.id;
   update();
 }
 

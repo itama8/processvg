@@ -1,6 +1,6 @@
 // Spec sheets: one asset by itself, as aligned views with numbered parts, a few sizes and where each fact comes from.
 // The asset is a piece of equipment, or a structure with or without the equipment in it.
-import { EQUIPMENT, EQUIPMENT_SHEETS, EQUIPMENT_VIEWS, diffuserApart, equipmentMarks, partNumbers, pumpApart, withSettings } from "./equipment.mjs";
+import { EQUIPMENT, EQUIPMENT_DETAILS, EQUIPMENT_SHEETS, EQUIPMENT_VIEWS, diffuserApart, equipmentDetail, equipmentMarks, equipmentPieces, partNumbers, pumpApart, withSettings } from "./equipment.mjs";
 import { figureSvg } from "./figure.mjs";
 import { esc } from "./render.mjs";
 import { wallsAt } from "./structure-construction.mjs";
@@ -48,6 +48,8 @@ const SIZES = {
   "diffuser-disc": ({ pitch, aboveFloor }) => [["Across", "⌀ 276 mm"], ["Air pipe", "⌀ 110 mm"], ["Disc to disc", `${pitch} mm`], ["Membrane above the floor", `${aboveFloor} mm`, "SEW-2013-A:5.8.1.7.5.4 gives 0.3 to 0.6 m"]],
 };
 
+/** The radius of a close-up on the canvas. */
+const CLOSE = 190;
 const equipmentSheet = (id, settings) => withSettings(id, settings, ({ sizes, known: said, notes }) => {
   const { name, summary, parts } = EQUIPMENT[id];
   const { section, outside } = LAYOUTS[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].layout();
@@ -58,8 +60,16 @@ const equipmentSheet = (id, settings) => withSettings(id, settings, ({ sizes, kn
     const [a, b] = [from, to].map(([u, v]) => `${x + u * scale} ${y - v * scale}`);
     return { d: `M${a}L${b}`, role: "centerline" };
   };
+  const details = EQUIPMENT_DETAILS[id].map((one) => {
+    const { view, callouts, arrows, labels, note, tint, centre: [x, z], radius, place } = equipmentDetail(id, one.id), near = CLOSE / radius;
+    // The ring round the place in the section, on the canvas.
+    const r = place && place.radius * section.scale, [cx, cy] = place ? [section.at[0] + place.centre[0] * section.scale, section.at[1] - place.centre[1] * section.scale] : [];
+    return { id: `${id}-detail-${one.id}`, title: `Close-up: ${one.name.toLowerCase()}`, description: `${name}, ${one.name.toLowerCase()}, close up in section. ${note}`,
+      placements: [{ view, scale: near, at: [280 - x * near, 220 + z * near] }], callouts, arrows, labels, detail: true, note, ...equipmentMarks(id, true), ...(tint && { fluid: tint }),
+      ...(place && { place: { d: `M${cx - r} ${cy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0Z`, role: "primary" } }) };
+  });
   return {
-    id, name, summary, notes, sizes: SIZES[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].table(),
+    id, name, summary, notes, details, pieces: equipmentPieces(id), sizes: SIZES[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].table(),
     parts: parts.map(([one, part, known, source], i) => ({ number: i + 1, id: one, name: part, known: said[one] ?? known, source })),
     figures: [
       { id: `${id}-section`, title: "Section, with its parts", description: `${name} cut through its middle. ${notes.join(" ")}`,
@@ -352,16 +362,26 @@ export function assetSheet(asset, { settings, ...options } = {}) {
  * The asset by itself as SVG drawings, one for each figure of its sheet. `annotated: false` leaves the drawing alone.
  * `cutMarks: false` leaves out only the section lines, their arrows and letters, for a page that draws its own to be dragged.
  * `parts: true` marks the shapes of a piece of equipment also with `data-part-number`, for a page that picks parts by number. `data-part`, the ID, is always there.
+ * `detail: "seals"` gives a close-up in place of the view from outside, and rings its place in the section. `EQUIPMENT_DETAILS` lists them.
+ * `details: true` adds every close-up after the other drawings.
  */
-export function assetDrawings(asset, { parts = false, annotated = true, cutMarks = true, equipment, settings, ...options } = {}) {
-  return assetSheet(asset, { equipment, settings }).figures.map((figure) => {
-    const { id, title, description, placements, identify, fluid } = figure;
+export function assetDrawings(asset, { detail, details = false, parts = false, annotated = true, cutMarks = true, equipment, settings, ...options } = {}) {
+  const sheet = assetSheet(asset, { equipment, settings }), { details: close = [] } = sheet;
+  let { figures } = sheet;
+  if (detail !== undefined) {
+    const one = close.find(({ id }) => id === `${sheet.id}-detail-${detail}`);
+    if (!one) throw new RangeError(`Unknown close-up ${detail} of ${sheet.id}. It has ${EQUIPMENT_DETAILS[asset]?.map(({ id }) => id).join(", ") || "none"}`);
+    figures = [{ ...figures[0], ring: one.place }, one];
+  } else if (details) figures = [...figures, ...close];
+  return figures.map((figure) => {
+    const { id, title, description, placements, identify, fluid, ring } = figure, marks = [...figure.marks ?? [], ...ring ? [ring] : []];
+    if (ring) figure = { ...figure, marks };
     if (!cutMarks) for (const key of ["marks", "arrows", "labels"]) if (figure[key]) figure[key] = figure[key].filter(({ cut }) => !cut);
-    const drawn = annotated ? figure : { id, title, description, placements, identify, fluid };
+    const drawn = annotated ? figure : { id, title, description, placements, identify, fluid, ...(ring && { marks: [ring] }) };
     if (parts && typeof asset === "string") {
-      const numbers = partNumbers(asset);
+      const numbers = partNumbers(asset, figure.detail);
       drawn.identify = (one) => ({ ...identify(one), "part-number": numbers[one.id] });
-      drawn.callouts = drawn.callouts?.map((one) => ({ ...one, data: { "part-number": one.number } }));
+      drawn.callouts = drawn.callouts?.map((one) => ({ ...one, data: { ...one.data, "part-number": one.number } }));
     }
     return { id, title, svg: figureSvg(drawn, options) };
   });
@@ -383,15 +403,17 @@ ul{margin:0;padding-left:18px;color:var(--quiet)}li{margin:3px 0}cite{font-style
 
 /** The whole sheet as one HTML page. `font` is a URL or data URI for Cal Sans. */
 export function assetSheetHtml(asset, { equipment, settings, font, theme = "auto" } = {}) {
-  const { name, summary, parts, sizes, notes, figures } = assetSheet(asset, { equipment, settings });
+  const { name, summary, parts, pieces = [], sizes, notes, figures, details = [] } = assetSheet(asset, { equipment, settings });
   const face = font ? `@font-face{font-family:"Cal Sans";src:url("${esc(font)}") format("woff2");font-weight:300 700}` : "";
   const cite = (source) => source ? `<cite>${esc(source)}</cite>` : "";
+  const list = (all) => `<table>${all.map(({ number, name: part, known, source }) =>
+    `<tr><td class="n">${number}</td><td>${esc(part)}<span class="known">${esc(known)}</span>${cite(source)}</td></tr>`).join("")}</table>`;
   return `<!doctype html>
 <html lang="en"${theme === "auto" ? "" : ` data-theme="${theme}"`}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(name)}</title><style>${face}${STYLE}</style></head>
 <body><main><header><h1>${esc(name)}</h1><p>${esc(summary)}</p></header><div class="sheet"><div class="figures">
-${figures.map((figure) => `<figure><figcaption>${esc(figure.title)}</figcaption>${figureSvg(figure).replace("<svg ", '<svg data-host-ink="" ')}</figure>`).join("\n")}
-</div><div><section><h2>Parts</h2><table>${parts.map(({ number, name: part, known, source }) =>
-    `<tr><td class="n">${number}</td><td>${esc(part)}<span class="known">${esc(known)}</span>${cite(source)}</td></tr>`).join("")}</table></section>
+${[...figures, ...details].map((figure) => `<figure><figcaption>${esc(figure.note ? `${figure.title}. ${figure.note}` : figure.title)}</figcaption>${figureSvg(figure).replace("<svg ", '<svg data-host-ink="" ')}</figure>`).join("\n")}
+</div><div><section><h2>Parts</h2>${list(parts)}</section>${pieces.length ? `
+<section><h2>More in the close-ups</h2>${list(pieces)}</section>` : ""}
 <section><h2>Sizes</h2><table>${sizes.map(([label, size, source]) => `<tr><td>${esc(label)}${cite(source)}</td><td class="size">${esc(size)}</td></tr>`).join("")}</table></section>
 <section><h2>Notes</h2><ul><li>Illustrative, and not for construction. Sizes are assumed, and so is every part without a reference.</li>${notes.map((note) => `<li>${esc(note)}</li>`).join("")}</ul></section>
 </div></div></main></body></html>

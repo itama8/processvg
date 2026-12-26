@@ -74,6 +74,8 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .pick select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; height: 34px; padding: 0 8px; }
 .pick p { flex: 1; min-width: 0; }
 .pick [hidden] { display: none; }
+.views { display: flex; gap: 4px; margin: 4px 0 0 -8px; overflow-x: auto; }
+.views button { flex: none; border: 0; padding: 2px 8px; min-height: 30px; font-size: 13px; }
 .machine [data-part-number] { pointer-events: all; cursor: pointer; }
 .machine svg:not([data-picked=""]) :is(path, circle, text):not(.on) { opacity: .3; }
 .machine svg[data-picked=alone] :is(path, circle, text):not(.on) { opacity: 0; }
@@ -115,6 +117,7 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
   .slot { min-width: 0; min-height: 0; display: grid; }
   .pick p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .section-y { grid-area: left; width: 72px; margin-right: 16px; } .outside-y { grid-area: right; width: 72px; }
+  .bench.close .slot:is(.outside-x, .outside-y) { visibility: hidden; }
   .section-x { grid-area: under-section; } .outside-x { grid-area: under-outside; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; }
   .slot .upright span { text-align: center; line-height: 1.25; }
   .plan { grid-area: plan; } .section { grid-area: section; } .across { grid-area: across; }
@@ -133,6 +136,7 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 @media (max-width: 960px) {
   .bench > header .row { margin-left: 0; gap: 4px 14px; }
   .pick { flex-wrap: wrap; }
+  .bench.close .slot:is(.outside-x, .outside-y) { display: none; }
   .pick p { flex-basis: 100%; min-height: 3em; }
   .cut { width: 20px; height: 20px; margin: -10px; font-size: 12px; line-height: 20px; }
   .cut::before { inset: -12px; clip-path: polygon(calc(50% - 6px) 14px, 50% 7px, calc(50% + 6px) 14px); }

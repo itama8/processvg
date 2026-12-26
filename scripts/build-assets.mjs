@@ -19,16 +19,16 @@ const structures = Object.keys(CONSTRUCTION_DEFAULTS).flatMap((kind) => {
 
 for (const group of ["equipment", "structures"]) rmSync(new URL(`${group}/`, out), { recursive: true, force: true });
 const written = [...equipment, ...structures].map(({ folder, asset, options }) => {
-  const { id, name, summary, parts, sizes: table, notes } = assetSheet(asset, options), at = new URL(`${folder}/`, out);
+  const { id, name, summary, parts, pieces, sizes: table, notes } = assetSheet(asset, options), at = new URL(`${folder}/`, out);
   mkdirSync(at, { recursive: true });
   writeFileSync(new URL("sheet.html", at), assetSheetHtml(asset, { ...options, font: `${"../".repeat(folder.split("/").length + 2)}${font}` }));
-  const views = assetDrawings(asset, options).map(({ id: drawing, title, svg }) => {
+  const all = assetDrawings(asset, { ...options, details: true }).map(({ id: drawing, title, svg }) => {
     // The folder says which asset it is, so the file only says which view: section-a, section-b, plan, outside.
-    const view = drawing.split("-").at(-1), file = `${folder}/${{ section: asset === id ? "section" : "section-a", across: "section-b" }[view] ?? view}.svg`;
+    const view = drawing.split("-").at(-1), file = `${folder}/${{ section: asset === id ? "section" : "section-a", across: "section-b" }[view] ?? (drawing.includes("-detail-") ? `detail-${view}` : view)}.svg`;
     writeFileSync(new URL(file, out), svg);
     return { title, file };
-  });
-  return { id, name, summary, sheet: `${folder}/sheet.html`, views, parts, notes,
+  }), first = assetSheet(asset, options).figures.length, views = all.slice(0, first), closeUps = all.slice(first);
+  return { id, name, summary, sheet: `${folder}/sheet.html`, views, ...(closeUps.length && { closeUps }), parts, ...(pieces?.length && { pieces }), notes,
     sizes: table.map(([what, size, source]) => ({ what, size, source })) };
 });
 writeFileSync(new URL("catalogue.json", out), `${JSON.stringify({
@@ -51,4 +51,4 @@ img{display:block;width:100%;aspect-ratio:560/440;margin-bottom:6px}li>a+a{color
 <h2>Equipment</h2><ul>${written.slice(0, equipment.length).map((one) => card(one)).join("")}</ul>
 <h2>Structures</h2><ul>${pairs.map(([full, bare]) => card(full, `<a href="${bare.sheet}">Structure only</a>`)).join("")}</ul></main></body></html>
 `);
-console.log(`${written.length} asset sheets and ${written.flatMap(({ views }) => views).length} drawings in drawings/assets`);
+console.log(`${written.length} asset sheets and ${written.flatMap(({ views, closeUps = [] }) => [...views, ...closeUps]).length} drawings in drawings/assets`);

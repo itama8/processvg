@@ -39,7 +39,7 @@ export { createStructureModel, assertStructurePortConnection, structureInventory
   DECANTER_IDS, moveCut, solveStructureDecanter } from "./structures.mjs";
 export { projectStructure } from "./structure-projections.mjs";
 export { CONSTRUCTION_DEFAULTS } from "./structure-construction.mjs";
-export { EQUIPMENT, EQUIPMENT_SETTINGS, equipmentView } from "./equipment.mjs";
+export { EQUIPMENT, EQUIPMENT_DETAILS, EQUIPMENT_SETTINGS, equipmentView } from "./equipment.mjs";
 export { assetDrawings, assetSheet, assetSheetHtml, structureView } from "./asset-sheet.mjs";
 export { assetInfo, compactView } from "./compact.mjs";
 export { STRUCTURE_DIAGNOSTICS, structureSchema, validateStructure } from "./structure-schema.mjs";

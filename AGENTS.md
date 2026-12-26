@@ -71,6 +71,8 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
   The rectangular clarifier's `construction` also takes `hopper`, `floorSlope` and `launders`: `docs/family-09.md`.
   `assetDrawings("filter-press", { settings: { plates: 30, open: 400 } })` changes a machine; `EQUIPMENT_SETTINGS[id]` lists what each takes, with its range.
   `apart: 100` takes the submersible pump or the disc diffuser apart. `parts: true` adds `data-part-number` to each shape; `data-part`, the ID of its part, is always there.
+  `detail: "seals"` draws a close-up of the submersible pump or the disc diffuser beside its ringed section; `EQUIPMENT_DETAILS[id]` lists them, and
+  `src/equipment-details.mjs` holds them. A piece that only a close-up shows has a number after the parts; its ID is `data-feature`, and `data-part` is the part it belongs to.
   `moveCut(model, "A-A", metres)` moves a section line parallel to a wall; the sheet and all views follow.
 
 - In a host with no imports, such as a chat widget: `dist/processvg.units.browser.js` (structures and machines) or

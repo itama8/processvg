@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="pump-submersible-detail-motor-title" aria-describedby="pump-submersible-detail-motor-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-submersible-detail-motor-title">Close-up: motor</title>
+<desc id="pump-submersible-detail-motor-desc">Submersible sewage pump, motor, close up in section. Sheets and wires are a texture, not a number of them.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M383.91 66.09L386.98 63.02M383.91 72.09L390.51 65.49M383.91 78.09L393.98 68.02M383.91 84.09L397.37 70.63M383.91 90.09L400.7 73.3M383.91 96.09L403.95 76.05M383.91 102.09L407.15 78.85M383.91 108.09L410.26 81.74M383.91 114.09L404.69 93.31M406.63 91.38L413.33 84.67M383.91 120.09L404.69 99.31M383.91 126.09L404.69 105.31M383.91 132.09L404.69 111.31M383.91 138.09L404.69 117.31M383.91 144.09L404.69 123.31M383.91 150.09L404.69 129.31M383.91 156.09L404.69 135.31M383.91 162.09L404.69 141.31M383.91 168.09L404.69 147.31M383.91 174.09L404.69 153.31M383.91 180.09L404.69 159.31M383.91 186.09L404.69 165.31M383.91 192.09L404.69 171.31M383.91 198.09L404.69 177.31M383.91 204.09L404.69 183.31M383.91 210.09L404.69 189.31M383.91 216.09L404.69 195.31M383.91 222.09L404.69 201.31M383.91 228.09L404.69 207.31M383.91 234.09L404.69 213.31M383.91 240.09L404.69 219.31M383.91 246.09L404.69 225.31M383.91 252.09L404.69 231.31M383.91 258.09L404.69 237.31M383.91 264.09L404.69 243.31M383.91 270.09L404.69 249.31M383.91 276.09L404.69 255.31M383.91 282.09L404.69 261.31M383.91 288.09L404.69 267.31M383.91 294.09L404.69 273.31M383.91 300.09L404.69 279.31M383.91 306.09L404.69 285.31M383.91 312.09L404.69 291.31M383.91 318.09L404.69 297.31M383.91 324.09L404.69 303.31M383.91 330.09L404.69 309.31M383.91 336.09L404.69 315.31M383.91 342.09L404.69 321.31M383.91 348.09L404.69 327.31M383.91 354.09L404.69 333.31M383.91 360.09L404.69 339.31M383.91 366.09L404.69 345.31M383.91 372.09L404.69 351.31M383.91 378.09L404.69 357.31" data-feature="motor" data-part="motor" />
+<path d="M374.72 56.72L383.91 65.91M368.72 56.72L383.91 71.91M362.72 56.72L383.91 77.91M356.72 56.72L380.65 80.65M350.72 56.72L374.97 80.97M344.72 56.72L369.29 81.29M338.72 56.72L363.61 81.61M332.72 56.72L357.93 81.93M326.72 56.72L352.24 82.24M320.72 56.72L346.56 82.56M314.72 56.72L340.88 82.88M308.72 56.72L335.2 83.2M302.72 56.72L329.52 83.52M296.72 56.72L323.84 83.84M290.72 56.72L318.16 84.16M284.72 56.72L312.47 84.47M278.72 56.72L306.79 84.79M272.72 56.72L301.11 85.11M266.72 56.72L295.43 85.43M260.72 56.72L289.75 85.75M254.72 56.72L284.07 86.07M248.72 56.72L278.39 86.39M242.72 56.72L272.7 86.7M236.72 56.72L267.02 87.02M230.72 56.72L261.34 87.34M224.72 56.72L255.66 87.66M218.72 56.72L249.98 87.98M212.72 56.72L244.3 88.3M206.72 56.72L238.62 88.62M200.72 56.72L232.93 88.93M194.72 56.72L227.25 89.25M188.72 56.72L200.59 68.59M201.33 69.33L225.08 93.08M182.79 56.79L194.59 68.59M201.33 75.33L225.08 99.08M179.06 59.06L188.59 68.59M201.33 81.33L225.08 105.08M175.42 61.42L182.59 68.59M201.33 87.33L225.08 111.08M171.82 63.82L176.59 68.59M201.33 93.33L221.13 113.13M168.33 66.33L170.59 68.59M201.33 99.33L215.13 113.13M201.33 105.33L209.13 113.13M201.33 111.33L203.13 113.13" data-feature="bracket" />
+<path d="M269.69 30.31L269.69 30.31M275.91 30.09L275.91 30.09M281.96 30.04L281.96 30.04M287.83 30.17L287.83 30.17M293.48 30.52L293.48 30.52M299.01 30.99L299.01 30.99M304.42 31.58L304.42 31.58M309.63 32.37L309.63 32.37M314.76 33.24L314.76 33.24M319.77 34.23L319.77 34.23M324.64 35.36L324.64 35.36M329.45 36.55L329.45 36.55M333.98 38.02L334.09 37.91M337.75 40.25L338.68 39.32M340.75 43.25L343.16 40.84M343.75 46.25L347.55 42.45M346.75 49.25L351.87 44.13M349.75 52.25L356.06 45.94M352.75 55.25L360.23 47.77M357.28 56.72L364.25 49.75M363.28 56.72L368.25 51.75M369.28 56.72L372.12 53.88M375.28 56.72L375.96 56.04" data-feature="motor" data-part="motor" />
+<path d="M164.22 75.78L168.44 71.56M164.22 81.78L174.24 71.76M164.22 87.78L174.24 77.76M164.22 93.78L172.03 85.97M164.22 99.78L171.09 92.91M164.22 105.78L172.85 97.15M165.84 110.16L174.24 101.76M171.84 110.16L174.24 107.76" data-feature="race" data-part="bearing" />
+<path d="M189.82 74.18L192.44 71.56M189.82 80.18L198.44 71.56M191.3 84.7L199.84 76.16M193 89L199.84 82.16M191.8 96.2L199.84 88.16M189.82 104.18L199.84 94.16M189.84 110.16L199.84 100.16M195.84 110.16L199.84 106.16" data-feature="race" data-part="bearing" />
+<path d="M262.69 154.69L266.64 158.64M256.69 154.69L266.64 164.64M250.69 154.69L266.64 170.64M244.69 154.69L265.47 175.47M238.69 154.69L259.47 175.47M232.69 154.69L253.47 175.47M226.69 154.69L247.47 175.47M220.69 154.69L241.47 175.47M220.63 160.63L235.47 175.47M220.63 166.63L229.47 175.47M220.63 172.63L223.47 175.47" data-feature="endring" />
+</g>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M220.63 175.47L266.64 175.47L266.64 154.69L220.63 154.69Z" data-feature="rotor" />
+<path d="M164.22 370.65L164.22 69.35" data-feature="shaft" />
+<path d="M98.91 162.51L98.91 277.49" data-feature="shaft" />
+<circle cx="182.03" cy="90.86" r="10.39" data-feature="race" data-part="bearing" />
+<path d="M288.91 175.47L288.91 148.75L306.72 130.94L351.25 130.94L369.06 148.75L369.06 175.47Z" data-feature="winding" data-part="stator" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M428.44 338.6L428.44 101.4" data-feature="fin" data-part="motor" />
+<path d="M275.55 407.03L313.46 407.03" data-feature="sheets" data-part="stator" />
+<path d="M246.54 407.03L266.64 407.03" data-feature="rotor" />
+<path d="M275.55 395.16L353.62 395.16" data-feature="sheets" data-part="stator" />
+<path d="M206.38 395.16L266.64 395.16" data-feature="rotor" />
+<path d="M275.55 383.28L377.16 383.28" data-feature="sheets" data-part="stator" />
+<path d="M182.84 383.28L266.64 383.28" data-feature="rotor" />
+<path d="M275.55 371.41L383.91 371.41" data-feature="sheets" data-part="stator" />
+<path d="M165.21 371.41L266.64 371.41" data-feature="rotor" />
+<path d="M275.55 359.53L383.91 359.53" data-feature="sheets" data-part="stator" />
+<path d="M164.22 359.53L266.64 359.53" data-feature="rotor" />
+<path d="M275.55 347.66L383.91 347.66" data-feature="sheets" data-part="stator" />
+<path d="M164.22 347.66L266.64 347.66" data-feature="rotor" />
+<path d="M275.55 335.78L383.91 335.78" data-feature="sheets" data-part="stator" />
+<path d="M164.22 335.78L266.64 335.78" data-feature="rotor" />
+<path d="M275.55 323.91L383.91 323.91" data-feature="sheets" data-part="stator" />
+<path d="M164.22 323.91L266.64 323.91" data-feature="rotor" />
+<path d="M275.55 312.03L383.91 312.03" data-feature="sheets" data-part="stator" />
+<path d="M164.22 312.03L266.64 312.03" data-feature="rotor" />
+<path d="M275.55 300.16L383.91 300.16" data-feature="sheets" data-part="stator" />
+<path d="M164.22 300.16L266.64 300.16" data-feature="rotor" />
+<path d="M275.55 288.28L383.91 288.28" data-feature="sheets" data-part="stator" />
+<path d="M164.22 288.28L266.64 288.28" data-feature="rotor" />
+<path d="M275.55 276.41L383.91 276.41" data-feature="sheets" data-part="stator" />
+<path d="M164.22 276.41L266.64 276.41" data-feature="rotor" />
+<path d="M275.55 264.53L383.91 264.53" data-feature="sheets" data-part="stator" />
+<path d="M164.22 264.53L266.64 264.53" data-feature="rotor" />
+<path d="M275.55 252.66L383.91 252.66" data-feature="sheets" data-part="stator" />
+<path d="M164.22 252.66L266.64 252.66" data-feature="rotor" />
+<path d="M275.55 240.78L383.91 240.78" data-feature="sheets" data-part="stator" />
+<path d="M164.22 240.78L266.64 240.78" data-feature="rotor" />
+<path d="M275.55 228.91L383.91 228.91" data-feature="sheets" data-part="stator" />
+<path d="M164.22 228.91L266.64 228.91" data-feature="rotor" />
+<path d="M275.55 217.03L383.91 217.03" data-feature="sheets" data-part="stator" />
+<path d="M164.22 217.03L266.64 217.03" data-feature="rotor" />
+<path d="M275.55 205.16L383.91 205.16" data-feature="sheets" data-part="stator" />
+<path d="M164.22 205.16L266.64 205.16" data-feature="rotor" />
+<path d="M275.55 193.28L383.91 193.28" data-feature="sheets" data-part="stator" />
+<path d="M164.22 193.28L266.64 193.28" data-feature="rotor" />
+<path d="M275.55 181.41L383.91 181.41" data-feature="sheets" data-part="stator" />
+<path d="M164.22 181.41L266.64 181.41" data-feature="rotor" />
+<circle cx="300.04" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="311.62" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="323.2" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="334.77" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="346.35" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="357.93" cy="166.56" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="300.04" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="311.62" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="323.2" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="334.77" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="346.35" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="357.93" cy="154.69" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="311.62" cy="142.81" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="323.2" cy="142.81" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="334.77" cy="142.81" r="4.3" data-feature="winding" data-part="stator" />
+<circle cx="346.35" cy="142.81" r="4.3" data-feature="winding" data-part="stator" />
+<path d="M98.91 276.41L98.57 276.41" data-feature="rotor" />
+<path d="M98.91 264.53L95.29 264.53" data-feature="rotor" />
+<path d="M98.91 252.66L92.83 252.66" data-feature="rotor" />
+<path d="M98.91 240.78L91.14 240.78" data-feature="rotor" />
+<path d="M98.91 228.91L90.21 228.91" data-feature="rotor" />
+<path d="M98.91 217.03L90.02 217.03" data-feature="rotor" />
+<path d="M98.91 205.16L90.58 205.16" data-feature="rotor" />
+<path d="M98.91 193.28L91.89 193.28" data-feature="rotor" />
+<path d="M98.91 181.41L93.96 181.41" data-feature="rotor" />
+<circle cx="280" cy="220" r="190" data-feature="window" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M404.69 363.36L404.69 92.34L415.58 86.9" data-feature="motor" data-part="motor" />
+<path d="M383.91 60.93L383.91 379.07" data-feature="motor" data-part="motor" />
+<path d="M383.91 379.07L383.91 175.47L275.55 175.47L275.55 409.95" data-feature="stator" data-part="stator" />
+<path d="M266.64 409.53L266.64 175.47L164.22 175.47L164.22 370.65" data-feature="rotor" />
+<path d="M95.29 175.47L98.91 175.47L98.91 277.49" data-feature="rotor" />
+<path d="M182.84 56.72L377.16 56.72" data-feature="bracket" />
+<path d="M383.91 60.93L383.91 80.47L225.08 89.38L225.08 113.13L201.33 113.13L201.33 68.59L165.21 68.59" data-feature="bracket" />
+<path d="M377.16 56.72L354.22 56.72L336.41 38.91L331.56 37.13" data-feature="motor" data-part="motor" />
+<path d="M164.22 110.16L174.24 110.16L174.24 98.81L173.9 98.47L173.58 98.11L173.28 97.74L172.99 97.36L172.72 96.96L172.47 96.56L172.23 96.14L172.01 95.72L171.81 95.28L171.63 94.84L171.47 94.39L171.33 93.93L171.21 93.47L171.11 93L171.02 92.53L170.96 92.05L170.92 91.58L170.9 91.1L170.9 90.62L170.92 90.14L170.96 89.67L171.02 89.19L171.11 88.72L171.21 88.25L171.33 87.79L171.47 87.33L171.63 86.88L171.81 86.44L172.01 86L172.23 85.58L172.47 85.16L172.72 84.75L172.99 84.36L173.28 83.98L173.58 83.61L173.9 83.25L174.24 82.91L174.24 71.56L164.22 71.56Z" data-feature="race" data-part="bearing" />
+<path d="M199.84 110.16L189.82 110.16L189.82 98.81L190.16 98.47L190.48 98.11L190.78 97.74L191.07 97.36L191.34 96.96L191.59 96.56L191.83 96.14L192.05 95.72L192.25 95.28L192.43 94.84L192.59 94.39L192.73 93.93L192.85 93.47L192.96 93L193.04 92.53L193.1 92.05L193.14 91.58L193.16 91.1L193.16 90.62L193.14 90.14L193.1 89.67L193.04 89.19L192.96 88.72L192.85 88.25L192.73 87.79L192.59 87.33L192.43 86.88L192.25 86.44L192.05 86L191.83 85.58L191.59 85.16L191.34 84.75L191.07 84.36L190.78 83.98L190.48 83.61L190.16 83.25L189.82 82.91L189.82 71.56L199.84 71.56Z" data-feature="race" data-part="bearing" />
+<path d="M220.63 175.47L266.64 175.47L266.64 154.69L220.63 154.69Z" data-feature="endring" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="24" cy="90.86" r="9" data-callout="13" data-part="bearing" data-feature="race" />
+<path d="M33 90.86L182.03 90.86" data-callout="13" data-part="bearing" data-feature="race" />
+<circle cx="24" cy="142.69" r="9" data-callout="18" data-feature="shaft" />
+<path d="M33 142.92L143.44 145.78" data-callout="18" data-feature="shaft" />
+<circle cx="24" cy="166.69" r="9" data-callout="17" data-feature="endring" />
+<path d="M33 166.55L232.5 163.59" data-callout="17" data-feature="endring" />
+<circle cx="24" cy="294.22" r="9" data-callout="16" data-feature="rotor" />
+<path d="M33 294.22L205.78 294.22" data-callout="16" data-feature="rotor" />
+<circle cx="536" cy="154.69" r="9" data-callout="15" data-part="stator" data-feature="winding" />
+<path d="M527 154.69L351.25 154.69" data-callout="15" data-part="stator" data-feature="winding" />
+<circle cx="536" cy="264.53" r="9" data-callout="14" data-part="stator" data-feature="sheets" />
+<path d="M527 264.53L354.22 264.53" data-callout="14" data-part="stator" data-feature="sheets" />
+<circle cx="536" cy="338.75" r="9" data-callout="4" data-part="motor" data-feature="motor" />
+<path d="M527 338.75L395.78 338.75" data-callout="4" data-part="motor" data-feature="motor" />
+</g>
+<g fill="currentColor">
+<circle cx="182.03" cy="90.86" r="1.6" fill="currentColor" stroke="none" data-callout="13" data-part="bearing" data-feature="race" />
+<circle cx="143.44" cy="145.78" r="1.6" fill="currentColor" stroke="none" data-callout="18" data-feature="shaft" />
+<circle cx="232.5" cy="163.59" r="1.6" fill="currentColor" stroke="none" data-callout="17" data-feature="endring" />
+<circle cx="205.78" cy="294.22" r="1.6" fill="currentColor" stroke="none" data-callout="16" data-feature="rotor" />
+<circle cx="351.25" cy="154.69" r="1.6" fill="currentColor" stroke="none" data-callout="15" data-part="stator" data-feature="winding" />
+<circle cx="354.22" cy="264.53" r="1.6" fill="currentColor" stroke="none" data-callout="14" data-part="stator" data-feature="sheets" />
+<circle cx="395.78" cy="338.75" r="1.6" fill="currentColor" stroke="none" data-callout="4" data-part="motor" data-feature="motor" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="24" y="94.46" text-anchor="middle" data-callout="13" data-part="bearing" data-feature="race">13</text>
+<text x="24" y="146.29" text-anchor="middle" data-callout="18" data-feature="shaft">18</text>
+<text x="24" y="170.29" text-anchor="middle" data-callout="17" data-feature="endring">17</text>
+<text x="24" y="297.82" text-anchor="middle" data-callout="16" data-feature="rotor">16</text>
+<text x="536" y="158.29" text-anchor="middle" data-callout="15" data-part="stator" data-feature="winding">15</text>
+<text x="536" y="268.13" text-anchor="middle" data-callout="14" data-part="stator" data-feature="sheets">14</text>
+<text x="536" y="342.35" text-anchor="middle" data-callout="4" data-part="motor" data-feature="motor">4</text>
+</g>
+</svg>

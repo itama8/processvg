@@ -16,6 +16,24 @@
      "file": "equipment/pump-submersible/outside.svg"
     }
    ],
+   "closeUps": [
+    {
+     "title": "Close-up: motor",
+     "file": "equipment/pump-submersible/detail-motor.svg"
+    },
+    {
+     "title": "Close-up: seal chamber",
+     "file": "equipment/pump-submersible/detail-seals.svg"
+    },
+    {
+     "title": "Close-up: impeller",
+     "file": "equipment/pump-submersible/detail-impeller.svg"
+    },
+    {
+     "title": "Close-up: coupling",
+     "file": "equipment/pump-submersible/detail-coupling.svg"
+    }
+   ],
    "parts": [
     {
      "number": 1,
@@ -99,6 +117,120 @@
      "source": "WS-2024-A:F5.9"
     }
    ],
+   "pieces": [
+    {
+     "number": 13,
+     "id": "race",
+     "name": "Ball bearing",
+     "known": "Balls between an inner ring that turns and an outer one that does not",
+     "of": "bearing"
+    },
+    {
+     "number": 14,
+     "id": "sheets",
+     "name": "Stator sheets",
+     "known": "A stack of thin steel sheets, which keeps down the heat",
+     "of": "stator"
+    },
+    {
+     "number": 15,
+     "id": "winding",
+     "name": "Winding",
+     "known": "Wire, set in resin; class F",
+     "source": "SEW-2013-A:5.12.3.18",
+     "of": "stator"
+    },
+    {
+     "number": 16,
+     "id": "rotor",
+     "name": "Rotor",
+     "known": "Turned by the field of the stator, across a narrow gap"
+    },
+    {
+     "number": 17,
+     "id": "endring",
+     "name": "Rotor end ring",
+     "known": "Joins the bars in the rotor",
+     "of": "rotor"
+    },
+    {
+     "number": 18,
+     "id": "shaft",
+     "name": "Shaft",
+     "known": "Carries the rotor and the impeller"
+    },
+    {
+     "number": 19,
+     "id": "chamber",
+     "name": "Oil chamber",
+     "known": "Keeps the sewage two seals away from the motor. Water in its oil means that the lower seal leaks"
+    },
+    {
+     "number": 20,
+     "id": "seat",
+     "name": "Fixed seal ring",
+     "known": "Silicon carbide; stands still in its plate",
+     "source": "SEW-2013-A:5.12.3.18",
+     "of": "seal"
+    },
+    {
+     "number": 21,
+     "id": "face",
+     "name": "Turning seal ring",
+     "known": "Silicon carbide; turns with the shaft and runs on the fixed one",
+     "source": "SEW-2013-A:5.12.3.18",
+     "of": "seal"
+    },
+    {
+     "number": 22,
+     "id": "spring",
+     "name": "Seal spring",
+     "known": "Keeps the rings of both seals pressed together",
+     "of": "seal"
+    },
+    {
+     "number": 23,
+     "id": "cup",
+     "name": "Rubber cup",
+     "known": "Seals the fixed ring into its plate",
+     "of": "seal"
+    },
+    {
+     "number": 24,
+     "id": "wear",
+     "name": "Wear ring",
+     "known": "Keeps the gap round the impeller’s eye small, and can be changed",
+     "of": "casing"
+    },
+    {
+     "number": 25,
+     "id": "key",
+     "name": "Key",
+     "known": "Turns the impeller with the shaft",
+     "of": "impeller"
+    },
+    {
+     "number": 26,
+     "id": "screw",
+     "name": "Impeller screw",
+     "known": "Holds the impeller on the end of the shaft",
+     "of": "impeller"
+    },
+    {
+     "number": 27,
+     "id": "solid",
+     "name": "Largest solid",
+     "known": "A ball of 75 mm goes through",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 28,
+     "id": "lip",
+     "name": "Lip",
+     "known": "Lies against the foot and closes the gap between the two faces",
+     "of": "ring"
+    }
+   ],
    "notes": [
     "The two sides of the casing differ because the volute grows on its way round to the outlet.",
     "Tinted: the way of the sewage from the suction to the riser."
@@ -139,6 +271,20 @@
     {
      "title": "Along the pipe, from beside and from above. Millimetres",
      "file": "equipment/diffuser-disc/outside.svg"
+    }
+   ],
+   "closeUps": [
+    {
+     "title": "Close-up: rim",
+     "file": "equipment/diffuser-disc/detail-rim.svg"
+    },
+    {
+     "title": "Close-up: valve",
+     "file": "equipment/diffuser-disc/detail-valve.svg"
+    },
+    {
+     "title": "Close-up: saddle",
+     "file": "equipment/diffuser-disc/detail-saddle.svg"
     }
    ],
    "parts": [
@@ -201,6 +347,37 @@
      "id": "stand",
      "name": "Pipe stand",
      "known": "Holds the pipe off the floor"
+    }
+   ],
+   "pieces": [
+    {
+     "number": 10,
+     "id": "slit",
+     "name": "Slit",
+     "known": "The air opens it by stretching the membrane, and it shuts without air",
+     "source": "ME-2003:F5-56",
+     "of": "membrane"
+    },
+    {
+     "number": 11,
+     "id": "pad",
+     "name": "Valve pad",
+     "known": "Comes down on the hole when the air stops, so that no water runs back into the pipe",
+     "source": "ME-2003:F5-56",
+     "of": "limiter"
+    },
+    {
+     "number": 12,
+     "id": "stop",
+     "name": "Stop",
+     "known": "Lets the valve rise only so far. Air goes past beside it",
+     "of": "thread"
+    },
+    {
+     "number": 13,
+     "id": "gasket",
+     "name": "Rubber seals",
+     "known": "One on the pipe round its hole, one under the disc"
     }
    ],
    "notes": [

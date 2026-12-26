@@ -76,7 +76,7 @@ export function figureShapes({ placements, callouts = [], columns = {}, dimensio
     for (const [i, { number, point, part, data: more }] of row.entries()) {
       const centre = upright ? [line, places[i]] : [places[i], line];
       const far = Math.hypot(point[0] - centre[0], point[1] - centre[1]), edge = centre.map((c, k) => c + (point[k] - c) * BALLOON / far);
-      const data = part && { callout: number, part, ...more };
+      const data = (part || more) && { callout: number, part, ...more };
       shapes.push({ c: [...centre, BALLOON], role: "leader", data }, { d: draw([edge, point]), role: "leader", data }, { c: [...point, 1.6], role: "dot", fill: "solid", data });
       shapes.push({ t: [centre[0], centre[1] + 3.6, String(number)], data });
     }

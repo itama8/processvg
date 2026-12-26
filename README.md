@@ -2,7 +2,7 @@
 
 A library of ready-to-use SVGs for process engineering, and a JavaScript API to compose P&IDs, equipment drawings and treatment-structure sections.
 
-**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, change a machine or pick out one of its parts, take a pump apart, share what you made as a link, and copy or download the SVG, PNG or code.
+**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, change a machine or pick out one of its parts, take a pump apart, look at it close up, share what you made as a link, and copy or download the SVG, PNG or code.
 
 Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) ([source](https://github.com/pasqualevitiello/plotter)), vendored in [`vendor/plotter/`](vendor/plotter/).
 
@@ -169,6 +169,8 @@ console.log(EQUIPMENT_SETTINGS["filter-press"]); // chamber, plates, open
 ```
 
 `{ settings: { apart: 100 } }` draws the submersible pump or the disc diffuser in parts. Every shape of a numbered part has its ID as `data-part`, and `{ parts: true }` adds the number as `data-part-number`, for a page that lets a reader pick one.
+
+The pump and the diffuser also have close-ups: the motor, seal chamber, impeller and coupling, and the rim, valve and saddle. `assetDrawings("pump-submersible", { detail: "seals" })` gives one with its place ringed in the section, and `EQUIPMENT_DETAILS` lists them. As files they are `detail-*.svg` beside the other views.
 
 Pass `{ profile: "print" }` to `svgDoc` or `assetDrawings` for black ink on white paper, or `{ profile: "inline" }` for hosts that do not allow `<style>` elements.
 

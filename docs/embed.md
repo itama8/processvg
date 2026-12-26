@@ -120,6 +120,10 @@ for (const mark of place.querySelectorAll('[data-part="impeller"]')) {
 for (const fluid of place.querySelectorAll("[data-fluid]")) fluid.setAttribute("fill", "#2f7fc4");
 ```
 
+The pump and the diffuser have close-ups. `assetDrawings(id, { detail: "seals" })` gives the section with a ring round the place, and then the close-up;
+`EQUIPMENT_DETAILS[id]` lists them. Pieces that only a close-up shows are in `assetSheet(id).pieces`: find one by `data-feature`. Its `data-part` is the
+numbered part it belongs to, if there is one, and its `data-part-number` is its own number and then that part's.
+
 A part can be hidden in a view: look in its `views`. The chamber of the filter press is a space, so only its number is marked. The numbered
 parts of a structure's full sheet have no `id` yet.
 

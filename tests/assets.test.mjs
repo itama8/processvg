@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { seenBeyond } from "../src/structure-beyond.mjs";
-import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_SETTINGS, assetDrawings, assetSheet, assetSheetHtml, createStructureModel, equipmentView, moveCut, projectStructure } from "../src/index.mjs";
+import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_DETAILS, EQUIPMENT_SETTINGS, assetDrawings, assetSheet, assetSheetHtml, createStructureModel, equipmentView, moveCut, projectStructure } from "../src/index.mjs";
 
 const structures = Object.keys(CONSTRUCTION_DEFAULTS).map((kind) => createStructureModel(kind, { construction: true }));
 
@@ -221,4 +221,32 @@ test("a pump and a diffuser come apart in their section, with every number still
     assert.equal(equipmentView(id, "section", { apart: 100 }).fluid.length, 0);
     assert.equal(assetSheet(id, { settings: { apart: 100 } }).parts.length, assetSheet(id).parts.length);
   }
+});
+
+test("a close-up shows its place in the section, stays inside its window, and numbers only what is in it", () => {
+  for (const [id, views] of Object.entries(EQUIPMENT_DETAILS)) {
+    const [section] = assetDrawings(id), { parts, pieces, details } = assetSheet(id), shown = new Set();
+    assert.deepEqual(details.map((one) => one.id), views.map((one) => `${id}-detail-${one.id}`));
+    for (const [i, { id: detail }] of views.entries()) {
+      const [ringed, close] = assetDrawings(id, { detail, parts: true }), { placements: [{ view }], callouts } = details[i];
+      assert.equal(close.id, details[i].id);
+      assert.notEqual(ringed.svg.replace(/ data-part-number="[^"]*"/g, ""), section.svg);
+      const { centre: [x, z], radius } = view.primitives.at(-1), edge = radius * 1.0001;
+      for (const one of view.primitives) for (const [u, v] of one.points ?? []) assert.ok(Math.hypot(u - x, v - z) <= edge, `${id} ${detail} ${one.id}`);
+      for (const ring of [...view.fluid, ...view.materials.flatMap(({ rings }) => rings)]) for (const [u, v] of ring) assert.ok(Math.hypot(u - x, v - z) <= edge, `${id} ${detail}`);
+      for (const { number } of callouts) {
+        assert.ok(number >= 1 && number <= parts.length + pieces.length);
+        assert.match(close.svg, new RegExp(` data-callout="${number}"`));
+        shown.add(number);
+        const own = [...parts, ...pieces][number - 1], marks = [...close.svg.matchAll(/<(?:path|circle)[^>]* data-feature="([^"]*)"[^>]*>/g)].filter(([mark]) => !mark.includes("data-callout"));
+        assert.ok(marks.some(([mark, feature]) => feature === own.id && mark.includes(` data-part-number="${number}`)), `${id} ${detail}: ${own.name}`);
+      }
+    }
+    for (const { number, name } of pieces) assert.ok(shown.has(number), `${id}: ${name} is in no close-up`);
+    for (const { key, min, max } of EQUIPMENT_SETTINGS[id]) for (const value of [min, max]) for (const { svg } of assetDrawings(id, { settings: { [key]: value }, details: true })) assert.doesNotMatch(svg, /NaN|Infinity|undefined/);
+    assert.throws(() => assetDrawings(id, { detail: "nowhere" }), /Unknown close-up nowhere/);
+  }
+  // With the pump up, the coupling is left without its claw.
+  const numbers = (settings) => assetSheet("pump-submersible", { settings }).details.at(-1).callouts.map(({ number }) => number);
+  assert.ok(numbers().includes(10) && !numbers({ lift: 600 }).includes(10) && numbers({ lift: 600 }).includes(12));
 });

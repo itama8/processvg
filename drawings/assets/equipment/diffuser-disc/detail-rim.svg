@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="diffuser-disc-detail-rim-title" aria-describedby="diffuser-disc-detail-rim-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="diffuser-disc-detail-rim-title">Close-up: rim</title>
+<desc id="diffuser-disc-detail-rim-desc">Membrane disc diffuser, rim, close up in section. Tinted: the way of the air.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g fill="currentColor" fill-opacity="0.055" stroke="none">
+<path data-processvg-fluid="" d="M129.26 104.34L124.36 111.02L119.76 117.91L115.46 125L111.47 132.27L107.8 139.7L104.46 147.29L101.46 155.02L98.79 162.87L96.47 170.82L94.5 178.88L92.89 187.01L91.63 195.2L90.72 203.44L90.56 205.93L385.56 205.93L385.56 177.78L357.41 165.29L329.26 153.79L301.11 143.3L272.96 133.81L244.81 125.31L216.67 117.82L188.52 111.32L160.37 105.83L132.22 101.33L131.73 101.27Z" data-fluid="air" />
+</g>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M379.93 205.93L385.56 211.56M373.93 205.93L385.56 217.56M367.93 205.93L385.56 223.56M361.93 205.93L385.56 229.56M355.93 205.93L385.56 235.56M349.93 205.93L385.56 241.56M343.93 205.93L385.56 247.56M337.93 205.93L385.56 253.56M331.93 205.93L385.56 259.56M325.93 205.93L385.56 265.56M319.93 205.93L385.56 271.56M313.93 205.93L385.56 277.56M307.93 205.93L385.56 283.56M301.93 205.93L385.56 289.56M295.93 205.93L324.07 234.07M330.3 240.3L385.56 295.56M289.93 205.93L318.07 234.07M331.5 247.5L385.56 301.56M283.93 205.93L312.07 234.07M332.7 254.7L385.56 307.56M277.93 205.93L306.07 234.07M333.9 261.9L385.56 313.56M271.93 205.93L300.07 234.07M335.1 269.1L384.52 318.52M265.93 205.93L294.07 234.07M336.3 276.3L378.52 318.52M259.93 205.93L288.07 234.07M337.5 283.5L372.52 318.52M253.93 205.93L282.07 234.07M338.7 290.7L366.52 318.52M247.93 205.93L276.07 234.07M339.9 297.9L360.52 318.52M241.93 205.93L270.07 234.07M341.1 305.1L354.52 318.52M235.93 205.93L264.07 234.07M342.3 312.3L348.52 318.52M229.93 205.93L258.07 234.07M223.93 205.93L252.07 234.07M217.93 205.93L246.07 234.07M211.93 205.93L240.07 234.07M205.93 205.93L234.07 234.07M199.93 205.93L228.07 234.07M193.93 205.93L222.07 234.07M187.93 205.93L216.07 234.07M181.93 205.93L210.07 234.07M175.93 205.93L204.07 234.07M169.93 205.93L198.07 234.07M163.93 205.93L192.07 234.07M157.93 205.93L186.07 234.07M151.93 205.93L180.07 234.07M145.93 205.93L174.07 234.07M139.93 205.93L168.07 234.07M133.93 205.93L162.07 234.07M127.93 205.93L156.07 234.07M121.93 205.93L150.07 234.07M115.93 205.93L144.07 234.07M109.93 205.93L138.07 234.07M103.93 205.93L132.07 234.07M97.93 205.93L126.07 234.07M91.93 205.93L120.07 234.07M90.28 210.28L114.07 234.07M90.09 216.09L108.07 234.07M90.04 222.04L102.07 234.07M90.18 228.18L96.07 234.07" data-feature="disc" data-part="disc" />
+<path d="M410.89 225.11L416 220M410.89 231.11L422 220M410.89 237.11L428 220M410.89 243.11L434 220M410.89 249.11L440 220M410.89 255.11L441.85 224.15M410.89 261.11L441.85 230.15M410.89 267.11L441.85 236.15M410.89 273.11L441.85 242.15M410.89 279.11L441.85 248.15M410.89 285.11L441.85 254.15M410.89 291.11L441.85 260.15M410.89 297.11L441.85 266.15M416.59 297.41L441.85 272.15M422.59 297.41L441.85 278.15M428.59 297.41L441.85 284.15M434.59 297.41L441.85 290.15M440.59 297.41L441.85 296.15" data-feature="clamp" data-part="clamp" />
+<path d="M378.11 156.11L392.89 170.89M367.29 151.29L403.69 187.69M356.69 146.69L410.89 200.89M346.4 142.4L378.65 174.65M385.98 181.98L410.89 206.89M336.32 138.32L367.81 169.81M386.64 188.64L410.89 212.89M326.41 134.41L357.2 165.2M387.31 195.31L410.89 218.89M316.71 130.71L346.9 160.9M387.98 201.98L410.89 224.89M307.23 127.23L336.81 156.81M388.37 208.37L410.89 230.89M297.89 123.89L326.89 152.89M388.37 214.37L410.89 236.89M288.71 120.71L317.19 149.19M388.37 220.37L410.89 242.89M279.73 117.73L307.7 145.7M388.37 226.37L410.89 248.89M270.86 114.86L298.34 142.34M388.37 232.37L410.89 254.89M262.15 112.15L289.17 139.17M388.37 238.37L410.89 260.89M253.58 109.58L280.18 136.18M388.37 244.37L410.89 266.89M245.1 107.1L271.29 133.29M388.37 250.37L410.89 272.89M236.81 104.81L262.58 130.58M388.37 256.37L410.89 278.89M228.59 102.59L254 128M388.37 262.37L410.89 284.89M220.51 100.51L245.52 125.52M388.37 268.37L410.89 290.89M212.53 98.53L237.22 123.22M388.37 274.37L410.89 296.89M204.64 96.64L228.99 120.99M388.37 280.37L410.89 302.89M196.88 94.88L220.91 118.91M388.37 286.37L410.89 308.89M189.17 93.17L212.92 116.92M388.37 292.37L410.89 314.89M181.62 91.62L205.03 115.03M388.37 298.37L410.89 320.89M174.09 90.09L197.26 113.26M388.37 304.37L410.89 326.89M166.71 88.71L189.55 111.55M388.37 310.37L410.74 332.74M159.36 87.36L181.99 109.99M388.37 316.37L407.74 335.74M152.14 86.14L174.45 108.45M387.33 321.33L404.74 338.74M145.65 85.65L167.07 107.07M381.33 321.33L399.63 339.63M142.72 88.72L159.71 105.71M375.33 321.33L393.63 339.63M139.79 91.79L152.5 104.5M369.33 321.33L387.63 339.63M136.98 94.98L145.3 103.3M363.33 321.33L381.63 339.63M134.19 98.19L138.24 102.24M357.33 321.33L375.63 339.63M351.33 321.33L369.63 339.63M350.37 326.37L363.63 339.63M350.37 332.37L357.63 339.63M350.37 338.37L351.63 339.63" data-feature="membrane" data-part="membrane" />
+</g>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M135.74 101.33L135.74 96.35" data-feature="slit" data-part="membrane" />
+<path d="M170.93 108.45L170.93 90.15" data-feature="slit" data-part="membrane" />
+<path d="M177.96 108.45L177.96 90.15" data-feature="slit" data-part="membrane" />
+<path d="M213.15 117.82L213.15 99.52" data-feature="slit" data-part="membrane" />
+<path d="M220.19 117.82L220.19 99.52" data-feature="slit" data-part="membrane" />
+<path d="M255.37 129.43L255.37 111.14" data-feature="slit" data-part="membrane" />
+<path d="M262.41 129.43L262.41 111.14" data-feature="slit" data-part="membrane" />
+<path d="M297.59 143.3L297.59 125" data-feature="slit" data-part="membrane" />
+<path d="M304.63 143.3L304.63 125" data-feature="slit" data-part="membrane" />
+<path d="M339.81 159.41L339.81 141.12" data-feature="slit" data-part="membrane" />
+<path d="M346.85 159.41L346.85 141.12" data-feature="slit" data-part="membrane" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M94.75 262.22L244.81 262.22L315.19 297.41L343.33 297.41" data-feature="disc" data-part="disc" />
+<circle cx="216.67" cy="54.48" r="7.74" data-feature="bubble" />
+<circle cx="343.33" cy="60.9" r="7.74" data-feature="bubble" />
+<circle cx="280" cy="220" r="190" data-feature="window" />
+<path d="M254.646248 182.020418L258.888889 177.777778L254.646248 173.535137" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M90.52 234.07L329.26 234.07L343.33 318.52L385.56 318.52L385.56 205.93L90.52 205.93" data-feature="disc" data-part="disc" />
+<path d="M410.89 297.41L441.85 297.41L441.85 220L410.89 220Z" data-feature="clamp" data-part="clamp" />
+<path d="M131.68 101.26L132.22 101.33L146.3 103.45L160.37 105.83L174.44 108.45L188.52 111.32L202.59 114.44L216.67 117.82L230.74 121.44L244.81 125.31L258.89 129.43L272.96 133.81L287.04 138.43L301.11 143.3L315.19 148.42L329.26 153.79L343.33 159.41L357.41 165.29L371.48 171.41L385.56 177.78L388.37 205.93L388.37 321.33L350.37 321.33L350.37 339.63L403.85 339.63L410.89 332.59L410.89 198.89L385.56 159.48L371.48 153.11L357.41 146.99L343.33 141.12L329.26 135.5L315.19 130.13L301.11 125L287.04 120.13L272.96 115.51L258.89 111.14L244.81 107.02L230.74 103.14L216.67 99.52L202.59 96.15L188.52 93.03L174.44 90.15L160.37 87.53L146.3 85.16L146.17 85.14" data-feature="membrane" data-part="membrane" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="24" cy="108.67" r="9" data-callout="10" data-part="membrane" data-feature="slit" />
+<path d="M33 108.67L216.67 108.67" data-callout="10" data-part="membrane" data-feature="slit" />
+<circle cx="24" cy="220" r="9" data-callout="7" data-part="disc" data-feature="disc" />
+<path d="M33 220L258.89 220" data-callout="7" data-part="disc" data-feature="disc" />
+<circle cx="536" cy="162.26" r="9" data-callout="1" data-part="membrane" data-feature="membrane" />
+<path d="M527 162.26L375 162.26" data-callout="1" data-part="membrane" data-feature="membrane" />
+<circle cx="536" cy="262.22" r="9" data-callout="2" data-part="clamp" data-feature="clamp" />
+<path d="M527 262.22L427.78 262.22" data-callout="2" data-part="clamp" data-feature="clamp" />
+</g>
+<g data-plotter-role="transfer" opacity="0.32" stroke-dasharray="4 6" stroke-linecap="butt">
+<path d="M258.888889 177.777778L153.333333 177.777778" />
+</g>
+<g fill="currentColor">
+<circle cx="216.67" cy="108.67" r="1.6" fill="currentColor" stroke="none" data-callout="10" data-part="membrane" data-feature="slit" />
+<circle cx="258.89" cy="220" r="1.6" fill="currentColor" stroke="none" data-callout="7" data-part="disc" data-feature="disc" />
+<circle cx="375" cy="162.26" r="1.6" fill="currentColor" stroke="none" data-callout="1" data-part="membrane" data-feature="membrane" />
+<circle cx="427.78" cy="262.22" r="1.6" fill="currentColor" stroke="none" data-callout="2" data-part="clamp" data-feature="clamp" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="24" y="112.27" text-anchor="middle" data-callout="10" data-part="membrane" data-feature="slit">10</text>
+<text x="24" y="223.6" text-anchor="middle" data-callout="7" data-part="disc" data-feature="disc">7</text>
+<text x="536" y="165.86" text-anchor="middle" data-callout="1" data-part="membrane" data-feature="membrane">1</text>
+<text x="536" y="265.82" text-anchor="middle" data-callout="2" data-part="clamp" data-feature="clamp">2</text>
+</g>
+</svg>

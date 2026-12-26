@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="pump-submersible-detail-seals-title" aria-describedby="pump-submersible-detail-seals-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-submersible-detail-seals-title">Close-up: seal chamber</title>
+<desc id="pump-submersible-detail-seals-desc">Submersible sewage pump, seal chamber, close up in section. Tinted: the oil.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g fill="currentColor" fill-opacity="0.055" stroke="none">
+<path data-processvg-fluid="" d="M192 308L400 308L400 144L196 144L186 144L186 158L186 164L156 164L156 292L186 292L186 312L192 312Z" data-fluid="oil" />
+</g>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M402 318L408 312M402 324L414 312M402 330L420 312M402 336L426 312M404 340L432 312M410 340L438 312M416.26 339.74L444 312M422.64 339.36L440.76 321.24" data-feature="casing" data-part="casing" />
+<path d="M370 364L372 366M364 364L372 372M358 364L372 378M352 364L372 384M346 364L366.41 384.41M340 364L360.81 384.81M334 364L355.22 385.22M328 364L349.63 385.63M322 364L344.03 386.03M316 364L338.44 386.44M310 364L332.85 386.85M304 364L327.25 387.25M298 364L321.66 387.66M292 364L316.07 388.07M286 364L310.47 388.47M280 364L304.88 388.88M274 364L299.29 389.29M268 364L293.69 389.69M262 364L288.1 390.1M256 364L282.51 390.51M250 364L276.92 390.92M244 364L271.32 391.32M238 364L265.73 391.73M232 364L260.78 392.78M226 364L257.12 395.12M220 364L253.46 397.46M214 364L249.8 399.8M208 364L246.15 402.15M186 348L194 356M202 364L242.49 404.49M180 348L237.05 405.05M174 348L228.99 402.99M168 348L220.35 400.35M162 348L210.97 396.97M156 348L200.59 392.59M156 354L188.42 386.42M156 360L172.88 376.88" data-feature="impeller" data-part="impeller" />
+<path d="M432 108L436.88 112.88M426 108L446.42 128.42M420 108L452.59 140.59M414 108L450 144M408 108L444 144M402 108L438 144M396 108L432 144M390 108L432 150M384 108L432 156M378 108L432 162M372 108L432 168M366 108L432 174M360 108L396 144M400 148L432 180M354 108L390 144M400 154L432 186M348 108L384 144M400 160L432 192M342 108L378 144M400 166L432 198M336 108L372 144M400 172L432 204M262 40L268 46M330 108L366 144M400 178L432 210M256 40L268 52M324 108L360 144M400 184L432 216M250 40L268 58M318 108L354 144M400 190L432 222M244 40L268 64M312 108L348 144M400 196L432 228M238 40L268 70M306 108L342 144M400 202L432 234M238 46L268 76M300 108L336 144M400 208L432 240M238 52L268 82M294 108L330 144M400 214L432 246M238 58L268 88M288 108L324 144M400 220L432 252M456 276L460.17 280.17M238 64L268 94M282 108L318 144M400 226L432 258M450 276L458.65 284.65M238 70L268 100M276 108L312 144M400 232L432 264M444 276L456.99 288.99M238 76L268 106M270 108L306 144M400 238L432 270M438 276L455.28 293.28M238 82L300 144M400 244L432 276M432 276L453.45 297.45M238 88L294 144M400 250L451.57 301.57M238 94L288 144M400 256L449.59 305.59M238 100L282 144M400 262L447.54 309.54M238 106L276 144M400 268L444 312M238 112L270 144M400 274L438 312M232 112L264 144M400 280L432 312M226 112L258 144M400 286L426 312M220 112L252 144M400 292L420 312M214 112L246 144M400 298L414 312M208 112L240 144M400 304L408 312M202 112L234 144M398 308L402 312M196 112L228 144M392 308L400 316M196 118L222 144M386 308L400 322M196 124L216 144M380 308L400 328M196 130L210 144M374 308L400 334M196 136L204 144M368 308L400 340M196 142L198 144M362 308L398 344M356 308L392 344M350 308L386 344M344 308L380 344M338 308L374 344M332 308L368 344M326 308L362 344M320 308L356 344M314 308L350 344M308 308L344 344M302 308L338 344M296 308L332 344M290 308L326 344M284 308L320 344M278 308L314 344M272 308L308 344M266 308L302 344M260 308L296 344M254 308L290 344M248 308L284 344M242 308L278 344M236 308L272 344M230 308L266 344M224 308L260 344M218 308L254 344M212 308L248 344M206 308L242 344M200 308L236 344M194 308L230 344M192 312L224 344M192 318L218 344M192 324L212 344M192 330L206 344M192 336L200 344M192 342L194 344" data-feature="chamber" />
+<path d="M156 78L165.84 68.16M156 84L182.5 57.5M156 90L182.5 63.5M156 96L177.96 74.04M156 102L177.03 80.97M156 108L177.98 86.02M162 108L179.91 90.09M168 108L182.5 93.5M174 108L182.5 99.5M180 108L182.5 105.5" data-feature="race" data-part="bearing" />
+<path d="M209.5 54.5L212 52M209.5 60.5L218 52M209.5 66.5L224 52M212.09 69.91L230 52M214.02 73.98L236 52M214.97 79.03L236 58M214.04 85.96L236 64M209.5 96.5L236 70M209.5 102.5L236 76M210 108L236 82M216 108L236 88M222 108L236 94M228 108L236 100M234 108L236 106" data-feature="race" data-part="bearing" />
+<path d="M186 312L192 318M186 318L192 324M186 324L192 330M186 330L192 336M186 336L192 342M182 338L186 342M176 338L180 342M170 338L174 342M166 340L168 342" data-feature="cup" data-part="seal" />
+<path d="M166 320L172 314M166 326L178 314M166 332L184 314M166 338L186 318M172 338L186 324M178 338L186 330M184 338L186 336" data-feature="seat" data-part="seal" />
+<path d="M178 298L184 304M172 298L184 310M166 298L182 314M160 298L176 314M160 304L170 314M160 310L164 314" data-feature="face" data-part="seal" />
+<path d="M192 114L196 118M186 114L196 124M180 114L184 118M186 120L196 130M174 114L178 118M186 126L196 136M168 114L172 118M186 132L196 142M166 118L166 118M186 138L192 144" data-feature="cup" data-part="seal" />
+<path d="M166 122L170 118M166 128L176 118M166 134L182 118M166 140L186 120M170 142L186 126M176 142L186 132M182 142L186 138" data-feature="seat" data-part="seal" />
+<path d="M178 142L184 148M172 142L184 154M166 142L182 158M160 142L176 158M160 148L170 158M160 154L164 158" data-feature="face" data-part="seal" />
+</g>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M156 363.96L156 76.04" data-feature="shaft" />
+<circle cx="196" cy="80" r="18" data-feature="race" data-part="bearing" />
+<path d="M156 298L186 298L186 292L156 292Z" data-feature="spring" data-part="seal" />
+<path d="M156 158L186 158L186 164L156 164Z" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="282" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="264" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="246" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="228" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="210" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="192" r="5.6" data-feature="spring" data-part="seal" />
+<circle cx="172" cy="174" r="5.6" data-feature="spring" data-part="seal" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M372 386.24L372 384" data-feature="vane" data-part="impeller" />
+<path d="M168 373.48L168 368L160.85 368" data-feature="key" data-part="impeller" />
+<circle cx="280" cy="220" r="190" data-feature="window" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M402 312L446.24 312" data-feature="casing" data-part="casing" />
+<path d="M428.09 339.03L412 340L402 340L402 312" data-feature="casing" data-part="casing" />
+<path d="M156 363.96L156 348L188 348L200 364L372 364L372 384L262 392L240.4 405.83" data-feature="impeller" data-part="impeller" />
+<path d="M192 344L400 344L400 312L446.24 312" data-feature="chamber" />
+<path d="M461.56 276L432 276L432 144L454.14 144" data-feature="chamber" />
+<path d="M433.48 108L268 108L268 40L238 40L238 112L196 112L196 144L400 144L400 308L192 308L192 344" data-feature="chamber" />
+<path d="M156 108L182.5 108L182.5 93.37L181.93 92.77L181.39 92.15L180.88 91.51L180.4 90.84L179.94 90.15L179.51 89.45L179.12 88.72L178.76 87.98L178.43 87.23L178.13 86.46L177.87 85.68L177.64 84.89L177.44 84.09L177.29 83.28L177.16 82.46L177.07 81.65L177.02 80.82L177 80L177.02 79.18L177.07 78.35L177.16 77.54L177.29 76.72L177.44 75.91L177.64 75.11L177.87 74.32L178.13 73.54L178.43 72.77L178.76 72.02L179.12 71.28L179.51 70.55L179.94 69.85L180.4 69.16L180.88 68.49L181.39 67.85L181.93 67.23L182.5 66.63L182.5 56.92" data-feature="race" data-part="bearing" />
+<path d="M156 76.04L156 108" data-feature="race" data-part="bearing" />
+<path d="M236 108L209.5 108L209.5 93.37L210.07 92.77L210.61 92.15L211.12 91.51L211.6 90.84L212.06 90.15L212.49 89.45L212.88 88.72L213.24 87.98L213.57 87.23L213.87 86.46L214.13 85.68L214.36 84.89L214.56 84.09L214.71 83.28L214.84 82.46L214.93 81.65L214.98 80.82L215 80L214.98 79.18L214.93 78.35L214.84 77.54L214.71 76.72L214.56 75.91L214.36 75.11L214.13 74.32L213.87 73.54L213.57 72.77L213.24 72.02L212.88 71.28L212.49 70.55L212.06 69.85L211.6 69.16L211.12 68.49L210.61 67.85L210.07 67.23L209.5 66.63L209.5 52L236 52Z" data-feature="race" data-part="bearing" />
+<path d="M166 342L192 342L192 312L186 312L186 338L166 338Z" data-feature="cup" data-part="seal" />
+<path d="M166 338L186 338L186 314L166 314Z" data-feature="seat" data-part="seal" />
+<path d="M160 314L184 314L184 298L160 298Z" data-feature="face" data-part="seal" />
+<path d="M166 114L196 114L196 144L186 144L186 118L166 118Z" data-feature="cup" data-part="seal" />
+<path d="M166 118L186 118L186 142L166 142Z" data-feature="seat" data-part="seal" />
+<path d="M160 142L184 142L184 158L160 158Z" data-feature="face" data-part="seal" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="24" cy="133" r="9" data-callout="18" data-feature="shaft" />
+<path d="M32.98 133.58L132 140" data-callout="18" data-feature="shaft" />
+<circle cx="24" cy="157" r="9" data-callout="21" data-part="seal" data-feature="face" />
+<path d="M32.99 156.57L170 150" data-callout="21" data-part="seal" data-feature="face" />
+<circle cx="24" cy="228" r="9" data-callout="22" data-part="seal" data-feature="spring" />
+<path d="M33 228L172 228" data-callout="22" data-part="seal" data-feature="spring" />
+<circle cx="24" cy="318" r="9" data-callout="20" data-part="seal" data-feature="seat" />
+<path d="M32.99 318.48L174 326" data-callout="20" data-part="seal" data-feature="seat" />
+<circle cx="24" cy="342" r="9" data-callout="23" data-part="seal" data-feature="cup" />
+<path d="M32.99 341.56L189 334" data-callout="23" data-part="seal" data-feature="cup" />
+<circle cx="536" cy="72" r="9" data-callout="13" data-part="bearing" data-feature="race" />
+<path d="M527 72L224 72" data-callout="13" data-part="bearing" data-feature="race" />
+<circle cx="536" cy="220" r="9" data-callout="19" data-feature="chamber" />
+<path d="M527 220L416 220" data-callout="19" data-feature="chamber" />
+<circle cx="536" cy="374" r="9" data-callout="7" data-part="impeller" data-feature="impeller" />
+<path d="M527 374L332 374" data-callout="7" data-part="impeller" data-feature="impeller" />
+</g>
+<g fill="currentColor">
+<circle cx="132" cy="140" r="1.6" fill="currentColor" stroke="none" data-callout="18" data-feature="shaft" />
+<circle cx="170" cy="150" r="1.6" fill="currentColor" stroke="none" data-callout="21" data-part="seal" data-feature="face" />
+<circle cx="172" cy="228" r="1.6" fill="currentColor" stroke="none" data-callout="22" data-part="seal" data-feature="spring" />
+<circle cx="174" cy="326" r="1.6" fill="currentColor" stroke="none" data-callout="20" data-part="seal" data-feature="seat" />
+<circle cx="189" cy="334" r="1.6" fill="currentColor" stroke="none" data-callout="23" data-part="seal" data-feature="cup" />
+<circle cx="224" cy="72" r="1.6" fill="currentColor" stroke="none" data-callout="13" data-part="bearing" data-feature="race" />
+<circle cx="416" cy="220" r="1.6" fill="currentColor" stroke="none" data-callout="19" data-feature="chamber" />
+<circle cx="332" cy="374" r="1.6" fill="currentColor" stroke="none" data-callout="7" data-part="impeller" data-feature="impeller" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="24" y="136.6" text-anchor="middle" data-callout="18" data-feature="shaft">18</text>
+<text x="24" y="160.6" text-anchor="middle" data-callout="21" data-part="seal" data-feature="face">21</text>
+<text x="24" y="231.6" text-anchor="middle" data-callout="22" data-part="seal" data-feature="spring">22</text>
+<text x="24" y="321.6" text-anchor="middle" data-callout="20" data-part="seal" data-feature="seat">20</text>
+<text x="24" y="345.6" text-anchor="middle" data-callout="23" data-part="seal" data-feature="cup">23</text>
+<text x="536" y="75.6" text-anchor="middle" data-callout="13" data-part="bearing" data-feature="race">13</text>
+<text x="536" y="223.6" text-anchor="middle" data-callout="19" data-feature="chamber">19</text>
+<text x="536" y="377.6" text-anchor="middle" data-callout="7" data-part="impeller" data-feature="impeller">7</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="300" y="232" text-anchor="middle">Oil</text>
+</g>
+</svg>

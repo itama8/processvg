@@ -9,6 +9,7 @@ import { DECANTER } from "./equipment-decanter.mjs";
 import { FLIGHT_SCRAPER, ROTARY_SCRAPER } from "./equipment-scrapers.mjs";
 import { BELT_PRESS, CENTRIFUGE, FILTER_PRESS } from "./equipment-dewatering.mjs";
 import { CARBON_FILTER, MEMBRANE_SKID, SAND_FILTER } from "./equipment-filters.mjs";
+import { DETAILS, closeUp, fineDiffuser, finePump } from "./equipment-details.mjs";
 import { arc, curve, freeze, inMetres, mirror, rad, rect, sheet } from "./equipment-draft.mjs";
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -95,7 +96,8 @@ function floorLine(s) {
   for (const x of [425, 665]) s.line("anchor", [[x, 30], [x, -56]], "secondary");
 }
 
-function pumpSection() {
+const pumpSection = () => raised(pumpCut(), P.apart);
+function pumpCut() {
   const s = sheet();
   // The casing. The two sides differ, because the volute grows on its way round to the outlet.
   s.cut("casing", [...casingLeft, [-145, 304], [-145, 282], [-150, 282], ...arc(-150, 230, 52, 90, 270), [-96, 178], [-96, 148], [-75, 148], [-75, 135], [-84, 120]]);
@@ -152,7 +154,7 @@ function pumpSection() {
     [-100, 192], [-82, 186], [-75, 174], [-75, 135]]);
   const view = s.done();
   view.materials.push({ id: "floor", rings: [rect(-300, -56, 760, 0)], lean: 1, pitch: 2 });
-  return raised(view, P.apart);
+  return view;
 }
 
 function pumpPlan(simple = false) {
@@ -203,7 +205,7 @@ export const DIFFUSER_ENVELOPE = Object.freeze({ radiusM: D.radius / 1000 });
 const membrane = (r) => 106 + (blown(r) - 106) * D.air;
 const blown = (r) => r <= 24 ? 112 : r <= 78 ? 112 + 10 * Math.sin(rad(90 * (r - 24) / 54)) : 122 - 12 * ((r - 78) / 52) ** 2;
 
-function diffuserSection() {
+function diffuserCut() {
   const s = sheet();
   // A ring with one hole through the top of it, for the air.
   const gap = Math.asin(8 / D.pipe) * 180 / Math.PI, gapIn = Math.asin(8 / D.bore) * 180 / Math.PI;
@@ -242,7 +244,10 @@ function diffuserSection() {
   }
   s.shape("stand", rect(-9, -84, 9, -60));
   for (const x of [-5, 5]) s.line("stand", [[x, -84], [x, -100]]);
-  const view = s.done();
+  return s.done();
+}
+function diffuserSection() {
+  const view = diffuserCut();
   if (!D.apart) return view;
   const up = (id) => ([x, z]) => [x, z + diffuserApart(id)];
   return { primitives: view.primitives.filter(({ id }) => id !== "bubble").map((one) => one.points ? { ...one, points: one.points.map(up(one.id)) } : { ...one, centre: up(one.id)(one.centre) }),
@@ -394,15 +399,18 @@ const BELONGS = {
 /** What is tinted in the views of each. */
 const FLUIDS = { "pump-submersible": "sewage", "diffuser-disc": "air", "decanter-floating": "water", "scraper-rotary": "water", "pressure-sand-filter": "water",
   "activated-carbon-filter": "water", "ultrafiltration-skid": "feed", "dewatering-centrifuge": "process-liquid", "filter-press": "sludge", "belt-press": "sludge" };
-/** How the marks of an asset are named in its SVG: every one with its own ID as `data-feature`, and those of a numbered part also with `data-part`. */
-export function equipmentMarks(id) {
-  const parts = new Set(EQUIPMENT[id].parts.map(([part]) => part)), belongs = BELONGS[id] ?? {};
+/** How the marks of an asset are named in its SVG: every one with its own ID as `data-feature`, and those of a numbered part also with `data-part`. A close-up has pieces of parts too. */
+export function equipmentMarks(id, detail = false) {
+  const parts = new Set(EQUIPMENT[id].parts.map(([part]) => part)), belongs = { ...BELONGS[id], ...detail && Object.fromEntries(DETAILS[id].pieces.map(([piece, , , , part]) => [piece, parts.has(part) ? part : undefined])) };
   return { fluid: FLUIDS[id], identify: ({ id: feature }) => ({ feature, part: parts.has(feature) ? feature : belongs[feature] }) };
 }
-/** The part number of every primitive ID of an asset that belongs to a part. */
-export function partNumbers(id) {
-  const numbers = Object.fromEntries(EQUIPMENT[id].parts.map(([part], i) => [part, i + 1]));
-  return { ...numbers, ...Object.fromEntries(Object.entries(BELONGS[id] ?? {}).map(([piece, part]) => [piece, numbers[part]])) };
+/** The number of every piece that only the close-ups show. They go on from the parts. */
+const pieceNumbers = (id) => Object.fromEntries((DETAILS[id]?.pieces ?? []).map(([piece], i) => [piece, EQUIPMENT[id].parts.length + i + 1]));
+/** The part number of every primitive ID of an asset that belongs to a part. In a close-up a piece has its own number, and then its part's. */
+export function partNumbers(id, detail = false) {
+  const numbers = Object.fromEntries(EQUIPMENT[id].parts.map(([part], i) => [part, i + 1])), pieces = pieceNumbers(id);
+  const own = detail ? Object.fromEntries((DETAILS[id]?.pieces ?? []).map(([piece, , , , part]) => [piece, [pieces[piece], numbers[part] ?? pieces[part]].filter(Boolean).join(" ")])) : {};
+  return { ...numbers, ...Object.fromEntries(Object.entries(BELONGS[id] ?? {}).map(([piece, part]) => [piece, numbers[part]])), ...own };
 }
 
 /** Runs `draw` with an asset's settings in place of its own, and then puts its own back. Answers what `draw` does. */
@@ -419,6 +427,25 @@ export function withSettings(id, given = {}, draw) {
   const sizes = changed ? freeze({ ...own, ...resize({ ...Object.fromEntries(settings.map(({ key, value }) => [key, value])), ...given }) }) : own;
   put(sizes);
   try { return draw({ sizes, known: known?.() ?? {}, notes: notes?.() ?? EQUIPMENT[id].notes }); } finally { put(own); }
+}
+
+/** The close-ups of each asset that has them: `{ id, name }`. */
+export const EQUIPMENT_DETAILS = freeze(Object.fromEntries(Object.keys(EQUIPMENT).map((id) => [id, (DETAILS[id]?.views ?? []).map(({ id: view, name }) => ({ id: view, name }))])));
+/** What the close-ups show besides the numbered parts, with the numbers that go on from theirs. */
+export const equipmentPieces = (id) => (DETAILS[id]?.pieces ?? []).map(([piece, name, known, source, part]) => ({ number: pieceNumbers(id)[piece], id: piece, name, known, source, ...(part && { of: part }) }));
+/**
+ * One close-up with the settings in use: its view, its callouts and arrows, and `place`, the circle in the section that it shows.
+ * It is always drawn whole. A pump on its way up takes its close-ups with it, except the one of what it leaves behind.
+ */
+export function equipmentDetail(id, name) {
+  const one = DETAILS[id]?.views.find((view) => view.id === name);
+  if (!one) throw new RangeError(`Unknown close-up ${name} of ${id}. It has ${(DETAILS[id]?.views ?? []).map((view) => view.id).join(", ") || "none"}`);
+  const pump = id === "pump-submersible", sizes = pump ? P : D, fine = pump ? finePump(pumpCut()) : fineDiffuser(diffuserCut(), membrane, D.air);
+  const whole = { ...fine, fluid: one.fluid(fine) }, { centre, radius } = one, up = pump && !one.stays ? P.lift : 0, numbers = partNumbers(id, true), { identify } = equipmentMarks(id, true);
+  return { ...one, view: closeUp(one.stays ? raised(whole) : whole, one), arrows: P.lift && one.stays ? [] : one.arrows?.(sizes) ?? [],
+    callouts: one.callouts(sizes, membrane).filter(([, , [x, z]]) => Math.hypot(x - centre[0], z - centre[1]) < radius)
+      .map(([part, side, at]) => ({ number: Number.parseInt(numbers[part], 10), side, at, part: identify({ id: part }).part, data: { feature: part } })),
+    place: sizes.apart ? undefined : { centre: [centre[0], centre[1] + up], radius } };
 }
 
 /** One view of an asset: `primitives` with their Plotter roles, `materials` to hatch and the `fluid` going through. */
