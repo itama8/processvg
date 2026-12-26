@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 16 24" width="64" height="96" role="img" aria-labelledby="valve-air-title" aria-describedby="valve-air-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-air-title">Air release valve</title>
+<desc id="valve-air-desc">P&amp;ID symbol. Source: B&amp;C P-003 (vent); Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M8 21 L8 15" />
+<path d="M3 15 L13 15 L8 7 Z" />
+<path d="M4 3 L12 3" />
+</g>
+</svg>

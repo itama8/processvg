@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 39 31" width="156" height="124" role="img" aria-labelledby="pump-submersible-title" aria-describedby="pump-submersible-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-submersible-title">Submersible pump</title>
+<desc id="pump-submersible-desc">P&amp;ID symbol. Source: B&amp;C P-003.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M6 3 L18 3 L18 17 L6 17 Z" />
+<path d="M5 17 L19 17 Q24 18 24 24 L24 28 L3 28 L3 24 Q3 19 5 17 Z" />
+<path d="M24 22 L30 22 L30 6 M30 6 L36 6" />
+</g>
+</svg>

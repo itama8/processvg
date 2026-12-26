@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 54 18" width="216" height="72" role="img" aria-labelledby="drive-coupling-title" aria-describedby="drive-coupling-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="drive-coupling-title">Mechanical shaft coupling</title>
+<desc id="drive-coupling-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 9 L20 9 M34 9 L51 9" />
+<path d="M20 3 L26 3 L26 15 L20 15 Z" />
+<path d="M28 3 L34 3 L34 15 L28 15 Z" />
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 24" width="152" height="96" role="img" aria-labelledby="diffuser-grid-title" aria-describedby="diffuser-grid-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="diffuser-grid-title">Fine-bubble diffuser grid</title>
+<desc id="diffuser-grid-desc">P&amp;ID symbol. Source: Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L3 21 L35 21" />
+<circle cx="11" cy="18" r="2" />
+<circle cx="19" cy="18" r="2" />
+<circle cx="27" cy="18" r="2" />
+</g>
+</svg>

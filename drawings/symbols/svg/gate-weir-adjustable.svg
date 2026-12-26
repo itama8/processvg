@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 16 26" width="64" height="104" role="img" aria-labelledby="gate-weir-adjustable-title" aria-describedby="gate-weir-adjustable-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="gate-weir-adjustable-title">Adjustable crest gate</title>
+<desc id="gate-weir-adjustable-desc">P&amp;ID symbol. Source: processvg design Family 04 revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L13 3 L13 23 L3 23 Z M3 10 L13 10 M3 16 L13 16" />
+</g>
+</svg>

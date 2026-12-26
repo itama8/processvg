@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 27" width="152" height="108" role="img" aria-labelledby="tank-open-title" aria-describedby="tank-open-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="tank-open-title">Open tank or channel, section</title>
+<desc id="tank-open-desc">P&amp;ID symbol. Source: B&amp;C P-101; Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 4 L3 24 L35 24 L35 4" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M3 10 L35 10" />
+<path d="M23 3 L31 3 L27 9 Z" />
+</g>
+</svg>

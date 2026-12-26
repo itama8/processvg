@@ -1,70 +1,167 @@
 # processvg
 
-Beautiful drawings for process engineers.
+A library of ready-to-use SVGs for process engineering, and a JavaScript API to compose P&IDs, equipment drawings and treatment-structure sections.
 
-ProcessVG draws P&IDs, process flow diagrams, sections and layouts of water and
-wastewater treatment plants as editable SVG using the style and tooling of
-Pasquale Vitiello’s [Plotter project](https://plotter.pasqualevitiello.com)
-([source repository](https://github.com/pasqualevitiello/plotter)). Drawings use
-one ink, one-unit strokes and opacity for hierarchy. Each symbol records its
-sources and review status.
+**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line, and copy or download the SVG, PNG or code.
 
-## What is here
+Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) ([source](https://github.com/pasqualevitiello/plotter)), vendored in [`vendor/plotter/`](vendor/plotter/). Drawings use one ink, one-unit non-scaling strokes and opacity for hierarchy.
 
-| Path | What |
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/hero-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/hero-light.svg">
+  <img alt="A circular clarifier and a submersible sewage pump, both drawn in section" src="docs/images/hero-light.svg" width="1200">
+</picture>
+
+## Ready-to-use SVGs
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/gallery-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/gallery-light.gif">
+  <img alt="The gallery in use: a search for “clarifier”, its section line dragged across the plan, and the tank made wider" src="docs/images/gallery-light.gif" width="1200">
+</picture>
+
+You do not need to write code to use these drawings. Download an SVG from the [gallery](https://itama8.github.io/processvg/) or take it straight from the repository:
+
+- **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 149 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (162 files in total).
+- **Machines and built structures** in [`drawings/assets/`](drawings/assets/) — 6 machines and 12 water and wastewater treatment structures (each with and without equipment), as standalone SVGs and HTML sheets.
+
+Every screen SVG adapts to the reader’s light or dark theme automatically through `prefers-color-scheme`.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/symbols-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/symbols-light.svg">
+  <img alt="24 of the 149 P&ID symbols, including valves, gates, pumps, blowers, screens and instruments" src="docs/images/symbols-light.svg" width="1200">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/equipment-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/equipment-light.svg">
+  <img alt="Six machines cut open with numbered parts: submersible pump, disc diffuser, top-entry mixer, chain and flight scraper, rotating scraper and floating decanter" src="docs/images/equipment-light.svg" width="1200">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/structures-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/structures-light.svg">
+  <img alt="Six treatment structures in section: SBR basin, primary clarifier, raw sewage wet well, tube settler, MBBR tank and gravity thickener" src="docs/images/structures-light.svg" width="1200">
+</picture>
+
+## Compose drawings in code
+
+processvg requires Node 20 or later and has no runtime dependencies. It is not published on npm; install it from GitHub or clone the repository:
+
+```sh
+npm install github:itama8/processvg
+```
+
+Everything in the public API is exported from [`src/index.mjs`](src/index.mjs).
+
+### Render a single symbol
+
+```js
+import { symbolSvg } from "processvg";
+
+const { svg } = symbolSvg("valve-gate", { closed: true });
+```
+
+### Compose a P&ID from symbols and ports
+
+Place symbols on the 560 × 440 canvas and connect their returned ports with `routeLine`:
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/compose-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/compose-light.gif">
+  <img alt="A pump, a gate valve, the pipe between them and a label appearing one by one, each beside its line of code" src="docs/images/compose-light.gif" width="1000">
+</picture>
+
+```js
+import { placeSymbol, routeLine, render, svgDoc } from "processvg";
+
+const pump = placeSymbol("pump-centrifugal", { x: 200, y: 220 });
+const [, discharge] = pump.ports;
+const valve = placeSymbol("valve-gate", { x: 300, y: discharge[1] }, { closed: false });
+const pipe = routeLine("line-flow", [discharge, valve.ports[0]]);
+
+const body = render([
+  ...pump.shapes,
+  ...pipe.shapes,
+  ...valve.shapes,
+  { t: [200, 250, "P-101"] },
+]);
+
+const svg = svgDoc(
+  "p101",
+  "Raw sewage pump",
+  "Pump P-101 discharging through an open gate valve.",
+  body,
+);
+```
+
+A full P&ID composed this way is in [`examples/inlet-works-pid.mjs`](examples/inlet-works-pid.mjs):
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/inlet-works-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/inlet-works-light.svg">
+  <img alt="Inlet works P&ID showing flow meter FIT-1, stilling chamber, two duty fine screens with level transmitters and a standby manual screen, followed by two grit chambers" src="docs/images/inlet-works-light.svg" width="1120">
+</picture>
+
+### Resize a structure and move its section line
+
+Built structures come from one metric model. Resize the tank, move a section plane with `moveCut`, and generate the updated views with `assetDrawings`:
+
+```js
+import { createStructureModel, moveCut, assetDrawings } from "processvg";
+
+const clarifier = createStructureModel("secondary-clarifier", {
+  construction: true,
+  lengthM: 9,
+  widthM: 9,
+});
+const offset = moveCut(clarifier, "A-A", 4);
+const drawings = assetDrawings(offset, { equipment: true }); // the section, then the plan
+const { svg } = drawings[0];
+```
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/images/section-line-dark.gif">
+  <source media="(prefers-color-scheme: light)" srcset="docs/images/section-line-light.gif">
+  <img alt="A section line moving across a round clarifier, with the section it cuts changing beside it" src="docs/images/section-line-light.gif" width="1000">
+</picture>
+
+Pass `{ profile: "print" }` to `svgDoc` or `assetDrawings` for black ink on white paper, or `{ profile: "inline" }` for hosts that do not allow `<style>` elements.
+
+## Before you use a drawing
+
+processvg is a library of drawings, not a design tool. Nothing here is for construction. Dimensions and details without a cited source are assumed and illustrative. Symbols marked `Proposed` are not taken from a cited standard and need your firm’s agreement before use. Standards and references are listed in [`docs/sources.md`](docs/sources.md).
+
+## For AI coding agents
+
+Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verification steps. Never hand-write symbol geometry or invent symbol IDs; look up IDs, ports and sources in:
+
+- [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 149 P&ID symbols and 24 structure records
+- [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 6 machines and 12 built structures, with parts, sizes and file paths
+
+See [`docs/agents.md`](docs/agents.md) for the inline render profile, Plotter role mapping and check exceptions.
+
+## Repository layout
+
+| Path | Contents |
 |---|---|
-| `src/index.mjs` | The public API. Import from here (`import … from "processvg"`); other modules are internal. |
-| `AGENTS.md`, `docs/agents.md` | How agents draw with the library today, and the plan for Sushi, Claude and ChatGPT. |
-| `src/library.mjs` | The symbol library: lines, valves (open and closed), actuators, channel gates, instruments, primary elements, pumps and blowers, screening and grit. Each symbol has ports, states and its sources. |
-| `src/render.mjs` | Shapes to SVG in Plotter roles, with screen, print and inline profiles. |
-| `docs/family-01.md` | Family 01 ports, routed line patterns, off-sheet connectors, elevation annotations, and the review gallery. |
-| `docs/family-02.md` | Valve body composition, normal and operating states, typed interfaces and review fixtures. |
-| `docs/family-03.md` | Actuator heads and legacy presets, shared equipment mounting, and layout/export review. |
-| `docs/family-05.md` | Instrument modes, identity and ports, archived compatibility, and referenced logic diagrams. |
-| `docs/family-06.md` | Primary elements, analyte layout, typed measurement networks, migration and measuring views. |
-| `docs/family-07.md` | Pump and blower variants, independent drives, typed topology and asset views. |
-| `docs/family-08.md` | Opt-in screening and grit candidates, typed routes, dimensioned views and visual proof. |
-| `docs/family-09.md` | Metric civil assemblies, four views, datum and port contracts, SBR motion, and review fixtures. |
-| `docs/families-04-09-review.md` | Second-pass reference review across Families 04–09: cross-family semantics, evidence and open criteria. |
-| `docs/structures.md` | What each treatment structure symbol must show (SBR, MBBR, tube settler, clarifier, grit chambers, …): the test drafts are judged against. |
-| `docs/sources.md` | IS 3232, ISA-5.1, the Brown and Caldwell reference set, CPHEEO, Metcalf & Eddy, and utility standards. |
-| `examples/` | Drafts built from the library: an inlet-works P&ID and an SBR basin section. |
-| `drawings/` | Generated SVGs: the examples, the legend sheets, and `symbols/catalogue.json` (every symbol's geometry for other tools). |
-| `drawings/assets/` | Equipment and structures by themselves: a sheet and its SVGs for each, [`index.html`](drawings/assets/index.html) to look through them, and `catalogue.json` for other tools. |
-| `vendor/plotter/` | The Plotter skill package (MIT; Cal Sans under OFL 1.1), unmodified. `UPSTREAM` records the commit. |
-| `private/` | Ignored by git. Drawings made from client or project files. |
+| [`src/index.mjs`](src/index.mjs) | Public JavaScript API |
+| [`drawings/symbols/`](drawings/symbols/) | Standalone symbol SVGs (`svg/`), legend sheets and [`catalogue.json`](drawings/symbols/catalogue.json) |
+| [`drawings/assets/`](drawings/assets/) | Machine and structure SVGs, HTML sheets, [`index.html`](drawings/assets/index.html) and [`catalogue.json`](drawings/assets/catalogue.json) |
+| [`examples/`](examples/) | Complete example drawings built from the library |
+| [`docs/`](docs/) | Standards ([`sources.md`](docs/sources.md)), structure specs ([`structures.md`](docs/structures.md)), family notes ([`family-01.md`](docs/family-01.md)–[`family-09.md`](docs/family-09.md)) and agent guide ([`agents.md`](docs/agents.md)) |
+| [`vendor/plotter/`](vendor/plotter/) | Unmodified upstream Plotter package |
 
-## Conventions
-
-- In the design view, a filled isolation valve is normally closed. A hollow valve may carry an explicit position label, including NC at reduced scale. See [Family 02](docs/family-02.md) for passive valves and the separate operating view. See [Family 04](docs/family-04.md) for channel-gate states, archive placement and physical views.
-- Instrument tags are kept simple: `FIT-1`, `LIT-1`, `LIT-2`. A differential level across a
-  screen is computed from two LITs and tagged `DLT-1`, drawn as a computed (PLC/SCADA)
-  function.
-- Treatment structures are drawn as open-top sections: walls and floor at full ink, water
-  level and internals faint, ports on the outline.
-- **Screen drawings follow the reader's theme by default**: dark ink on light, light ink on dark, through
-  `prefers-color-scheme`. A host page sets the ink with the `--plotter-ink` CSS custom property on any ancestor, or with `data-host-ink` on the svg and its own colour rule.
-  Strokes stay one pixel at any display size. The SVG print profile uses black ink on white paper.
-
-## Use
+From a clone (requires Node 20+ and Python 3):
 
 ```sh
 npm run build    # regenerate drawings/ from src/ and examples/
-npm run check    # processvg check (Plotter + P&ID exceptions) and family geometry and semantics
-npm run review   # review/index.html: drawings and family galleries
+npm run check    # check every drawing and run the test suite
+npm run build:gifs  # record the README animations again (needs Chromium and ffmpeg)
+npm run gallery  # serve the gallery at http://127.0.0.1:8000
 ```
-
-Needs Node 20+ and Python 3. Rendering PNGs uses `python3 vendor/plotter/scripts/render.py`
-and a Chromium browser.
-
-## Relation to Plotter
-
-processvg builds on Plotter's drafting standard and tooling and keeps a copy of its skill
-package in `vendor/plotter`. To update it, copy `skills/plotter/` from a newer Plotter
-checkout and record the commit in `vendor/plotter/UPSTREAM`.
 
 ## Licence
 
-processvg is licensed under the [MIT License](LICENSE). Vendored Plotter is
-covered by its [MIT license](vendor/plotter/LICENSE), and the Cal Sans font is
-covered by the [SIL Open Font License 1.1](vendor/plotter/assets/fonts/OFL.txt).
+processvg is licensed under the [MIT License](LICENSE). Vendored Plotter is under its [MIT License](vendor/plotter/LICENSE), and the Cal Sans font is under the [SIL Open Font License 1.1](vendor/plotter/assets/fonts/OFL.txt).

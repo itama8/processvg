@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 19 33" width="76" height="132" role="img" aria-labelledby="valve-relief-title" aria-describedby="valve-relief-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-relief-title">Pressure relief valve</title>
+<desc id="valve-relief-desc">P&amp;ID symbol. Source: IS 3232 0406; B&amp;C P-002.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 17 L11 22 L3 27 Z" />
+<path d="M6 30 L11 22 L16 30 Z" />
+<path d="M11 22 L11 16 L7 14 L15 11 L7 8 L15 5 L11 3" />
+</g>
+</svg>

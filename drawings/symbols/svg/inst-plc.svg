@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 38" width="152" height="152" role="img" aria-labelledby="inst-plc-title" aria-describedby="inst-plc-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="inst-plc-title">PLC function</title>
+<desc id="inst-plc-desc">P&amp;ID symbol. Source: ISA-5.1.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L35 3 L35 35 L3 35 Z" />
+<path d="M19 3 L35 19 L19 35 L3 19 Z" />
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="LSH" aria-description="LSH" transform="translate(11.91625 21.7) scale(0.00375)"><title>LSH</title><path transform="translate(0 0)" d="M173 0V-1440H351V-164H959V0Z" /><path transform="translate(1079 0)" d="M608 26Q446 26 315.0 -46.5Q184 -119 98 -254L252 -356Q320 -247 410.0 -192.5Q500 -138 620 -138Q694 -138 758.5 -167.0Q823 -196 862.5 -252.0Q902 -308 902 -390Q902 -462 863.0 -509.5Q824 -557 759.0 -589.5Q694 -622 617.0 -649.0Q540 -676 463.0 -707.0Q386 -738 321.0 -782.5Q256 -827 217.0 -895.0Q178 -963 178 -1064Q178 -1164 230.5 -1256.0Q283 -1348 383.5 -1407.0Q484 -1466 628 -1466Q786 -1466 896.0 -1398.0Q1006 -1330 1076 -1220L930 -1122Q873 -1212 795.5 -1258.0Q718 -1304 626 -1304Q496 -1304 428.0 -1236.5Q360 -1169 360 -1074Q360 -1004 399.5 -959.0Q439 -914 503.5 -883.0Q568 -852 645.5 -826.5Q723 -801 800.5 -770.0Q878 -739 942.5 -693.0Q1007 -647 1046.5 -576.5Q1086 -506 1086 -400Q1086 -270 1023.5 -174.5Q961 -79 853.0 -26.5Q745 26 608 26Z" /><path transform="translate(2284 0)" d="M173 0V-1440H351V-830H1143V-1440H1321V0H1143V-666H351V0Z" /></g>
+</g>
+</svg>

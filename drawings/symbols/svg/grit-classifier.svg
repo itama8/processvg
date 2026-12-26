@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 26" width="152" height="104" role="img" aria-labelledby="grit-classifier-title" aria-describedby="grit-classifier-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="grit-classifier-title">Grit classifier</title>
+<desc id="grit-classifier-desc">P&amp;ID symbol. Source: B&amp;C P-003.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 19 L33 3 L35 6.7 L5 22.7 Z" />
+<path d="M3 19 L3 11 L11 11 L11 14.7" />
+</g>
+</svg>

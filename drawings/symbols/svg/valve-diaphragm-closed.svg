@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 22 21" width="88" height="84" role="img" aria-labelledby="valve-diaphragm-closed-title" aria-describedby="valve-diaphragm-closed-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-diaphragm-closed-title">Diaphragm valve, closed</title>
+<desc id="valve-diaphragm-closed-desc">P&amp;ID symbol. Source: IS 3232 0405; B&amp;C P-002.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 8 L11 13 L3 18 Z M19 8 L19 18 L11 13 Z" fill="currentColor" />
+<path d="M5 7 A7 7 0 0 1 17 7" />
+</g>
+</svg>

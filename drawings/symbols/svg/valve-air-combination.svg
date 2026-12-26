@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 26 38" width="104" height="152" role="img" aria-labelledby="valve-air-combination-title" aria-describedby="valve-air-combination-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-air-combination-title">Combination air valve</title>
+<desc id="valve-air-combination-desc">P&amp;ID symbol. Source: Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M13 35 L13 28 M3 10 L23 10 L23 28 L3 28 Z M13 10 L13 3" />
+<path d="M8 24 L8 14 M5 17 L8 14 L11 17 M18 14 L18 24 M15 21 L18 24 L21 21" />
+</g>
+</svg>

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 19 31" width="76" height="124" role="img" aria-labelledby="fe-float-title" aria-describedby="fe-float-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fe-float-title">Float level switch</title>
+<desc id="fe-float-desc">P&amp;ID symbol. Source: B&amp;C P-002.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L3 14 L9 21" />
+<circle cx="12" cy="24" r="4" />
+</g>
+</svg>

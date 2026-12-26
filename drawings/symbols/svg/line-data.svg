@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 46 10" width="184" height="40" role="img" aria-labelledby="line-data-title" aria-describedby="line-data-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="line-data-title">Data link (SCADA)</title>
+<desc id="line-data-desc">P&amp;ID symbol. Source: IS 3232 0606; ISA-5.1.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M3 5 L13 5 M17 5 L29 5 M33 5 L43 5" />
+<circle cx="15" cy="5" r="2" />
+<circle cx="31" cy="5" r="2" />
+</g>
+</svg>

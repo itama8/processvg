@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 38" width="152" height="152" role="img" aria-labelledby="inst-field-title" aria-describedby="inst-field-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="inst-field-title">Field instrument</title>
+<desc id="inst-field-desc">P&amp;ID symbol. Source: IS 3232 0607; ISA-5.1.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<circle cx="19" cy="19" r="16" />
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="FIT" aria-description="FIT-101" transform="translate(13.45375 15.7) scale(0.00375)"><title>FIT</title><path transform="translate(0 0)" d="M173 0V-1440H995V-1276H355V-802H985V-636H355V0Z" /><path transform="translate(1135 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /><path transform="translate(1659 0)" d="M524 0V-1357H702V0ZM100 -1276V-1440H1126V-1276Z" /></g>
+<g data-processvg-identity="" role="img" aria-label="101" transform="translate(13.376875 27.6925) scale(0.00375)"><title>101</title><path transform="translate(0 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /><path transform="translate(907 0)" d="M651 26Q487 26 365.5 -54.5Q244 -135 177.5 -289.5Q111 -444 111 -667V-789Q111 -1005 178.5 -1155.0Q246 -1305 368.5 -1383.5Q491 -1462 656 -1462Q821 -1462 942.5 -1383.0Q1064 -1304 1130.5 -1152.0Q1197 -1000 1197 -779V-659Q1197 -437 1129.0 -284.5Q1061 -132 938.5 -53.0Q816 26 651 26ZM655 -138Q826 -138 918.5 -274.0Q1011 -410 1011 -659V-781Q1011 -1029 918.5 -1163.5Q826 -1298 655 -1298Q484 -1298 391.5 -1165.5Q299 -1033 299 -789V-667Q299 -413 391.5 -275.5Q484 -138 655 -138Z" /><path transform="translate(2215 0)" d="M492 0V-1214L108 -986V-1190L556 -1440H676V0Z" /></g>
+</g>
+</svg>

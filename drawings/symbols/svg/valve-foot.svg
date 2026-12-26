@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 22 41" width="88" height="164" role="img" aria-labelledby="valve-foot-title" aria-describedby="valve-foot-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-foot-title">Foot valve with strainer</title>
+<desc id="valve-foot-desc">P&amp;ID symbol. Source: Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M6 26 L11 12 L16 26 Z" />
+<path d="M4.8 12 L17.2 12" />
+<path d="M11 3 L11 12 M11 26 L11 29" />
+<path d="M3 29 L19 29 L19 38 L3 38 Z M7 31 L7 36 M11 31 L11 36 M15 31 L15 36" />
+</g>
+</svg>

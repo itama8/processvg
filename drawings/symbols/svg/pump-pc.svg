@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 34 16" width="136" height="64" role="img" aria-labelledby="pump-pc-title" aria-describedby="pump-pc-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-pc-title">Progressing cavity pump</title>
+<desc id="pump-pc-desc">P&amp;ID symbol. Source: B&amp;C P-003.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L31 3 L31 13 L3 13 Z" />
+<path d="M6 8 Q9 4 12 8 Q15 12 18 8 Q21 4 24 8 Q27 12 28 8" />
+</g>
+</svg>

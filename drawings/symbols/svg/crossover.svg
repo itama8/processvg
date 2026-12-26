@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 30 30" width="120" height="120" role="img" aria-labelledby="crossover-title" aria-describedby="crossover-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="crossover-title">Lines crossing, not connected</title>
+<desc id="crossover-desc">P&amp;ID symbol. Source: IS 3232 0304; Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 15 L11 15 A4 4 0 0 1 19 15 L27 15 M15 3 L15 9.5 M15 12.5 L15 27" stroke-linecap="butt" />
+</g>
+</svg>

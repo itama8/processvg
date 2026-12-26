@@ -29,6 +29,8 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
   (`dimension`, `leader`, `hidden`, `centerline`, `guide`, `hatch`, `proposed`, …) with ink and
   dash from `vendor/plotter/assets/foundation/standard.json`. For dimensions, arrows and
   rectangular hatching, use Plotter's helpers (`vendor/plotter/assets/foundation/index.mjs`).
+- One symbol as a file of its own: `drawings/symbols/svg/<id>.svg`, and `<id>-closed.svg` for a
+  closed valve or gate. `symbolSvg(id, { closed })` draws the same in code.
 - `svgDoc(..., { profile: "print" })` for black on white; `{ theme: "light" | "dark" }` for an
   explicit screen background. The default follows the reader's colour scheme.
 - `profile: "inline"` (in both `render` and `svgDoc`) is for hosts that cannot import modules or
@@ -69,7 +71,12 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 npm run build    # regenerate drawings/ and the Family 01 gallery
 npm run check    # processvg check (Plotter + P&ID exceptions) on every drawing, plus node tests
 npm run review   # review/index.html
+npm run build:gifs  # the README's moving pictures; needs Chromium and ffmpeg, so not part of build
+npm run gallery  # the public gallery (index.html, gallery/) at http://127.0.0.1:8000
 ```
+
+The gallery has no build: the browser loads `src/` as it is. `src/` may import only `node:fs` from
+Node, and only to read the file that `gallery/node-fs.mjs` provides.
 
 How other agents and Omakase Sushi consume this repo, the Plotter alignment and the check
 exceptions: `docs/agents.md`.

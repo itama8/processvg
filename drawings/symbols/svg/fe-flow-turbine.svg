@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 34 20" width="136" height="80" role="img" aria-labelledby="fe-flow-turbine-title" aria-describedby="fe-flow-turbine-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fe-flow-turbine-title">Turbine flowmeter</title>
+<desc id="fe-flow-turbine-desc">P&amp;ID symbol. Source: processvg design Family 06 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 10 L8 10 M26 10 L31 10 M8 3 L26 3 L26 17 L8 17 Z" />
+<path d="M17 5 L17 15 M13 7.5 L21 12.5 M13 12.5 L21 7.5" />
+</g>
+<g fill="currentColor">
+<circle cx="17" cy="10" r="1" fill="currentColor" stroke="none" />
+</g>
+</svg>

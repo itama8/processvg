@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 46 16" width="184" height="64" role="img" aria-labelledby="line-break-title" aria-describedby="line-break-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="line-break-title">Pipe break</title>
+<desc id="line-break-desc">P&amp;ID symbol. Source: Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 8 L19 8 M27 8 L43 8 M16 13 L20 3 M26 13 L30 3" />
+</g>
+</svg>

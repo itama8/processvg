@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 26 26" width="104" height="104" role="img" aria-labelledby="inst-transmitter-is-title" aria-describedby="inst-transmitter-is-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="inst-transmitter-is-title">Transmitter, locally mounted (IS form)</title>
+<desc id="inst-transmitter-is-desc">P&amp;ID symbol. Source: IS 3232 0610.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<circle cx="13" cy="13" r="10" />
+<path d="M5.92893218813453 5.92893218813453 L20.0710678118655 20.0710678118655 M5.92893218813453 20.0710678118655 L20.0710678118655 5.92893218813453" />
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 26 24" width="104" height="96" role="img" aria-labelledby="drive-gearbox-title" aria-describedby="drive-gearbox-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="drive-gearbox-title">Gearbox</title>
+<desc id="drive-gearbox-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L23 3 L23 21 L3 21 Z" />
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="G" transform="translate(9.6925 15.24) scale(0.0045)"><title>G</title><path transform="translate(0 0)" d="M826 26Q666 26 532.0 -30.5Q398 -87 299.0 -188.0Q200 -289 145.5 -424.5Q91 -560 91 -718Q91 -879 146.0 -1015.0Q201 -1151 300.5 -1252.5Q400 -1354 534.5 -1410.0Q669 -1466 826 -1466Q989 -1466 1122.0 -1411.0Q1255 -1356 1353 -1240L1223 -1125Q1144 -1222 1043.5 -1262.0Q943 -1302 828 -1302Q669 -1302 543.5 -1225.5Q418 -1149 345.5 -1017.5Q273 -886 273 -719Q273 -595 315.0 -489.0Q357 -383 433.0 -304.5Q509 -226 610.0 -182.0Q711 -138 830 -138Q966 -138 1066.0 -176.0Q1166 -214 1261 -295L1207 -173V-648L1257 -598L755 -596V-762H1379V-174Q1273 -84 1134.5 -29.0Q996 26 826 26Z" /></g>
+</g>
+</svg>

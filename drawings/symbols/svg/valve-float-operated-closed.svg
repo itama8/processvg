@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 36 30" width="144" height="120" role="img" aria-labelledby="valve-float-operated-closed-title" aria-describedby="valve-float-operated-closed-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-float-operated-closed-title">Float-operated valve, closed</title>
+<desc id="valve-float-operated-closed-desc">P&amp;ID symbol. Source: Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 17 L11 22 L3 27 Z M19 17 L19 27 L11 22 Z" fill="currentColor" />
+<path d="M11 22 L11 13" />
+<path d="M11 13 L25 7" />
+<circle cx="29" cy="7" r="4" />
+</g>
+</svg>

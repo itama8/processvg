@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 14 24" width="56" height="96" role="img" aria-labelledby="valve-knife-closed-title" aria-describedby="valve-knife-closed-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-knife-closed-title">Knife gate valve, closed</title>
+<desc id="valve-knife-closed-desc">P&amp;ID symbol. Source: B&amp;C P-002.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 7 L3 21 M11 7 L11 21" />
+<path d="M5.5 3 L8.5 3 L8.5 21 L5.5 21 Z" fill="currentColor" />
+</g>
+</svg>

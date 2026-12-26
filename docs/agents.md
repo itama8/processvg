@@ -116,7 +116,8 @@ the vendored standard.
 | `dimension` | 0.32 | none | Pump envelope dimensions (Plotter's `dimension()`), screening dimensions, Family 09 dimensions |
 | `leader` | 0.32 | none | Family 09 water-level leaders, which keep their own 2 3 dash |
 | `hidden` | 0.32 | 3 5 | Gate physical views: guide slots, openings and pockets behind the cut |
-| `guide`, `grid`, `hatch`, `section`, `centerline`, `absent`, `proposed`, `transfer` | per `standard.json` | per `standard.json` | Available; no module draws them yet |
+| `hatch` | per `standard.json` | none | Cut walls and floors in asset sheets |
+| `guide`, `grid`, `section`, `centerline`, `absent`, `proposed`, `transfer` | per `standard.json` | per `standard.json` | Available; no module draws them yet |
 | `dot` (processvg) | 1 | none | Filled junction dots, unstroked |
 
 Paint order is faint scaffold (grid, guide, hatch) first, then primary, secondary, signal, then
@@ -125,7 +126,7 @@ unknown role throws. Print sets every role to full ink, as it always has.
 
 **Audit of hatching, hidden lines and dimensions (this change):**
 
-- *Hatching:* no module draws any. Pressure-filter media beds in `docs/structures.md` call for
+- *Hatching:* asset sheets have since added it for cut walls and floors. At the time no module drew any. Pressure-filter media beds in `docs/structures.md` call for
   hatching, but Family 09 has none. Plotter's `hatch()` covers rectangles only, so cut walls and
   conical floors still need native paths. Deferred.
 - *Hidden lines:* `gate-physical.mjs` drew them as secondary with a 3 2 dash. **Migrated** to

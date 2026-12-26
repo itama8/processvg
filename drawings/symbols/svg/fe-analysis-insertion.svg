@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 20 33" width="80" height="132" role="img" aria-labelledby="fe-analysis-insertion-title" aria-describedby="fe-analysis-insertion-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fe-analysis-insertion-title">Insertion probe</title>
+<desc id="fe-analysis-insertion-desc">P&amp;ID symbol. Source: processvg design Family 06 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M10 3 L10 7 M3 7 L17 7 L17 11 L3 11 Z M6 11 L14 11 L14 30 L6 30 Z M6 26 L14 26" />
+</g>
+</svg>

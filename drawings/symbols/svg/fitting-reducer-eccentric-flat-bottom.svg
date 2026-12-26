@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 46 18" width="184" height="72" role="img" aria-labelledby="fitting-reducer-eccentric-flat-bottom-title" aria-describedby="fitting-reducer-eccentric-flat-bottom-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fitting-reducer-eccentric-flat-bottom-title">Eccentric reducer (flat bottom)</title>
+<desc id="fitting-reducer-eccentric-flat-bottom-desc">P&amp;ID symbol. Source: Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 9 L11 9 M11 3 L35 9 L35 15 L11 15 Z M35 12 L43 12" />
+</g>
+</svg>

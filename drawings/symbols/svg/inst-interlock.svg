@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 26 26" width="104" height="104" role="img" aria-labelledby="inst-interlock-title" aria-describedby="inst-interlock-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="inst-interlock-title">Interlock</title>
+<desc id="inst-interlock-desc">P&amp;ID symbol. Source: B&amp;C P-002; ISA-5.1.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M13 3 L23 13 L13 23 L3 13 Z" />
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="I" aria-description="I" transform="translate(12.0175 15.7) scale(0.00375)"><title>I</title><path transform="translate(0 0)" d="M173 0V-720V-1440H351V0ZM175 0V-156H349V0ZM175 -1284V-1440H349V-1284Z" /></g>
+</g>
+</svg>

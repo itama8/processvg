@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 30 18" width="120" height="72" role="img" aria-labelledby="fitting-flanged-joint-title" aria-describedby="fitting-flanged-joint-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="fitting-flanged-joint-title">Flanged joint</title>
+<desc id="fitting-flanged-joint-desc">P&amp;ID symbol. Source: Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 9 L27 9 M13 3 L13 15 M17 3 L17 15" />
+</g>
+</svg>

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 54 22" width="216" height="88" role="img" aria-labelledby="pump-diaphragm-title" aria-describedby="pump-diaphragm-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-diaphragm-title">Diaphragm pump</title>
+<desc id="pump-diaphragm-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 11 L15 11 M39 11 L51 11" />
+<path d="M15 3 Q11 11 15 19 L39 19 Q43 11 39 3 Z" />
+<path d="M27 3 Q20 11 27 19 Q34 11 27 3" />
+</g>
+</svg>

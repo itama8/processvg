@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 27 18" width="108" height="72" role="img" aria-labelledby="dead-end-title" aria-describedby="dead-end-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="dead-end-title">Dead end, blind flange</title>
+<desc id="dead-end-desc">P&amp;ID symbol. Source: IS 3232 0307; B&amp;C P-003.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 9 L21 9" />
+<path d="M21 3 L21 15 M24 3 L24 15" />
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 30 30" width="120" height="120" role="img" aria-labelledby="junction-cross-title" aria-describedby="junction-cross-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="junction-cross-title">Four-way junction</title>
+<desc id="junction-cross-desc">P&amp;ID symbol. Source: Proposed to agree.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 15 L27 15 M15 3 L15 27" />
+</g>
+<g fill="currentColor">
+<circle cx="15" cy="15" r="2" fill="currentColor" stroke="none" />
+</g>
+</svg>

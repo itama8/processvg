@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 22 20" width="88" height="80" role="img" aria-labelledby="valve-needle-title" aria-describedby="valve-needle-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-needle-title">Needle valve, open</title>
+<desc id="valve-needle-desc">P&amp;ID symbol. Source: Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<defs><mask id="valve-needle-knockout-1" maskUnits="objectBoundingBox" maskContentUnits="userSpaceOnUse" mask-type="luminance"><path d="M3 7 L11 12 L3 17 Z M19 7 L19 17 L11 12 Z" fill="#fff" stroke="#fff" /><path d="M11 3 L11 13 M8 7 L11 11 L14 7" fill="none" stroke="#000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" style="vector-effect:none" /></mask></defs>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 7 L11 12 L3 17 Z M19 7 L19 17 L11 12 Z" mask="url(#valve-needle-knockout-1)" />
+<path d="M11 3 L11 13 M8 7 L11 11 L14 7" />
+</g>
+</svg>

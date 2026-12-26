@@ -401,6 +401,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/line-process.svg",
+     "width": 46,
+     "height": 6,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        3
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -436,6 +459,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/line-flow.svg",
+     "width": 46,
+     "height": 14,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        7
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        7
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -480,6 +526,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/line-electric.svg",
+     "width": 46,
+     "height": 6,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        3
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -520,6 +589,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/line-data.svg",
+     "width": 46,
+     "height": 10,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        5
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        5
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -574,6 +666,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/line-pneumatic.svg",
+     "width": 46,
+     "height": 14,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        7
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        7
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -619,6 +734,36 @@
     "left",
     "right",
     "bottom"
+   ],
+   "files": [
+    {
+     "file": "svg/junction.svg",
+     "width": 30,
+     "height": 18,
+     "ports": [
+      {
+       "name": "left",
+       "at": [
+        3,
+        5
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        27,
+        5
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        15,
+        15
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -675,6 +820,43 @@
     "right",
     "top",
     "bottom"
+   ],
+   "files": [
+    {
+     "file": "svg/junction-cross.svg",
+     "width": 30,
+     "height": 30,
+     "ports": [
+      {
+       "name": "left",
+       "at": [
+        3,
+        15
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        27,
+        15
+       ]
+      },
+      {
+       "name": "top",
+       "at": [
+        15,
+        3
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        15,
+        27
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -738,6 +920,43 @@
     "top",
     "bottom"
    ],
+   "files": [
+    {
+     "file": "svg/crossover.svg",
+     "width": 30,
+     "height": 30,
+     "ports": [
+      {
+       "name": "left",
+       "at": [
+        3,
+        15
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        27,
+        15
+       ]
+      },
+      {
+       "name": "top",
+       "at": [
+        15,
+        3
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        15,
+        27
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -779,6 +998,22 @@
    "portNames": [
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/inflow.svg",
+     "width": 42,
+     "height": 24,
+     "ports": [
+      {
+       "name": "out",
+       "at": [
+        39,
+        12
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [],
    "shapes": [
     {
@@ -811,6 +1046,22 @@
    ],
    "portNames": [
     "in"
+   ],
+   "files": [
+    {
+     "file": "svg/outflow.svg",
+     "width": 40,
+     "height": 24,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        12
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [],
    "shapes": [
@@ -845,6 +1096,22 @@
    "portNames": [
     "in"
    ],
+   "files": [
+    {
+     "file": "svg/dead-end.svg",
+     "width": 27,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [],
    "shapes": [
     {
@@ -871,6 +1138,14 @@
    ],
    "ports": [],
    "portNames": [],
+   "files": [
+    {
+     "file": "svg/water-level.svg",
+     "width": 26,
+     "height": 20,
+     "ports": []
+    }
+   ],
    "connectivity": [],
    "shapes": [
     {
@@ -911,6 +1186,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/fitting-reducer-concentric.svg",
+     "width": 46,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -947,6 +1245,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/fitting-reducer-eccentric.svg",
+     "width": 46,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        6
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -986,6 +1307,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/fitting-reducer-eccentric-flat-bottom.svg",
+     "width": 46,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        12
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1024,6 +1368,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/fitting-flanged-joint.svg",
+     "width": 30,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        27,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1061,6 +1428,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/fitting-flexible-coupling.svg",
+     "width": 38,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        35,
+        8
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1097,6 +1487,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/line-break.svg",
+     "width": 46,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        8
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -1142,6 +1555,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-gate.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-gate-closed.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -1242,6 +1701,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-globe.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-globe-closed.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -1380,6 +1885,52 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-ball.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-ball-closed.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1513,6 +2064,52 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-plug.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-plug-closed.svg",
+     "width": 22,
+     "height": 16,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1630,6 +2227,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-butterfly.svg",
+     "width": 16,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        13,
+        10
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-butterfly-closed.svg",
+     "width": 16,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        13,
+        10
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -1758,6 +2401,52 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-knife.svg",
+     "width": 14,
+     "height": 24,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        14
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        11,
+        14
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-knife-closed.svg",
+     "width": 14,
+     "height": 24,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        14
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        11,
+        14
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -1866,6 +2555,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/valve-check.svg",
+     "width": 20,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        17,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 02 design",
@@ -1964,6 +2676,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-diaphragm.svg",
+     "width": 22,
+     "height": 21,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-diaphragm-closed.svg",
+     "width": 22,
+     "height": 21,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        13
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -2066,6 +2824,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/valve-angle.svg",
+     "width": 19,
+     "height": 19,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        11,
+        16
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -2157,6 +2938,36 @@
     "in",
     "out",
     "branch"
+   ],
+   "files": [
+    {
+     "file": "svg/valve-3way.svg",
+     "width": 22,
+     "height": 19,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        8
+       ]
+      },
+      {
+       "name": "branch",
+       "at": [
+        11,
+        16
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [],
    "valve": {
@@ -2262,6 +3073,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/valve-relief.svg",
+     "width": 19,
+     "height": 33,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        22
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        11,
+        30
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [],
    "valve": {
     "mode": "passive",
@@ -2338,6 +3172,22 @@
    ],
    "portNames": [
     "process"
+   ],
+   "files": [
+    {
+     "file": "svg/valve-air.svg",
+     "width": 16,
+     "height": 24,
+     "ports": [
+      {
+       "name": "process",
+       "at": [
+        8,
+        21
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [],
    "valve": {
@@ -2421,6 +3271,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-needle.svg",
+     "width": 22,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        12
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-needle-closed.svg",
+     "width": 22,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        12
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -2538,6 +3434,52 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-pinch.svg",
+     "width": 22,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        15
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-pinch-closed.svg",
+     "width": 22,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        15
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        15
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -2623,6 +3565,22 @@
    ],
    "portNames": [
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/valve-foot.svg",
+     "width": 22,
+     "height": 41,
+     "ports": [
+      {
+       "name": "out",
+       "at": [
+        11,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [],
    "verification": "Exact geometry not standards-verified",
@@ -2714,6 +3672,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/valve-pressure-reducing.svg",
+     "width": 108,
+     "height": 45,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        46,
+        18
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        62,
+        18
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -2957,6 +3938,22 @@
    "portNames": [
     "process"
    ],
+   "files": [
+    {
+     "file": "svg/valve-air-combination.svg",
+     "width": 26,
+     "height": 38,
+     "ports": [
+      {
+       "name": "process",
+       "at": [
+        13,
+        35
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 02 design",
@@ -3042,6 +4039,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/valve-float-operated.svg",
+     "width": 36,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        22
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        22
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/valve-float-operated-closed.svg",
+     "width": 36,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        22
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        22
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -3169,6 +4212,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/valve-control.svg",
+     "width": 22,
+     "height": 28,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        20
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        20
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "assemblyPreset": {
     "bodyId": "valve-gate",
@@ -3208,6 +4274,29 @@
      8,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/act-hand.svg",
+     "width": 22,
+     "height": 21,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        13
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Exact geometry not standards-verified",
    "assemblyPreset": {
@@ -3251,6 +4340,29 @@
      8,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/act-motor.svg",
+     "width": 22,
+     "height": 36,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        28
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        28
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Exact geometry not standards-verified",
    "assemblyPreset": {
@@ -3306,6 +4418,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/act-solenoid.svg",
+     "width": 22,
+     "height": 34,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        26
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        26
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "assemblyPreset": {
     "bodyId": "valve-gate",
@@ -3356,6 +4491,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/act-diaphragm.svg",
+     "width": 22,
+     "height": 28,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        20
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        19,
+        20
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "assemblyPreset": {
     "bodyId": "valve-gate",
@@ -3386,6 +4544,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-hand-t.svg",
+     "width": 16,
+     "height": 6,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "operator": {
     "type": "hand",
@@ -3425,6 +4591,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-handwheel.svg",
+     "width": 22,
+     "height": 12,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3465,6 +4639,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-lever.svg",
+     "width": 20,
+     "height": 16,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3505,6 +4687,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-gearbox.svg",
+     "width": 24,
+     "height": 21,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3559,6 +4749,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-motor.svg",
+     "width": 20,
+     "height": 22,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "operator": {
     "type": "motor",
@@ -3616,6 +4814,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-solenoid.svg",
+     "width": 18,
+     "height": 21,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "operator": {
     "type": "solenoid",
@@ -3669,6 +4875,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-diaphragm.svg",
+     "width": 20,
+     "height": 13,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "operator": {
     "type": "diaphragm",
@@ -3708,6 +4922,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-pneumatic-cylinder.svg",
+     "width": 138,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3758,6 +4980,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-hydraulic-cylinder.svg",
+     "width": 138,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3808,6 +5038,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/operator-float.svg",
+     "width": 28,
+     "height": 16,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "operator": {
@@ -3855,6 +5093,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/modifier-spring-return.svg",
+     "width": 25,
+     "height": 12,
+     "ports": []
+    }
+   ],
    "verification": "Exact geometry not standards-verified",
    "designApproval": "User-approved Family 03 design",
    "modifier": {
@@ -3909,6 +5155,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/gate-slide.svg",
+     "width": 12,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3.5,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        8.5,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/gate-slide-closed.svg",
+     "width": 12,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3.5,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        8.5,
+        13
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -3999,6 +5291,52 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/gate-stop.svg",
+     "width": 12,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3.5,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        8.5,
+        13
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/gate-stop-closed.svg",
+     "width": 12,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3.5,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        8.5,
+        13
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4063,6 +5401,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/gate-flap.svg",
+     "width": 20,
+     "height": 38,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        17,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4121,6 +5482,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/gate-weir-adjustable.svg",
+     "width": 16,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        13,
+        13
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4177,6 +5561,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/gate-butterfly.svg",
+     "width": 26,
+     "height": 26,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        23,
+        13
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -4245,6 +5652,52 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "state": "open",
+     "file": "svg/gate-bulkhead.svg",
+     "width": 20,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        6,
+        15
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        14,
+        15
+       ]
+      }
+     ]
+    },
+    {
+     "state": "closed",
+     "file": "svg/gate-bulkhead-closed.svg",
+     "width": 20,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        6,
+        15
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        14,
+        15
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -4326,6 +5779,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/weir.svg",
+     "width": 30,
+     "height": 18,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        27,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4378,6 +5854,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/weir-rectangular.svg",
+     "width": 30,
+     "height": 25,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        27,
+        12
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4425,6 +5924,29 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "files": [
+    {
+     "file": "svg/weir-trapezoidal.svg",
+     "width": 30,
+     "height": 25,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        27,
+        12
+       ]
+      }
+     ]
+    }
    ],
    "connectivity": [
     [
@@ -4474,6 +5996,29 @@
     "in",
     "out"
    ],
+   "files": [
+    {
+     "file": "svg/weir-serrated.svg",
+     "width": 46,
+     "height": 22,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "connectivity": [
     [
      0,
@@ -4522,6 +6067,14 @@
      0,
      -14
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/inst-field.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
    ],
    "instrument": {
     "defaultMode": "legacy",
@@ -4684,6 +6237,14 @@
      0,
      -16
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/inst-panel.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
    ],
    "instrument": {
     "defaultMode": "legacy",
@@ -4880,6 +6441,14 @@
      0,
      -14
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/inst-local.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
    ],
    "instrument": {
     "defaultMode": "legacy",
@@ -5102,6 +6671,14 @@
      -16
     ]
    ],
+   "files": [
+    {
+     "file": "svg/inst-scada.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "legacy",
     "legacyPortAnchors": [
@@ -5296,6 +6873,14 @@
      -14
     ]
    ],
+   "files": [
+    {
+     "file": "svg/inst-plc.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "legacy",
     "legacyPortAnchors": [
@@ -5417,6 +7002,14 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/inst-interlock.svg",
+     "width": 26,
+     "height": 26,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "legacy",
     "legacyPortAnchors": [
@@ -5517,6 +7110,14 @@
      10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/inst-transmitter-is.svg",
+     "width": 26,
+     "height": 26,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "legacy",
     "legacyPortAnchors": [
@@ -5594,6 +7195,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/inst-computer.svg",
+     "width": 40,
+     "height": 36,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "candidate",
     "verification": "processvg candidate geometry; exact standards verification pending",
@@ -5779,6 +7388,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/inst-panel-inaccessible.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "candidate",
     "verification": "processvg candidate geometry; exact standards verification pending",
@@ -6071,6 +7688,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/inst-local-inaccessible.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "candidate",
     "verification": "processvg candidate geometry; exact standards verification pending",
@@ -6466,6 +8091,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/inst-shared-field.svg",
+     "width": 38,
+     "height": 38,
+     "ports": []
+    }
+   ],
    "instrument": {
     "defaultMode": "candidate",
     "verification": "processvg candidate geometry; exact standards verification pending",
@@ -6672,6 +8305,36 @@
      -7
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-mag.svg",
+     "width": 34,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        10
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "primaryElement": {
     "defaultMode": "legacy",
     "current": {
@@ -6810,6 +8473,22 @@
      -8
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-ultrasonic.svg",
+     "width": 20,
+     "height": 27,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        10,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "primaryElement": {
     "defaultMode": "legacy",
     "current": {
@@ -6898,6 +8577,22 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-float.svg",
+     "width": 19,
+     "height": 31,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        3,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "primaryElement": {
     "defaultMode": "legacy",
     "current": {
@@ -6985,6 +8680,22 @@
      -12
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-hydrostatic.svg",
+     "width": 14,
+     "height": 27,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "primaryElement": {
     "defaultMode": "legacy",
     "current": {
@@ -7071,6 +8782,29 @@
      14,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-flume.svg",
+     "width": 34,
+     "height": 22,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        11
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        11
+       ]
+      }
+     ]
+    }
    ],
    "primaryElement": {
     "defaultMode": "legacy",
@@ -7177,6 +8911,29 @@
      12,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-orifice.svg",
+     "width": 30,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        27,
+        10
+       ]
+      }
+     ]
+    }
    ],
    "primaryElement": {
     "defaultMode": "legacy",
@@ -7289,6 +9046,36 @@
      -7
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-flow-ultrasonic.svg",
+     "width": 34,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        10
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -7384,6 +9171,36 @@
      0,
      -7
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-flow-turbine.svg",
+     "width": 34,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        10
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -7498,6 +9315,36 @@
      0,
      -7
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-flow-thermal.svg",
+     "width": 34,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        10
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -7629,6 +9476,36 @@
      -8
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-flow-coriolis.svg",
+     "width": 34,
+     "height": 22,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        11
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        31,
+        11
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -7721,6 +9598,29 @@
      -18
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-flow-variable-area.svg",
+     "width": 20,
+     "height": 42,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        10,
+        39
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        10,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -7805,6 +9705,29 @@
      20,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-flow-venturi.svg",
+     "width": 46,
+     "height": 29,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        19
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        19
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -7999,6 +9922,22 @@
      -8
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-level-ultrasonic.svg",
+     "width": 22,
+     "height": 27,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        11,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -8074,6 +10013,22 @@
      0,
      -8
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-level-radar.svg",
+     "width": 24,
+     "height": 27,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        12,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8151,6 +10106,22 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-level-guided-radar.svg",
+     "width": 18,
+     "height": 31,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        9,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -8227,6 +10198,22 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-level-conductivity.svg",
+     "width": 18,
+     "height": 29,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        9,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -8294,6 +10281,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-immersion.svg",
+     "width": 14,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8366,6 +10369,29 @@
      0,
      -7
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-insertion.svg",
+     "width": 20,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        10,
+        3
+       ]
+      },
+      {
+       "name": "mount",
+       "at": [
+        10,
+        11
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8451,6 +10477,36 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-cell.svg",
+     "width": 42,
+     "height": 30,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        18
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        39,
+        18
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        21,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8542,6 +10598,36 @@
      -11
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-cabinet.svg",
+     "width": 42,
+     "height": 28,
+     "ports": [
+      {
+       "name": "sample-in",
+       "at": [
+        3,
+        14
+       ]
+      },
+      {
+       "name": "sample-out",
+       "at": [
+        39,
+        14
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        21,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -8627,6 +10713,29 @@
      0,
      -12
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-pressure-tap.svg",
+     "width": 10,
+     "height": 20,
+     "ports": [
+      {
+       "name": "process",
+       "at": [
+        5,
+        15
+       ]
+      },
+      {
+       "name": "impulse",
+       "at": [
+        5,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8723,6 +10832,29 @@
      -20
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-diaphragm-seal.svg",
+     "width": 20,
+     "height": 26,
+     "ports": [
+      {
+       "name": "process",
+       "at": [
+        10,
+        23
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        10,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -8800,6 +10932,29 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-thermowell.svg",
+     "width": 20,
+     "height": 34,
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        10,
+        18
+       ]
+      },
+      {
+       "name": "instrument",
+       "at": [
+        10,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -8888,6 +11043,29 @@
      0,
      -19
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-sample-point.svg",
+     "width": 12,
+     "height": 27,
+     "ports": [
+      {
+       "name": "process",
+       "at": [
+        6,
+        22
+       ]
+      },
+      {
+       "name": "sample-out",
+       "at": [
+        6,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -9012,6 +11190,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-do.svg",
+     "width": 30,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -9198,6 +11392,22 @@
      -15
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-ph.svg",
+     "width": 29,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -9382,6 +11592,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-orp.svg",
+     "width": 34,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -9576,6 +11802,22 @@
      -15
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-conductivity.svg",
+     "width": 29,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -9760,6 +12002,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-mlss.svg",
+     "width": 38,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -9962,6 +12220,22 @@
      -15
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-turbidity.svg",
+     "width": 33,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -10154,6 +12428,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-chlorine.svg",
+     "width": 29,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -10348,6 +12638,22 @@
      -15
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-ammonium.svg",
+     "width": 33,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -10541,6 +12847,22 @@
      -15
     ]
    ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-nitrate.svg",
+     "width": 33,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
    "primaryElement": {
@@ -10733,6 +13055,22 @@
      0,
      -15
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/fe-analysis-phosphate.svg",
+     "width": 32,
+     "height": 33,
+     "ports": [
+      {
+       "name": "instrument",
+       "at": [
+        7,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "Workshop convention; standards verification pending",
    "designApproval": "Family 06 Revision 03",
@@ -10935,6 +13273,27 @@
      -9
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-centrifugal.svg",
+     "width": 29,
+     "height": 24,
+     "ports": [
+      {
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "at": [
+        26,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "pump": {
     "label": "Centrifugal pump",
     "group": "pump",
@@ -11040,6 +13399,22 @@
      12,
      -16
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-submersible.svg",
+     "width": 39,
+     "height": 31,
+     "ports": [
+      {
+       "name": "discharge",
+       "at": [
+        36,
+        6
+       ]
+      }
+     ]
+    }
    ],
    "pump": {
     "label": "Submersible wastewater pump",
@@ -11156,6 +13531,36 @@
      14,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-pc.svg",
+     "width": 34,
+     "height": 16,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        31,
+        8
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "pump": {
     "label": "Progressing cavity pump",
@@ -11277,6 +13682,27 @@
      12,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-dosing.svg",
+     "width": 30,
+     "height": 33,
+     "ports": [
+      {
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "at": [
+        27,
+        8
+       ]
+      }
+     ]
+    }
    ],
    "pump": {
     "label": "Metering / dosing pump",
@@ -11422,6 +13848,36 @@
      16,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/blower-lobe.svg",
+     "width": 38,
+     "height": 36,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        18
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        35,
+        18
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        19,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "pump": {
     "label": "Rotary lobe blower",
@@ -11623,6 +14079,36 @@
      -9
     ]
    ],
+   "files": [
+    {
+     "file": "svg/blower-centrifugal.svg",
+     "width": 29,
+     "height": 24,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        26,
+        3
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        12,
+        21
+       ]
+      }
+     ]
+    }
+   ],
    "pump": {
     "label": "Centrifugal / turbo blower",
     "group": "blower",
@@ -11764,6 +14250,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-vertical-turbine.svg",
+     "width": 29,
+     "height": 45,
+     "ports": [
+      {
+       "name": "intake",
+       "at": [
+        10,
+        42
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        26,
+        22
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -11858,6 +14367,36 @@
      0,
      -14
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-inline.svg",
+     "width": 52,
+     "height": 30,
+     "ports": [
+      {
+       "name": "inlet",
+       "at": [
+        3,
+        17
+       ]
+      },
+      {
+       "name": "outlet",
+       "at": [
+        49,
+        17
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        26,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -11960,6 +14499,36 @@
      -8
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-diaphragm.svg",
+     "width": 54,
+     "height": 22,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        11
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        51,
+        11
+       ]
+      },
+      {
+       "name": "drive",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12052,6 +14621,36 @@
      0,
      -12
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-peristaltic.svg",
+     "width": 54,
+     "height": 30,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        20
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        51,
+        20
+       ]
+      },
+      {
+       "name": "drive",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -12190,6 +14789,36 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-rotary-lobe.svg",
+     "width": 54,
+     "height": 26,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        51,
+        13
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12288,6 +14917,36 @@
      0,
      -10
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-gear.svg",
+     "width": 54,
+     "height": 26,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        51,
+        13
+       ]
+      },
+      {
+       "name": "drive",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -12428,6 +15087,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-piston.svg",
+     "width": 54,
+     "height": 20,
+     "ports": [
+      {
+       "name": "suction",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "discharge",
+       "at": [
+        51,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12517,6 +15199,29 @@
      -12
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-archimedes.svg",
+     "width": 46,
+     "height": 36,
+     "ports": [
+      {
+       "name": "lower_intake",
+       "at": [
+        3,
+        29
+       ]
+      },
+      {
+       "name": "upper_discharge",
+       "at": [
+        39,
+        5
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12603,6 +15308,36 @@
      0,
      -22
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-airlift.svg",
+     "width": 24,
+     "height": 51,
+     "ports": [
+      {
+       "name": "liquid_intake",
+       "at": [
+        18,
+        48
+       ]
+      },
+      {
+       "name": "air_injection",
+       "at": [
+        3,
+        20
+       ]
+      },
+      {
+       "name": "mixed_discharge",
+       "at": [
+        18,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -12751,6 +15486,36 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/pump-eductor.svg",
+     "width": 54,
+     "height": 31,
+     "ports": [
+      {
+       "name": "motive_fluid",
+       "at": [
+        3,
+        11
+       ]
+      },
+      {
+       "name": "suction",
+       "at": [
+        27,
+        28
+       ]
+      },
+      {
+       "name": "mixed_discharge",
+       "at": [
+        51,
+        11
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12844,6 +15609,36 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/blower-screw.svg",
+     "width": 52,
+     "height": 26,
+     "ports": [
+      {
+       "name": "air_inlet",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "air_outlet",
+       "at": [
+        49,
+        13
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        26,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -12936,6 +15731,36 @@
      0,
      -8
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/blower-multistage.svg",
+     "width": 54,
+     "height": 22,
+     "ports": [
+      {
+       "name": "air_inlet",
+       "at": [
+        3,
+        11
+       ]
+      },
+      {
+       "name": "air_outlet",
+       "at": [
+        51,
+        11
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -13066,6 +15891,36 @@
      -10
     ]
    ],
+   "files": [
+    {
+     "file": "svg/compressor-piston.svg",
+     "width": 54,
+     "height": 26,
+     "ports": [
+      {
+       "name": "air_inlet",
+       "at": [
+        3,
+        13
+       ]
+      },
+      {
+       "name": "air_outlet",
+       "at": [
+        51,
+        13
+       ]
+      },
+      {
+       "name": "shaft",
+       "at": [
+        27,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -13172,6 +16027,36 @@
      0,
      11
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/pump-liquid-ring.svg",
+     "width": 54,
+     "height": 28,
+     "ports": [
+      {
+       "name": "gas_inlet",
+       "at": [
+        3,
+        14
+       ]
+      },
+      {
+       "name": "gas_outlet",
+       "at": [
+        51,
+        14
+       ]
+      },
+      {
+       "name": "seal_liquid",
+       "at": [
+        27,
+        25
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -13292,6 +16177,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/drive-electric-motor.svg",
+     "width": 22,
+     "height": 26,
+     "ports": [
+      {
+       "name": "shaft",
+       "at": [
+        19,
+        13
+       ]
+      },
+      {
+       "name": "electric_supply",
+       "at": [
+        3,
+        13
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -13400,6 +16308,29 @@
      10,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/drive-gearbox.svg",
+     "width": 26,
+     "height": 24,
+     "ports": [
+      {
+       "name": "input_shaft",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "output_shaft",
+       "at": [
+        23,
+        12
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -13510,6 +16441,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/drive-coupling.svg",
+     "width": 54,
+     "height": 18,
+     "ports": [
+      {
+       "name": "shaft_a",
+       "at": [
+        3,
+        9
+       ]
+      },
+      {
+       "name": "shaft_b",
+       "at": [
+        51,
+        9
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -13592,6 +16546,36 @@
      0,
      -11
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/drive-vfd.svg",
+     "width": 34,
+     "height": 28,
+     "ports": [
+      {
+       "name": "electric_in",
+       "at": [
+        3,
+        14
+       ]
+      },
+      {
+       "name": "electric_out",
+       "at": [
+        31,
+        14
+       ]
+      },
+      {
+       "name": "control",
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -13736,6 +16720,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/drive-diesel.svg",
+     "width": 34,
+     "height": 28,
+     "ports": [
+      {
+       "name": "shaft",
+       "at": [
+        31,
+        14
+       ]
+      },
+      {
+       "name": "fuel",
+       "at": [
+        3,
+        14
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -13850,6 +16857,29 @@
      12,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/drive-integral-motor.svg",
+     "width": 30,
+     "height": 30,
+     "ports": [
+      {
+       "name": "electric_supply",
+       "at": [
+        15,
+        3
+       ]
+      },
+      {
+       "name": "integral_mount",
+       "at": [
+        27,
+        17
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -13966,6 +16996,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/accessory-suction-strainer.svg",
+     "width": 54,
+     "height": 20,
+     "ports": [
+      {
+       "name": "inlet",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "outlet",
+       "at": [
+        51,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -14042,6 +17095,22 @@
      12
     ]
    ],
+   "files": [
+    {
+     "file": "svg/accessory-pulsation-dampener.svg",
+     "width": 20,
+     "height": 34,
+     "ports": [
+      {
+       "name": "branch",
+       "at": [
+        10,
+        31
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -14111,6 +17180,29 @@
      24,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/accessory-air-filter.svg",
+     "width": 54,
+     "height": 24,
+     "ports": [
+      {
+       "name": "ambient_inlet",
+       "at": [
+        3,
+        12
+       ]
+      },
+      {
+       "name": "filtered_air_out",
+       "at": [
+        51,
+        12
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -14192,6 +17284,29 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/accessory-silencer.svg",
+     "width": 54,
+     "height": 20,
+     "ports": [
+      {
+       "name": "gas_in",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "gas_out",
+       "at": [
+        51,
+        10
+       ]
+      }
+     ]
+    }
+   ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
    "pump": {
@@ -14271,6 +17386,29 @@
      24,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/accessory-expansion-bellows.svg",
+     "width": 54,
+     "height": 20,
+     "ports": [
+      {
+       "name": "end_a",
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "name": "end_b",
+       "at": [
+        51,
+        10
+       ]
+      }
+     ]
+    }
    ],
    "verification": "User-approved processvg proposal; drawing legend and standards verification pending",
    "designApproval": "Family 07 Revision 03",
@@ -14353,6 +17491,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/screen-bar.svg",
+     "width": 24,
+     "height": 33,
+     "ports": []
+    }
+   ],
    "shapes": [
     {
      "d": "M-7.2 11.4 L5.2 -10.1 M-2.8 13.9 L9.6 -7.6 M5.2 -10.1 A2.54 2.54 0 0 1 9.6 -7.6 M-2.8 13.9 A2.54 2.54 0 0 1 -7.2 11.4"
@@ -14386,6 +17532,27 @@
      12,
      0
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/screen-fine.svg",
+     "width": 30,
+     "height": 20,
+     "ports": [
+      {
+       "at": [
+        3,
+        10
+       ]
+      },
+      {
+       "at": [
+        27,
+        10
+       ]
+      }
+     ]
+    }
    ],
    "shapes": [
     {
@@ -14424,6 +17591,27 @@
      -8
     ]
    ],
+   "files": [
+    {
+     "file": "svg/conveyor-screw.svg",
+     "width": 38,
+     "height": 26,
+     "ports": [
+      {
+       "at": [
+        4,
+        21
+       ]
+      },
+      {
+       "at": [
+        34,
+        5
+       ]
+      }
+     ]
+    }
+   ],
    "shapes": [
     {
      "d": "M-16 6 L14 -10 L16 -6.3 L-14 9.7 Z"
@@ -14453,6 +17641,27 @@
      15,
      -8
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/grit-classifier.svg",
+     "width": 38,
+     "height": 26,
+     "ports": [
+      {
+       "at": [
+        7,
+        11
+       ]
+      },
+      {
+       "at": [
+        34,
+        5
+       ]
+      }
+     ]
+    }
    ],
    "shapes": [
     {
@@ -14487,6 +17696,33 @@
      -12
     ]
    ],
+   "files": [
+    {
+     "file": "svg/grit-separator.svg",
+     "width": 28,
+     "height": 30,
+     "ports": [
+      {
+       "at": [
+        3,
+        7
+       ]
+      },
+      {
+       "at": [
+        17,
+        27
+       ]
+      },
+      {
+       "at": [
+        17,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "shapes": [
     {
      "d": "M-8 -12 L8 -12 L8 0 L2 12 L-2 12 L-8 0 L-8 -12"
@@ -14512,6 +17748,21 @@
      -6
     ]
    ],
+   "files": [
+    {
+     "file": "svg/container.svg",
+     "width": 30,
+     "height": 18,
+     "ports": [
+      {
+       "at": [
+        15,
+        3
+       ]
+      }
+     ]
+    }
+   ],
    "shapes": [
     {
      "d": "M-12 -6 L12 -6 L9 6 L-9 6 Z"
@@ -14533,6 +17784,14 @@
     }
    ],
    "ports": [],
+   "files": [
+    {
+     "file": "svg/mixer.svg",
+     "width": 22,
+     "height": 37,
+     "ports": []
+    }
+   ],
    "shapes": [
     {
      "d": "M-5 -18 L5 -18 L5 -8 L-5 -8 Z"
@@ -14579,6 +17838,27 @@
      0
     ]
    ],
+   "files": [
+    {
+     "file": "svg/mixer-static.svg",
+     "width": 38,
+     "height": 16,
+     "ports": [
+      {
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "at": [
+        35,
+        8
+       ]
+      }
+     ]
+    }
+   ],
    "shapes": [
     {
      "d": "M-16 0 L-12 0 M12 0 L16 0"
@@ -14616,6 +17896,27 @@
      -6
     ]
    ],
+   "files": [
+    {
+     "file": "svg/tank-open.svg",
+     "width": 38,
+     "height": 27,
+     "ports": [
+      {
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "at": [
+        35,
+        8
+       ]
+      }
+     ]
+    }
+   ],
    "shapes": [
     {
      "d": "M-16 -10 L-16 10 L16 10 L16 -10"
@@ -14645,6 +17946,21 @@
      -16,
      -12
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/diffuser-grid.svg",
+     "width": 38,
+     "height": 24,
+     "ports": [
+      {
+       "at": [
+        3,
+        3
+       ]
+      }
+     ]
+    }
    ],
    "shapes": [
     {
@@ -14688,6 +18004,21 @@
      10,
      10
     ]
+   ],
+   "files": [
+    {
+     "file": "svg/decanter.svg",
+     "width": 28,
+     "height": 26,
+     "ports": [
+      {
+       "at": [
+        23,
+        21
+       ]
+      }
+     ]
+    }
    ],
    "shapes": [
     {

@@ -2,7 +2,7 @@
 // Build the symbol legend sheets (560 × 440 Plotter drawings) and
 // catalogue.json (every symbol's geometry, ports, states and sources) from library.mjs.
 
-import { mkdirSync, writeFileSync } from "node:fs";
+import { mkdirSync, rmSync, writeFileSync } from "node:fs";
 import path from "node:path";
 import { SYMBOLS, SERVICE_CODES, GATE_ALIASES, gateArchive, INSTRUMENT_PRESETS, LEGACY_INSTRUMENT_ANCHORS, place, placeSymbol } from "../src/library.mjs";
 import { PRIMARY_ARCHIVE_IDS, composePrimaryElement, migratePrimaryElement } from "../src/library.mjs";
@@ -11,6 +11,7 @@ import { createStructureModel, STRUCTURE_RECORDS, STRUCTURE_DATUM, STRUCTURE_SOU
   STRUCTURE_VIEWS, DECANTER_IDS } from "../src/library.mjs";
 import { LOGIC_IDS, placeLogicPrimitive } from "../src/logic.mjs";
 import { render, svgDoc } from "../src/render.mjs";
+import { symbolSvg } from "../src/symbol-svg.mjs";
 
 const OUT = path.resolve(path.dirname(new URL(import.meta.url).pathname), "../drawings/symbols");
 const srcLine = (sym) => sym.designApproval ? "Approved · verify standard" : sym.src.map((s) => (s.std === "Proposed" ? "proposed" : s.ref ? `${s.std} ${s.ref}` : s.std)).join(" · ");
@@ -82,6 +83,15 @@ for (const cat of cats) {
   }
 }
 
+// Each symbol as a file of its own. One with states has a second file for the closed one.
+rmSync(path.join(OUT, "svg"), { recursive: true, force: true });
+mkdirSync(path.join(OUT, "svg"));
+const saved = Object.fromEntries(SYMBOLS.map(({ id, states }) => [id, (states ? [false, true] : [undefined]).map((closed) => {
+  const { svg, width, height, ports } = symbolSvg(id, { closed }), file = `svg/${id}${closed ? "-closed" : ""}.svg`;
+  writeFileSync(path.join(OUT, file), svg);
+  return { ...(closed !== undefined && { state: closed ? "closed" : "open" }), file, width, height, ports };
+})]));
+
 // Catalogue: geometry at scale 1, for other tools to place and connect.
 const catalogue = {
   about: "P&ID symbols for water and wastewater treatment drafts. Units: Plotter canvas units, symbol local origin (0, 0); use port and flow metadata for direction. Valve variants depict normal state; see docs/family-02.md for valves and docs/family-04.md for gates and weirs. See docs/family-05.md for instrument modes, docs/family-06.md for primary elements and measuring views, and docs/family-07.md for pump variants and equipment views. See docs/family-08.md for provisional screening and grit.",
@@ -102,6 +112,7 @@ const catalogue = {
     id: s.id, name: s.name, category: s.cat, sources: s.src, states: s.states ? ["open", "closed"] : undefined, tagged: s.tag || undefined,
     ports: s.ports,
     portNames: s.portNames,
+    files: saved[s.id],
     connectivity: s.connectivity,
     verification: s.verification,
     flatSide: s.flatSide,

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 54 26" width="216" height="104" role="img" aria-labelledby="pump-gear-title" aria-describedby="pump-gear-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-gear-title">Gear pump</title>
+<desc id="pump-gear-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 13 L14 13 M40 13 L51 13" />
+<path d="M14 3 L40 3 L40 23 L14 23 Z" />
+<circle cx="21" cy="13" r="5" />
+<circle cx="33" cy="13" r="5" />
+<circle cx="21" cy="13" r="1.4" />
+<circle cx="33" cy="13" r="1.4" />
+</g>
+</svg>

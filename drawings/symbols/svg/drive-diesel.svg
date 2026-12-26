@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 34 28" width="136" height="112" role="img" aria-labelledby="drive-diesel-title" aria-describedby="drive-diesel-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="drive-diesel-title">Diesel engine drive</title>
+<desc id="drive-diesel-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 3 L31 3 L31 25 L3 25 Z" />
+<path d="M8 9 L26 9 L26 12 L8 12 Z" />
+</g>
+<g fill="currentColor" stroke="none" opacity="1">
+<g data-processvg-identity="" role="img" aria-label="D" transform="translate(13.49 20.74) scale(0.0045)"><title>D</title><path transform="translate(0 0)" d="M173 0V-1440H609Q835 -1440 1010.5 -1353.5Q1186 -1267 1286.5 -1105.5Q1387 -944 1387 -718Q1387 -494 1286.5 -333.0Q1186 -172 1010.5 -86.0Q835 0 609 0ZM351 -164H613Q788 -164 921.5 -228.5Q1055 -293 1130.0 -416.5Q1205 -540 1205 -718Q1205 -897 1130.0 -1021.5Q1055 -1146 921.5 -1211.0Q788 -1276 613 -1276H351Z" /></g>
+</g>
+</svg>

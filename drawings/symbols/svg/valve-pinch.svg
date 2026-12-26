@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 22 30" width="88" height="120" role="img" aria-labelledby="valve-pinch-title" aria-describedby="valve-pinch-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="valve-pinch-title">Pinch valve, open</title>
+<desc id="valve-pinch-desc">P&amp;ID symbol. Source: Proposed Family 02.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 9 L9 13 L13 13 L19 9 L19 21 L13 17 L9 17 L3 21 Z" />
+<path d="M11 3 L11 12 M11 18 L11 27" />
+</g>
+</svg>

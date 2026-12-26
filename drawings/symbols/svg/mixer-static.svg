@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 38 16" width="152" height="64" role="img" aria-labelledby="mixer-static-title" aria-describedby="mixer-static-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="mixer-static-title">Static mixer, in-line</title>
+<desc id="mixer-static-desc">P&amp;ID symbol. Source: B&amp;C P-003.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M3 8 L7 8 M31 8 L35 8" />
+<path d="M7 3 L31 3 L31 13 L7 13 Z" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M7 3 L15 13 M7 13 L15 3 M15 3 L23 13 M15 13 L23 3 M23 3 L31 13 M23 13 L31 3" />
+</g>
+</svg>

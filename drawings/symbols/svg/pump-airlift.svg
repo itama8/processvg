@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 24 51" width="96" height="204" role="img" aria-labelledby="pump-airlift-title" aria-describedby="pump-airlift-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="pump-airlift-title">Airlift pump</title>
+<desc id="pump-airlift-desc">P&amp;ID symbol. Source: processvg design Family 07 Revision 03.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
+<path d="M15 43 L15 9 L21 9 L21 43 M15 43 L18 45 L21 43" />
+<path d="M3 20 L3 38 L15 38" />
+<path d="M10 35 L15 33 L10 31" />
+<path d="M18 36 L18 13 M16 17 L18 13 L20 17" />
+<path d="M18 9 L18 3 M18 45 L18 48" />
+<circle cx="18" cy="30" r="1" />
+<circle cx="18" cy="25" r="1" />
+<circle cx="17" cy="20" r="0.8" />
+</g>
+</svg>
