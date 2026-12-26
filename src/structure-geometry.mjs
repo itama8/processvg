@@ -1,3 +1,5 @@
+import { constructionFloor, constructionParts } from "./structure-construction.mjs";
+
 // Family 09 review primitives, in local metres and RL. These are explicitly
 // authored layout conventions for dimensions omitted by the handoff.
 const tolerance = 1e-8;
@@ -17,8 +19,8 @@ export function structureGeometry(model) {
   const primitives = [];
   const rect = (x0, y0, x1, y1) => [x0 * L, y0 * W, x1 * L, y1 * W];
   const point = (x, y, z) => [x * L, y * W, F + z * D];
-  const box = (id, min, max, exterior = false, partId) => {
-    primitives.push({ id, type: "box", min, max, exterior, partId });
+  const box = (id, min, max, exterior = false, partId, options = {}) => {
+    primitives.push({ id, type: "box", min, max, exterior, partId, ...options });
   };
   const block = (id, x0, y0, z0, x1, y1, z1, exterior, partId) =>
     box(id, point(x0, y0, z0), point(x1, y1, z1), exterior, partId);
@@ -28,23 +30,29 @@ export function structureGeometry(model) {
   const slope = (id, points, options = {}) => primitives.push({ id, type: "panel", points, ...options });
   const thin = Math.min(L, W) * 0.012;
   let pit = null;
-  if (features.has("depression")) {
+  const { construction } = model;
+  if (construction) pit = construction.pit ?? null;
+  else if (features.has("depression")) {
     pit = { bounds: rect(0.43, 0.35, 0.79, 0.78), rim: rect(0.25, 0.14, 0.96, 0.96), rise: p.sumpDropM };
   } else if (!round && (features.has("hopper") || features.has("grit-hopper"))) {
     const local = kind === "primary-clarifier" || kind === "square-detritor";
     pit = { bounds: rect(0.46, 0.43, 0.54, 0.57),
       rim: local ? rect(0.31, 0.22, 0.70, 0.78) : rect(0, 0, 1, 1), rise: D * (local ? 0.22 : 0.31) };
   }
-  const coneRise = shape === "circular" ? D * (features.has("steep-cone") ? 0.36 : 0.23) : 0;
+  const coneRise = shape === "circular" && !construction ? D * (features.has("steep-cone") ? 0.36 : 0.23) : 0;
   const coneFlatR = r * 0.08;
   const pitFraction = (x, y) => {
     const [a, b, c, d] = pit.bounds;
     const [e, f, g, h] = pit.rim;
     return Math.min(1, Math.max(0, (a - x) / (a - e), (x - c) / (g - c), (b - y) / (b - f), (y - d) / (h - d)));
   };
-  const floorAt = (x, y) => F + (pit ? pit.rise * pitFraction(x, y) : coneRise *
-    Math.max(0, (Math.hypot(x - centre[0], y - centre[1]) - coneFlatR) / (r - coneFlatR)));
+  const built = construction?.floor && constructionFloor(construction.floor, centre);
+  const floorAt = built?.floorAt ?? ((x, y) => F + (pit ? pit.rise * pitFraction(x, y) : coneRise *
+    Math.max(0, (Math.hypot(x - centre[0], y - centre[1]) - coneFlatR) / (r - coneFlatR))));
 
+  if (construction) constructionParts(model, floorAt, { box, cylinder, line, slope, add: (part) => primitives.push(part) });
+  else {
+  // Without a construction every part is a fraction of the tank, and grows with it.
   if (features.has("overflow")) block("overflow-crest", 0.91, 0.08, 0.76, 0.95, 0.92, 0.82);
   if (features.has("screen")) {
     const screen = part("screen-bar");
@@ -249,13 +257,16 @@ export function structureGeometry(model) {
     if (dx <= tolerance || dy <= tolerance) throw new RangeError("Cake chute does not fit its port anchor");
     box("cake-chute",[x-dx,y-dy,F],[x+dx,y+dy,F + D * 0.29],true);
   }
+  }
 
+  // A construction has walls for a bridge to lie on, and room over them for a drive.
+  const wall = tolerance + (construction?.wallM ?? 0), top = T + tolerance + (construction?.overheadM ?? 0);
   for (const primitive of primitives) {
     const { id, type, min, max, x, y, radius, z, y0, y1, z0, z1, points } = primitive;
-    if (type === "box" && min.some((v, i) => !(v < max[i]) || v < [0,0,F][i]-tolerance ||
-        max[i] > [L,W,T][i]+tolerance)) throw new RangeError(`Invalid or out-of-bounds structure box ${id}`);
+    if (type === "box" && min.some((v, i) => !(v < max[i]) || v < [-wall,-wall,F-tolerance][i] ||
+        max[i] > [L+wall,W+wall,top][i])) throw new RangeError(`Invalid or out-of-bounds structure box ${id}`);
     if (type === "cylinder" && !(radius > 0 && z1 > z0 && x-radius >= -tolerance && x+radius <= L+tolerance &&
-        y-radius >= -tolerance && y+radius <= W+tolerance && z0 >= F-tolerance && z1 <= T+tolerance)) {
+        y-radius >= -tolerance && y+radius <= W+tolerance && z0 >= F-tolerance && z1 <= top)) {
       throw new RangeError(`Invalid structure cylinder ${id}`);
     }
     if (type === "drum" && !(radius > 0 && y1 > y0 && z-radius >= F && z+radius <= T)) {
@@ -264,7 +275,21 @@ export function structureGeometry(model) {
     if (points?.some(([a,b,c]) => a < -tolerance || a > L+tolerance || b < -tolerance || b > W+tolerance ||
         c < F-tolerance || c > T+tolerance)) throw new RangeError(`Invalid structure feature coordinates ${id}`);
   }
-  return { primitives, floorAt, pit, coneRise, coneFlatR, centre, round, capM: shape === "pressure" ? Math.min(D * 0.18, r * 0.55) : 0 };
+  if (construction) checkPumps(primitives, components, floorAt);
+  return { primitives, floorAt, bends: built?.bends, pit, coneRise, coneFlatR, centre, round, capM: shape === "pressure" ? Math.min(D * 0.18, r * 0.55) : 0 };
+}
+
+function checkPumps(primitives, components, floorAt) {
+  const pumps = primitives.filter(({ id }) => id === "submersible-pump");
+  const mixer = primitives.find(({ id }) => id === "mixer-impeller");
+  for (const [i, { x, y, z0, radius, partId }] of pumps.entries()) {
+    if (z0 < Math.max(...[-1, 1].flatMap((a) => [-1, 1].map((b) => floorAt(x + a * radius, y + b * radius)))) - tolerance) {
+      throw new RangeError(`Pump envelope conflicts with civil geometry (${partId})`);
+    }
+    for (const other of [...pumps.slice(0, i), ...(mixer ? [mixer] : [])]) if (Math.hypot(other.x - x, other.y - y) < other.radius + radius) {
+      throw new RangeError(`Pump envelopes overlap (${partId} / ${other.partId})`);
+    }
+  }
 }
 
 // Piecewise linear cross profile of a rectangular depression. The circle
@@ -284,6 +309,9 @@ export function floorProfile(civil, cut, [a, b]) {
     const [min, max, rimMin, rimMax] = axis === 0 ? [l,r,ll,rr] : [t,d,tt,dd];
     values.push(rimMin, mix(min, rimMin, fraction), mix(max, rimMax, fraction), rimMax);
   }
+  if (civil.bends) values.push(...civil.bends(axis, perpendicular));
+  // Away from its middle a sloping round floor is cut in curves.
+  if (civil.bends && civil.round && Math.abs(perpendicular - centre[1-axis]) > tolerance) values.push(...fractions(65, a, b));
   if (coneRise) {
     const cross = perpendicular - centre[1-axis];
     const flat = Math.sqrt(Math.max(0, coneFlatR**2 - cross**2));

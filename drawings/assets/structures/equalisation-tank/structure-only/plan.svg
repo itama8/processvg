@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="equalisation-tank-structure-plan-title" aria-describedby="equalisation-tank-structure-plan-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="equalisation-tank-structure-plan-title">Plan</title>
+<desc id="equalisation-tank-structure-plan-desc">Equalisation tank, structure only, from above.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M111 105L118 98M111 114L127 98M111 123L120 114M127 107L136 98M111 132L120 123M136 107L145 98M111 141L120 132M145 107L154 98M111 150L120 141M154 107L163 98M111 159L120 150M163 107L172 98M111 168L120 159M172 107L181 98M111 177L120 168M181 107L190 98M111 186L120 177M190 107L199 98M111 195L120 186M199 107L208 98M111 204L120 195M208 107L217 98M111 213L120 204M217 107L226 98M111 222L120 213M226 107L235 98M111 231L120 222M235 107L244 98M111 240L120 231M244 107L253 98M111 249L120 240M253 107L262 98M111 258L120 249M262 107L271 98M111 267L120 258M271 107L280 98M111 276L120 267M280 107L289 98M111 285L120 276M289 107L298 98M111 294L120 285M298 107L307 98M111 303L120 294M307 107L316 98M111 312L120 303M316 107L325 98M111 321L120 312M325 107L334 98M115 326L124 317M334 107L343 98M124 326L133 317M343 107L352 98M133 326L142 317M352 107L361 98M142 326L151 317M361 107L370 98M151 326L160 317M370 107L379 98M160 326L169 317M379 107L388 98M169 326L178 317M388 107L397 98M178 326L187 317M397 107L406 98M187 326L196 317M406 107L415 98M196 326L205 317M415 107L424 98M205 326L214 317M424 107L433 98M214 326L223 317M433 107L442 98M223 326L232 317M442 107L451 98M232 326L241 317M451 107L460 98M241 326L250 317M460 107L469 98M250 326L259 317M469 107L478 98M259 326L268 317M478 107L487 98M268 326L277 317M480 114L489 105M277 326L286 317M480 123L489 114M286 326L295 317M480 132L489 123M295 326L304 317M480 141L489 132M304 326L313 317M480 150L489 141M313 326L322 317M480 159L489 150M322 326L331 317M480 168L489 159M331 326L340 317M480 177L489 168M340 326L349 317M480 186L489 177M349 326L358 317M480 195L489 186M358 326L367 317M480 204L489 195M367 326L376 317M480 213L489 204M376 326L385 317M480 222L489 213M385 326L394 317M480 231L489 222M394 326L403 317M480 240L489 231M403 326L412 317M480 249L489 240M412 326L421 317M480 258L489 249M421 326L430 317M480 267L489 258M430 326L439 317M480 276L489 267M439 326L448 317M480 285L489 276M448 326L457 317M480 294L489 285M457 326L466 317M480 303L489 294M466 326L475 317M480 312L489 303M475 326L489 312M484 326L489 321" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M111 207.5L102 207.5" />
+<path d="M111 216.5L102 216.5" />
+<path d="M489 236.9L498 236.9" />
+<path d="M489 232.1L498 232.1" />
+<path d="M279 98L279 89" />
+<path d="M288 98L288 89" />
+<path d="M101.242641 202.242641L97 198L92.757359 202.242641" />
+<path d="M507.242641 224.742641L503 220.5L498.757359 224.742641" />
+<path d="M464.557359 342.242641L468.8 338L464.557359 333.757359" />
+<path d="M464.557359 90.242641L468.8 86L464.557359 81.757359" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M111 326L489 326L489 98L111 98Z" />
+<path d="M120 317L480 317L480 107L120 107Z" />
+</g>
+<g data-plotter-role="hidden" opacity="0.32" stroke-dasharray="3 5" stroke-linecap="butt">
+<path d="M120 207.5L111 207.5" />
+<path d="M120 216.5L111 216.5" />
+<path d="M480 236.9L489 236.9" />
+<path d="M480 232.1L489 232.1" />
+<path d="M279 107L279 98" />
+<path d="M288 107L288 98" />
+</g>
+<g data-plotter-role="centerline" opacity="0.14" stroke-dasharray="8 3 1 3" stroke-linecap="butt">
+<path d="M99 212L436.5 212L436.5 234.5L501 234.5" />
+<path d="M454.8 332V86.00000000000003" />
+</g>
+<g data-plotter-role="dimension" opacity="0.32" stroke-dasharray="none">
+<path d="M120 330L120 379 M480 330L480 379" />
+<path d="M120 375L480 375" />
+<path d="M116 379L124 371 M476 379L484 371" />
+<path d="M107 107L68 107 M107 317L68 317" />
+<path d="M72 107L72 317" />
+<path d="M68 111L76 103 M68 321L76 313" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="283.5" cy="63" r="9" />
+<path d="M283.5 72L283.5 102.5" />
+</g>
+<g data-plotter-role="transfer" opacity="0.32" stroke-dasharray="4 6" stroke-linecap="butt">
+<path d="M97 198L97 212" />
+<path d="M503 220.5L503 234.5" />
+<path d="M468.8 338L454.8 338" />
+<path d="M468.8 86L454.8 86" />
+</g>
+<g fill="currentColor">
+<circle cx="283.5" cy="102.5" r="1.6" fill="currentColor" stroke="none" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="283.5" y="66.6" text-anchor="middle">5</text>
+<text x="446.8" y="345" text-anchor="middle">B</text>
+<text x="446.8" y="86" text-anchor="middle">B</text>
+<text x="91" y="221" text-anchor="middle">A</text>
+<text x="509" y="243.5" text-anchor="middle">A</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="300" y="370" text-anchor="middle">12 m</text>
+<text x="65" y="215.5" text-anchor="end">7 m</text>
+</g>
+</svg>

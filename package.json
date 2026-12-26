@@ -6,7 +6,8 @@
   "type": "module",
   "description": "Beautiful, verifiable drawings for process engineers: P&ID symbols, treatment structures and drafts in the Plotter style.",
   "scripts": {
-    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs",
+    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs && npm run build:assets",
+    "build:assets": "node scripts/build-assets.mjs",
     "review": "node scripts/build-review.mjs",
     "check": "python3 scripts/check.py && node --test tests/*.test.mjs",
     "check:valve-layout": "node scripts/check-family-02-layout.mjs",
@@ -23,11 +24,13 @@
   "exports": {
     ".": "./src/index.mjs",
     "./catalogue.json": "./drawings/symbols/catalogue.json",
+    "./assets.json": "./drawings/assets/catalogue.json",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
     "drawings/symbols/catalogue.json",
+    "drawings/assets",
     "vendor/plotter/assets/foundation",
     "vendor/plotter/LICENSE",
     "vendor/plotter/NOTICE.md",

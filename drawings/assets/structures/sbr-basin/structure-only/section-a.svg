@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="sbr-basin-structure-section-title" aria-describedby="sbr-basin-structure-section-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="sbr-basin-structure-section-title">Section A–A</title>
+<desc id="sbr-basin-structure-section-desc">SBR basin, structure only, cut lengthwise.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g fill="currentColor" fill-opacity="0.055" stroke="none">
+<path data-processvg-fluid="" d="M116.67 169.78L116.67 277.33L483.33 277.33L483.33 169.78Z" />
+</g>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M109.33 151.67L116.67 144.33M111.22 158.78L116.67 153.33M109.33 169.67L112.89 166.11M109.33 178.67L116.67 171.33M109.33 187.67L116.67 180.33M109.33 196.67L116.67 189.33M109.33 205.67L116.67 198.33M109.33 214.67L116.67 207.33M109.33 223.67L116.67 216.33M109.33 232.67L116.67 225.33M109.33 241.67L116.67 234.33M109.33 250.67L116.67 243.33M109.33 259.67L116.67 252.33M109.33 268.67L116.67 261.33M109.33 277.67L116.67 270.33M109.33 286.67L118.67 277.33M117.89 287.11L127.67 277.33M126.89 287.11L136.67 277.33M135.89 287.11L145.67 277.33M144.89 287.11L154.67 277.33M153.89 287.11L163.67 277.33M162.89 287.11L172.67 277.33M171.89 287.11L181.67 277.33M180.89 287.11L190.67 277.33M189.89 287.11L199.67 277.33M198.89 287.11L208.67 277.33M207.89 287.11L217.67 277.33M216.89 287.11L226.67 277.33M225.89 287.11L235.67 277.33M234.89 287.11L244.67 277.33M243.89 287.11L253.67 277.33M252.89 287.11L262.67 277.33M261.89 287.11L271.67 277.33M270.89 287.11L280.67 277.33M279.89 287.11L289.67 277.33M288.89 287.11L298.67 277.33M297.89 287.11L307.67 277.33M306.89 287.11L316.67 277.33M315.89 287.11L325.67 277.33M324.89 287.11L334.67 277.33M333.89 287.11L343.67 277.33M342.89 287.11L352.67 277.33M483.33 146.67L487.11 142.89M351.89 287.11L361.67 277.33M483.33 155.67L490.67 148.33M360.89 287.11L370.67 277.33M483.33 164.67L490.67 157.33M369.89 287.11L379.67 277.33M483.33 173.67L490.67 166.33M378.89 287.11L388.67 277.33M483.33 182.67L490.67 175.33M387.89 287.11L397.67 277.33M483.33 191.67L490.67 184.33M396.89 287.11L406.67 277.33M483.33 200.67L490.67 193.33M405.89 287.11L415.67 277.33M483.33 209.67L490.67 202.33M414.89 287.11L424.67 277.33M483.33 218.67L490.67 211.33M423.89 287.11L433.67 277.33M483.33 227.67L490.67 220.33M432.89 287.11L442.67 277.33M483.33 236.67L490.67 229.33M441.89 287.11L451.67 277.33M483.33 245.67L490.67 238.33M450.89 287.11L460.67 277.33M486.33 251.67L490.67 247.33M459.89 287.11L468.67 278.33M483.33 263.67L488 259M473.56 282.44L478.67 277.33M483.33 272.67L490.67 265.33M477.89 287.11L490.67 274.33M486.89 287.11L490.67 283.33" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M109.33 166.11L102 166.11" />
+<path d="M109.33 158.78L102 158.78" />
+<path d="M490.67 259L498 259" />
+<path d="M490.67 251.67L498 251.67" />
+<path d="M468.67 287.11L468.67 290.78" />
+<path d="M473.56 287.11L473.56 290.78" />
+<circle cx="131.33" cy="145.33" r="1.83" />
+<path d="M116.67 169.78L483.33 169.78" />
+<path d="M300 169.77777777777737m-4 -7h8l-4 6z" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M116.67 277.33L468.67 277.33L468.67 287.11L116.67 287.11L109.33 287.11L109.33 166.11L116.67 166.11Z" />
+<path d="M473.56 277.33L483.33 277.33L483.33 259L490.67 259L490.67 287.11L483.33 287.11L473.56 287.11Z" />
+<path d="M109.33 158.78L116.67 158.78L116.67 142.89L109.33 142.89Z" />
+<path d="M483.33 251.67L490.67 251.67L490.67 142.89L483.33 142.89Z" />
+</g>
+<g data-plotter-role="hidden" opacity="0.32" stroke-dasharray="3 5" stroke-linecap="butt">
+<path d="M116.67 155.11L483.33 155.11" />
+<path d="M116.67 194.22L483.33 194.22" />
+</g>
+<g data-plotter-role="dimension" opacity="0.32" stroke-dasharray="none">
+<path d="M105.333333 142.888889L44 142.888889 M105.333333 277.333333L44 277.333333" />
+<path d="M48 142.888889L48 277.333333" />
+<path d="M44 146.888889L52 138.888889 M44 281.333333L52 273.333333" />
+<path d="M105.333333 169.777778L90 169.777778 M105.333333 277.333333L90 277.333333" />
+<path d="M94 169.777778L94 277.333333" />
+<path d="M90 173.777778L98 165.777778 M90 281.333333L98 273.333333" />
+<path d="M116.666667 291.111111L116.666667 352.111111 M483.333333 291.111111L483.333333 352.111111" />
+<path d="M116.666667 348.111111L483.333333 348.111111" />
+<path d="M112.666667 352.111111L120.666667 344.111111 M479.333333 352.111111L487.333333 344.111111" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="96.97" cy="108.89" r="9" />
+<path d="M98.29 117.79L104.93 162.44" />
+<circle cx="120.97" cy="108.89" r="9" />
+<path d="M119.1 117.69L113 146.56" />
+<circle cx="270.67" cy="321.11" r="9" />
+<path d="M270.67 312.11L270.67 281.73" />
+<circle cx="471.09" cy="321.11" r="9" />
+<path d="M471.09 312.11L471.11 284.18" />
+<circle cx="495.09" cy="321.11" r="9" />
+<path d="M495.09 312.11L495.07 255.33" />
+</g>
+<g fill="currentColor">
+<circle cx="104.93" cy="162.44" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="113" cy="146.56" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="270.67" cy="281.73" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="471.11" cy="284.18" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="495.07" cy="255.33" r="1.6" fill="currentColor" stroke="none" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="96.97" y="112.49" text-anchor="middle">3</text>
+<text x="120.97" y="112.49" text-anchor="middle">1</text>
+<text x="270.67" y="324.71" text-anchor="middle">2</text>
+<text x="471.09" y="324.71" text-anchor="middle">5</text>
+<text x="495.09" y="324.71" text-anchor="middle">4</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="41" y="213.61" text-anchor="end">5.5 m</text>
+<text x="87" y="227.06" text-anchor="end">4.4 m</text>
+<text x="300" y="343.11" text-anchor="middle">15 m</text>
+<text x="226.67" y="151.11" text-anchor="middle">TWL</text>
+<text x="226.67" y="205.22" text-anchor="middle">BWL</text>
+</g>
+</svg>

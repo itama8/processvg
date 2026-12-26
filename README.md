@@ -30,6 +30,7 @@ sources and review status.
 | `docs/sources.md` | IS 3232, ISA-5.1, the Brown and Caldwell reference set, CPHEEO, Metcalf & Eddy, and utility standards. |
 | `examples/` | Drafts built from the library: an inlet-works P&ID and an SBR basin section. |
 | `drawings/` | Generated SVGs: the examples, the legend sheets, and `symbols/catalogue.json` (every symbol's geometry for other tools). |
+| `drawings/assets/` | Equipment and structures by themselves: a sheet and its SVGs for each, [`index.html`](drawings/assets/index.html) to look through them, and `catalogue.json` for other tools. |
 | `vendor/plotter/` | The Plotter skill package (MIT; Cal Sans under OFL 1.1), unmodified. `UPSTREAM` records the commit. |
 | `private/` | Ignored by git. Drawings made from client or project files. |
 

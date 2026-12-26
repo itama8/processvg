@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import test from "node:test";
-import { assertStructurePortConnection, byId, composeStructure, createStructureModel, DECANTER_IDS,
+import { assertStructurePortConnection, byId, composeStructure, CONSTRUCTION_DEFAULTS, createStructureModel, DECANTER_IDS,
   placeSymbol, projectStructure, solveStructureDecanter, STRUCTURE_RECORDS, STRUCTURE_VIEWS,
   structureInventory, structureSitePoint } from "../src/library.mjs";
 
@@ -320,4 +320,145 @@ test("explicit earlier registry references preserve rotated markup, terminals an
   const pump = wetWell.libraryParts.find(({symbolId})=>symbolId==="pump-submersible");
   assert.deepEqual(pump.library.ports,placeSymbol("pump-submersible",{},{variant:"refined"}).ports);
   assert.equal(pump.library.metadata.variant,"refined");
+});
+test("ports on the end walls survive rounding at every tenth of a metre",() => {
+  for (const [kind,{ dimensions }] of Object.entries(STRUCTURE_RECORDS)) {
+    const round = ["circular","pressure"].includes(createStructureModel(kind).geometry.shape);
+    for (let tenths = 10; tenths <= 400; tenths += 1) {
+      const size = tenths/10;
+      const sizes = round ? [{ lengthM:size,widthM:size }]
+        : [{ lengthM:size,widthM:dimensions.width_m },{ lengthM:dimensions.length_m,widthM:size }];
+      for (const options of sizes) {
+        try { createStructureModel(kind,options); }
+        catch (error) { assert.doesNotMatch(error.message,/Invalid structure port/,`${kind} ${JSON.stringify(options)}`); }
+      }
+    }
+  }
+});
+test("a construction keeps the wet well's parts their own size while its walls move",() => {
+  const kind = "raw-sewage-wet-well";
+  const build = (options = {}) => createStructureModel(kind,{ construction:true,...options });
+  const parts = (model,id) => model.civil.primitives.filter((part) => part.id === id);
+  const [small,long,deep] = [build(),build({ lengthM:16 }),build({ depthM:9 })];
+  for (const model of [long,deep]) for (const id of ["submersible-pump","pump-motor","pump-riser"]) {
+    assert.equal(parts(model,id).length,2);
+    parts(model,id).forEach(({ radius },i) => assert.equal(radius,parts(small,id)[i].radius));
+  }
+  // Pumps and discharge go with the discharge wall, and the inlet stays at its depth below the top.
+  parts(long,"submersible-pump").forEach(({ x },i) => close(x - 7,parts(small,"submersible-pump")[i].x));
+  // The floor is level under the pumps, and benched only below the inlet.
+  for (const { civil:{ floorAt },geometry:{ lengthM } } of [small,long,deep]) {
+    for (const x of [0.6,2,lengthM]) for (const y of [0,3,6]) close(floorAt(x,y),100);
+    close(floorAt(0,3),100.6);
+  }
+  const below = (model,id) => model.geometry.wallTopRL - model.ports.find((port) => port.id === id).anchorM[2];
+  for (const id of ["sewage-in","pumped-out"]) close(below(deep,id),below(small,id));
+  assert.deepEqual([small.construction.wallM,small.construction.slabM,small.construction.status],[0.3,0.4,"assumed-illustrative"]);
+  assert.ok(small.evidenceGaps.includes("CONSTRUCTION_ASSUMED"));
+
+  const area = (ring) => Math.abs(ring.reduce((sum,[x,y],i) => {
+    const [u,v] = ring[(i+1)%ring.length];
+    return sum + x*v - u*y;
+  },0))/2;
+  const total = (materials,id) => materials.filter((entry) => entry.id === id).flatMap(({ rings }) => rings).reduce((sum,ring) => sum+area(ring),0);
+  for (const model of [small,long,deep]) {
+    const { lengthM:L,depthM:D } = model.geometry;
+    const section = projectStructure(model,{ view:"section" });
+    // Two walls and a slab, less the sewer, discharge and drain openings, and the benching below the inlet.
+    close(total(section.materials,"structure"),2*0.3*D+(L+0.6)*0.4-0.3*0.3-0.16*0.3-0.1*0.4);
+    close(total(section.materials,"benching"),0.6*0.6/2);
+    const faces = section.primitives.filter(({ id }) => id === "section-shell");
+    close(faces.reduce((sum,{ points }) => sum+area(points),0),total(section.materials,"structure")+total(section.materials,"benching"));
+    assert.ok(section.primitives.every(({ role }) => ["section","primary","secondary","hidden"].includes(role)));
+    assert.equal(projectStructure(model,{ view:"plan" }).materials[0].rings.length,2);
+  }
+  for (const cut of ["A-A","B-B"]) assert.doesNotMatch(composeStructure(long,{ view:"section",cut }).svg,/NaN|Infinity|undefined/);
+  close(total(projectStructure(long,{ view:"section",cut:"B-B" }).materials,"benching"),0);
+  for (let lengthM = 4; lengthM <= 27; lengthM += 0.5) for (const widthM of [2,6,18]) for (const depthM of [3,6,12]) {
+    build({ lengthM,widthM,depthM,water:{ bwlRL:100+0.65*depthM,currentRL:100+0.8*depthM,twlRL:100+0.9*depthM } });
+  }
+
+  assert.ok(!("construction" in createStructureModel(kind)) && !("materials" in projectStructure(createStructureModel(kind))));
+  assert.throws(()=>createStructureModel("receiving-chamber",{ construction:true }),/No construction layout/);
+  assert.throws(()=>build({ construction:{ wallM:0 } }),/wallM must be positive/);
+  assert.throws(()=>build({ construction:{ wall:1 } }),/Unknown construction field/);
+  assert.throws(()=>build({ lengthM:1.5 }),/Pumps do not fit/);
+  assert.throws(()=>build({ widthM:1.5 }),/Pumps do not fit across/);
+  assert.throws(()=>build({ components:{ "pump-submersible-1":{ mountM:[8,3.5,100.12] } } }),/overlap/);
+});
+test("pumps stand in a row across the flow, and the lengthwise cut steps from the inlet onto one of them",() => {
+  for (const kind of ["raw-sewage-wet-well","equalisation-tank"]) for (const pumpCount of [1,2,3,4]) for (const widthM of [3.6,7,18]) {
+    const model = createStructureModel(kind,{ construction:true,widthM,parameters:{ pumpCount } });
+    const mounts = model.components.filter(({ sourceSymbolId }) => sourceSymbolId === "pump-submersible").map(({ mountM }) => mountM);
+    // SEW-2013-A:F4.5: 1.5 m apart and half of that at the sides, or an even share of a narrower tank.
+    const pitch = Math.min(1.5,widthM/pumpCount);
+    assert.ok(mounts.every(([x]) => x === mounts[0][0]));
+    mounts.slice(1).forEach(([,y],i) => close(y-mounts[i][1],pitch));
+    assert.ok(mounts[0][1] >= pitch/2-1e-9);
+    close(mounts[0][1],widthM-mounts.at(-1)[1]);
+    const a = projectStructure(model,{ view:"section" }), b = projectStructure(model,{ view:"section",cut:"B-B" }), plan = projectStructure(model,{ view:"plan" });
+    assert.deepEqual([a.pumps.length,b.pumps.length,plan.pumps.length],[1,pumpCount,pumpCount]);
+    assert.equal(a.pumps[0].count,pumpCount);
+    assert.equal(new Set(a.primitives.filter(({ id }) => id === "pump-motor").map(({ partId }) => partId)).size,1);
+    // The inlet and the discharge are both open in the section, on either side of the step.
+    for (const id of ["sewage-in","pumped-out"]) assert.ok(a.ports.some((port) => port.id === id),id);
+    assert.equal(Boolean(a.cut.step),pumpCount % 2 === 0);
+  }
+  const model = createStructureModel("raw-sewage-wet-well",{ construction:true });
+  assert.equal(createStructureModel("raw-sewage-wet-well",{ construction:true,cuts:{ "A-A":[[0,3],[9,3]] } }).cuts[0].step,undefined);
+  assert.ok(!("pumps" in projectStructure(createStructureModel(model.kind),{ view:"plan" })));
+});
+test("every construction can be built at any size, repeats its parts and keeps their size",() => {
+  const sizes = (size,step) => Array.from({ length:Math.floor((Math.round(size*3)-Math.round(size*0.4))/step)+1 },(_,i) => Math.round(size*0.4)+i*step);
+  const area = (ring) => Math.abs(ring.reduce((sum,[x,y],i) => sum + x*ring[(i+1)%ring.length][1] - y*ring[(i+1)%ring.length][0],0))/2;
+  const inside = (points,[x0,x1],[y0,y1]) => points.every(([x,y]) => x >= x0-1e-6 && x <= x1+1e-6 && y >= y0-1e-6 && y <= y1+1e-6);
+  for (const kind of Object.keys(CONSTRUCTION_DEFAULTS)) {
+    const { dimensions:{ length_m:L0,width_m:W0,overall_depth_m:D0 },levels } = STRUCTURE_RECORDS[kind];
+    const isRound = STRUCTURE_RECORDS[kind].shape === "circular";
+    const build = (lengthM,widthM,depthM,level) => createStructureModel(kind,{ construction:true,lengthM,widthM:isRound ? lengthM : widthM,depthM,
+      water:levels.wl_rl_m === undefined ? { bwlRL:100+0.61*depthM,currentRL:100+level*depthM,twlRL:100+0.95*depthM } : { wlRL:100+level*depthM } });
+    const radii = new Set();
+    for (const lengthM of sizes(L0,0.7)) for (const widthM of isRound ? [W0] : [Math.round(W0*0.4),W0,Math.round(W0*3)]) {
+      for (const depthM of [Math.round(D0*0.5),D0,Math.round(D0*2)]) for (const level of [0.7,0.95]) {
+        const model = build(lengthM,widthM,depthM,level), { geometry:{ widthM:W } } = model;
+        for (const part of model.civil.primitives) if (part.type === "cylinder" && ["diffuser","submersible-pump","central-drive"].includes(part.id)) radii.add(`${part.id} ${part.radius}`);
+        const section = projectStructure(model,{ view:"section" }), plan = projectStructure(model,{ view:"plan" });
+        const x = [-0.6,lengthM+0.6];
+        for (const [view,y] of [[section,[99.45,100+depthM+0.5]],[plan,[-0.6,W+0.6]]]) {
+          for (const { type,points,centre } of view.primitives) assert.ok(inside(type === "circle" ? [centre] : points,x,y),`${kind} ${lengthM} ${widthM} ${depthM}`);
+          assert.ok(view.primitives.every(({ role }) => ["section","primary","secondary","hidden","transfer"].includes(role)));
+        }
+        const shell = section.materials.filter(({ id }) => id === "structure").flatMap(({ rings }) => rings).reduce((sum,ring) => sum+area(ring),0);
+        assert.ok(shell > 2*0.3*depthM*0.5 + lengthM*0.4*0.8,kind);
+        assert.ok(section.levels.every(({ segments }) => segments.length > 0),kind);
+      }
+    }
+    assert.ok(radii.size <= 2,[...radii].join());
+    const svg = composeStructure(build(L0,W0,D0,0.8),{ view:"section",cut:"B-B" }).svg;
+    assert.doesNotMatch(svg,/NaN|Infinity|undefined/);
+  }
+  // Shapes and proportions the manuals give. See the clauses in src/structure-construction.mjs.
+  for (const size of [1,1.5,2.5]) {
+    const at = (kind) => {
+      const { length_m:L,width_m:W } = STRUCTURE_RECORDS[kind].dimensions;
+      return createStructureModel(kind,{ construction:true,lengthM:L*size,widthM:W*size });
+    };
+    for (const kind of ["secondary-clarifier","gravity-thickener"]) {
+      const { geometry:{ lengthM },water,construction:{ feedwell } } = at(kind);
+      const part = 2*feedwell.radiusM/lengthM,deep = water.wlRL-feedwell.bottomRL;
+      assert.ok(part >= 0.1 && part <= 0.2+1e-9 && deep >= 1 && deep <= 2,`${kind} ${part} ${deep}`);
+    }
+    const [[a,za],[b,zb]] = at("tube-settler").construction.floor.points;
+    close(za-zb,b-a);
+    const { geometry:{ lengthM,widthM },construction:{ baffles } } = at("chlorine-contact-tank");
+    const bays = baffles.length+1;
+    assert.ok(bays*widthM/(lengthM/bays) >= 20,`${bays*widthM/(lengthM/bays)}`);
+    const { pit } = at("primary-clarifier").construction;
+    assert.ok(pit.rise/(pit.bounds[0]-pit.rim[0]) >= 1.7 && pit.bounds[2]-pit.bounds[0] <= 0.6+1e-9);
+  }
+  const count = (kind,id,options) => createStructureModel(kind,{ construction:true,...options }).civil.primitives.filter((part) => part.id === id).length;
+  for (const [kind,id] of [["asp-aeration-tank","diffuser"],["sbr-basin","diffuser"],["chlorine-contact-tank","contact-baffle"],["tube-settler","inclined-tubes"],["primary-clarifier","scraper-flight"]]) {
+    assert.ok(count(kind,id,{ lengthM:24 }) > count(kind,id,{ lengthM:12 }),kind);
+  }
+  assert.throws(()=>createStructureModel("asp-aeration-tank",{ construction:true,parameters:{ diffuserRows:4 } }),/follows from the size/);
 });

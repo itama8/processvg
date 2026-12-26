@@ -33,8 +33,11 @@ import { placeScreeningCandidate, screeningMigration } from "./screening.mjs";
 import { drawStructure } from "./structure-drawing.mjs";
 export { createStructureModel, assertStructurePortConnection, structureInventory, structureSitePoint,
   STRUCTURE_RECORDS, STRUCTURE_VIEWS, STRUCTURE_DATUM, STRUCTURE_SOURCE_LEADS,
-  DECANTER_IDS, solveStructureDecanter } from "./structures.mjs";
+  DECANTER_IDS, moveCut, solveStructureDecanter } from "./structures.mjs";
 export { projectStructure } from "./structure-projections.mjs";
+export { CONSTRUCTION_DEFAULTS } from "./structure-construction.mjs";
+export { EQUIPMENT, equipmentView } from "./equipment.mjs";
+export { assetDrawings, assetSheet, assetSheetHtml, structureView } from "./asset-sheet.mjs";
 
 /** Render one of the four Family 09 views from a validated metric assembly. */
 export function composeStructure(model, options = {}) {

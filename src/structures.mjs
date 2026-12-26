@@ -1,4 +1,5 @@
 import { readFileSync } from "node:fs";
+import { createConstruction } from "./structure-construction.mjs";
 import { structureGeometry } from "./structure-geometry.mjs";
 import { DECANTER_IDS, solveStructureDecanter } from "./structure-decanters.mjs";
 
@@ -221,20 +222,23 @@ export function createStructureModel(kind, options = {}) {
   if ("sumpDropM" in parameters && !(parameters.sumpDropM > 0 && parameters.sumpDropM < depthM)) {
     throw new RangeError("Sump drop must be positive and less than overall depth");
   }
-  const within = (point) => point[0] >= 0 && point[0] <= lengthM && point[1] >= 0 && point[1] <= widthM &&
+  const construction = createConstruction(kind, options.construction, { geometry, water, parameters, given: options.parameters });
+  const within = (point) => point[0] >= -epsilon && point[0] <= lengthM + epsilon &&
+    point[1] >= -epsilon && point[1] <= widthM + epsilon &&
     point[2] >= floorRL - epsilon && point[2] <= wallTopRL + epsilon &&
     (!["circular", "pressure"].includes(shape) || Math.hypot(point[0] - lengthM / 2, point[1] - widthM / 2) <= lengthM / 2 + epsilon);
   const ports = record.ports.map((entry) => {
-    const { id, medium, direction, physicalSurface: surface } = entry;
-    const anchorM = [...vector(options.portAnchors?.[id] ?? place(localPoint(entry.localAnchorM)), 3, id)];
+    const { id, medium, direction } = entry;
+    const surface = construction?.surfaces?.[id] ?? entry.physicalSurface;
+    const anchorM = [...vector(options.portAnchors?.[id] ?? construction?.portAnchors[id] ?? place(localPoint(entry.localAnchorM)), 3, id)];
     const surfaceAxis = ["west", "east"].includes(surface) ? 0 : ["south", "north"].includes(surface) ? 1 : 2;
     const surfaceValue = { west: 0, east: lengthM, south: 0, north: widthM, floor: floorRL }[surface];
     if (!media.has(medium) || !["in", "out"].includes(direction) || !within(anchorM) ||
         (surface !== "floor" && Math.abs(anchorM[surfaceAxis] - surfaceValue) > epsilon)) throw new RangeError(`Invalid structure port ${id}`);
     return { id, medium, direction, surface, anchorM, phase: media.get(medium), attachmentKind: entry.attachment_kind,
-      status: options.portAnchors?.[id] ? "user-placement" : entry.anchorStatus, assetId };
+      status: options.portAnchors?.[id] ? "user-placement" : construction ? construction.status : entry.anchorStatus, assetId };
   });
-  const decanter = buildDecanter(record, options.decanter, scale, widthM, shift);
+  const decanter = buildDecanter(record, construction?.decanterX ? { xM: construction.decanterX, ...options.decanter } : options.decanter, scale, widthM, shift);
   const components = record.components.flatMap((entry) => {
     const { symbolId } = entry;
     const spec = references[symbolId];
@@ -252,7 +256,8 @@ export function createStructureModel(kind, options = {}) {
       const additionalMount = [lengthM * (supplementalLane - (i - 1) * 0.085), widthM / 2, point[2]];
       const gateOffset = Math.min(lengthM * 0.2,point[0]/2,(lengthM-point[0])/2);
       const gateMount = [point[0]+(i === 0 ? -gateOffset : gateOffset),point[1],point[2]];
-      const mountM = [...vector(input.mountM ?? (gates ? gateMount : supplemental ? additionalMount : point), 3, id)];
+      const built = symbolId === "pump-submersible" ? construction?.pumps?.[i] : construction?.mounts[symbolId];
+      const mountM = [...vector(input.mountM ?? built ?? (gates ? gateMount : supplemental ? additionalMount : point), 3, id)];
       if (!within(mountM)) throw new RangeError(`Invalid component placement for ${id}`);
       const proxy = symbolId === "tank-open" || symbolId === "mixer" && ["secondary-clarifier", "gravity-thickener"].includes(kind);
       const membership = proxy ? "reference" : spec.membership;
@@ -264,7 +269,7 @@ export function createStructureModel(kind, options = {}) {
       return { id, sourceSymbolId: symbolId, symbolId: symbolId === "decanter" ? decanter.id : symbolId,
         membership, mountM, q, representation: spec.representation ?? "library",
         options: { ...spec.options, ...(input.variant && { variant: input.variant }) },
-        status: input.mountM ? "user-placement" : gates ? "candidate-inlet-and-outlet-gate-mounts" :
+        status: input.mountM ? "user-placement" : built ? construction.status : gates ? "candidate-inlet-and-outlet-gate-mounts" :
           supplemental ? "candidate-supplemental-pump" : entry.mountStatus,
         ...(membership === "distinct" && { assetId: token(input.assetId ?? `${assetId}/${id}`, "component assetId") }) };
     });
@@ -280,6 +285,8 @@ export function createStructureModel(kind, options = {}) {
     if (!record.viewPolicy.sectionCuts.some((cut) => cut.id === id)) throw new RangeError(`Unknown section cut ${id}`);
   }
   const cuts = record.viewPolicy.sectionCuts.map((cut) => {
+    const built = !options.cuts?.[cut.id] && construction?.cuts?.[cut.id];
+    if (built) return { id: cut.id, axis: cut.kind === "longitudinal" ? 0 : 1, ...built };
     const points = options.cuts?.[cut.id] ?? [cut.startLocalM, cut.endLocalM].map(([x, y]) => [x * scale[0], y * scale[1]]);
     vector(points[0], 2, cut.id);
     vector(points[1], 2, cut.id);
@@ -305,6 +312,10 @@ export function createStructureModel(kind, options = {}) {
     evidenceGaps: ["ILLUSTRATIVE_DIMENSIONS", "VENDOR_FIT_UNVERIFIED", "DESIGN_CRITERIA_UNVERIFIED",
       datum.surveyBenchmark ? "SURVEY_DATUM_UNVERIFIED" : "SURVEY_DATUM_MISSING",
       siteTransform ? "SITE_TRANSFORM_UNVERIFIED" : "SITE_TRANSFORM_MISSING"] };
+  if (construction) {
+    model.construction = construction;
+    model.evidenceGaps.push("CONSTRUCTION_ASSUMED");
+  }
   structureInventory([model]);
   model.civil = structureGeometry(model);
   if (decanter) {
@@ -339,4 +350,18 @@ export function createStructureModel(kind, options = {}) {
     model.portDiagnostics.push({ code: "INLET_NOT_BELOW_OUTLET_ANCHOR", ports: ports.slice(0,2).map(({ id }) => id) });
   }
   return freeze(model);
+}
+
+/**
+ * The same structure with one of its section lines moved, staying parallel to a wall: `atM` is metres from the south wall for
+ * A–A and from the inlet wall for B–B. Its plan, sections and sheet then all follow. A stepped line becomes a straight one.
+ * Nothing else is worked out again, so a line can be moved while it is dragged.
+ */
+export function moveCut(model, id, atM) {
+  const cut = model.cuts.find((one) => one.id === id);
+  if (!cut) throw new RangeError(`Unknown section cut ${id}`);
+  const { axis } = cut, extent = [model.geometry.lengthM, model.geometry.widthM], across = extent[1 - axis];
+  if (!Number.isFinite(atM) || atM <= 0 || atM >= across) throw new RangeError(`Section ${id} must be between 0 and ${across} m`);
+  const points = [0, extent[axis]].map((u) => axis === 0 ? [u, atM] : [atM, u]);
+  return { ...model, cuts: model.cuts.map((one) => one.id === id ? { id, axis, perpendicular: atM, points } : one) };
 }

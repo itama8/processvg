@@ -42,7 +42,7 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
   const maskBase = idPrefix === undefined ? KNOCKOUT : `${esc(idPrefix)}-knockout-`;
   let maskSerial = 0;
   const groups = Object.fromEntries(ROLE_ORDER.map((role) => [role, []]));
-  const defs = [], dots = [], names = [], values = [], identities = [];
+  const defs = [], tints = [], dots = [], names = [], values = [], identities = [];
   for (const sh of shapes) {
     if (sh.identityInk || sh.annotationInk) {
       const label = esc(sh.identityInk ?? sh.annotationInk);
@@ -66,6 +66,11 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
       const baseline = sh.verticalCenter ? ' dominant-baseline="central"' : "";
       const shift = ["dx", "dy"].map((axis) => sh[axis] ? ` ${axis}="${fmt(sh[axis])}"` : "").join("");
       (sh.value ? values : names).push(`<text x="${fmt(sh.t[0])}" y="${fmt(sh.t[1])}" text-anchor="${esc(sh.align ?? "middle")}"${font}${baseline}${shift}>${esc(sh.t[2])}</text>`);
+      continue;
+    }
+    if (sh.fill === "tint") {
+      // Plotter's region highlight: one translucent fill on a named region, under everything else. A host can colour it.
+      tints.push(`<path data-processvg-fluid="" d="${esc(sh.d)}" />`);
       continue;
     }
     const fill = sh.fill === "solid" ? ' fill="currentColor"' : "";
@@ -95,6 +100,7 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
     (role === "dot" ? dots : groups[role]).push(el);
   }
   const out = defs.length ? [`<defs>${defs.join("")}</defs>`] : [];
+  if (tints.length) out.push(`<g fill="currentColor" fill-opacity="${standard.tokens["--plotter-opacity-highlight"]}" stroke="none">`, ...tints, `</g>`);
   for (const [role, items] of Object.entries(groups)) {
     if (!items.length) continue;
     const [op, dash] = ROLE[role];

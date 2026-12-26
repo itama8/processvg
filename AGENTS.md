@@ -38,6 +38,14 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 - Line patterns, off-sheet connectors and elevation annotations: `docs/family-01.md`.
   What a structure section must show: `docs/structures.md`.
 
+- One asset on a sheet, with numbered parts, sizes and sources: `assetSheetHtml(asset)`, or
+  `assetDrawings(asset)` for the SVGs alone. `asset` is a key of `EQUIPMENT` (`pump-submersible`,
+  `diffuser-disc`, `mixer-top-entry`, `scraper-flight`, `scraper-rotary`, `decanter-floating`) or a model from `createStructureModel(id, { construction: true })`. Structures
+  come without equipment unless you pass `{ equipment: true }`. `npm run build:assets` writes
+  them all to `drawings/assets/`: open `index.html`, or read `catalogue.json` for names, parts, sizes,
+  sources and files.
+  `moveCut(model, "A-A", metres)` moves a section line parallel to a wall; the sheet and all views follow.
+
 ## Before delivering
 
 1. `python3 scripts/check.py drawing.svg` and fix every error. It runs Plotter's checker with

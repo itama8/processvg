@@ -1,0 +1,2649 @@
+{
+ "about": "Assets that can be looked at by themselves. Illustrative: sizes, and parts without a source, are assumed. Files are relative to this one.",
+ "equipment": [
+  {
+   "id": "pump-submersible",
+   "name": "Submersible sewage pump",
+   "summary": "The motor and pump are one block. It slides down two rails and seals itself against a foot that stays in the well.",
+   "sheet": "equipment/pump-submersible/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/pump-submersible/section.svg"
+    },
+    {
+     "title": "Outside, from beside and from above. Millimetres",
+     "file": "equipment/pump-submersible/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Lifting handle",
+     "known": "Takes the lifting chain"
+    },
+    {
+     "number": 2,
+     "name": "Cable gland",
+     "known": "Watertight",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 3,
+     "name": "Bearings",
+     "known": "Greased for life",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 4,
+     "name": "Motor housing",
+     "known": "Watertight; the sewage round its fins cools it",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 5,
+     "name": "Stator",
+     "known": "Windings set in resin, class F",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 6,
+     "name": "Shaft seals",
+     "known": "Silicon carbide faces; two, in an oil chamber",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 7,
+     "name": "Impeller",
+     "known": "Non-clog, passes solids up to 75 mm",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 8,
+     "name": "Volute casing",
+     "known": "Suction from below, outlet to the side"
+    },
+    {
+     "number": 9,
+     "name": "Guide rails",
+     "known": "Two, up to the cover of the well"
+    },
+    {
+     "number": 10,
+     "name": "Coupling claw",
+     "known": "Hangs the pump on the foot, with no bolts to undo",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 11,
+     "name": "Rubber ring",
+     "known": "Pressed tight by the weight of the pump",
+     "source": "SEW-2013-A:5.12.3.18"
+    },
+    {
+     "number": 12,
+     "name": "Coupling foot",
+     "known": "Fixed to the floor, turns the flow up",
+     "source": "WS-2024-A:F5.9"
+    }
+   ],
+   "notes": [
+    "The two sides of the casing differ because the volute grows on its way round to the outlet.",
+    "Tinted: the way of the sewage from the suction to the riser."
+   ],
+   "sizes": [
+    {
+     "what": "Height",
+     "size": "850 mm"
+    },
+    {
+     "what": "Clear of the floor",
+     "size": "120 mm"
+    },
+    {
+     "what": "Motor flange",
+     "size": "⌀ 410 mm"
+    },
+    {
+     "what": "Shaft to riser",
+     "size": "540 mm"
+    },
+    {
+     "what": "Outlet bore",
+     "size": "150 mm"
+    }
+   ]
+  },
+  {
+   "id": "diffuser-disc",
+   "name": "Membrane disc diffuser",
+   "summary": "Air lifts a rubber membrane off its disc and leaves through hundreds of slits. With the air off, the membrane lies flat and shuts them.",
+   "sheet": "equipment/diffuser-disc/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/diffuser-disc/section.svg"
+    },
+    {
+     "title": "Along the pipe, from beside and from above. Millimetres",
+     "file": "equipment/diffuser-disc/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Membrane",
+     "known": "Punched slits that open with the air",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 2,
+     "name": "Clamping ring",
+     "known": "Stainless steel",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 3,
+     "name": "Threaded connection",
+     "known": "Screws the disc into the saddle",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 4,
+     "name": "Saddle",
+     "known": "Sits over one hole in the pipe"
+    },
+    {
+     "number": 5,
+     "name": "Strap and wedge",
+     "known": "Holds the saddle to the pipe",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 6,
+     "name": "Lift limiter and backflow valve",
+     "known": "Stainless steel",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 7,
+     "name": "Support disc",
+     "known": "Polypropylene",
+     "source": "ME-2003:F5-56"
+    },
+    {
+     "number": 8,
+     "name": "Air pipe",
+     "known": "Carries a row of discs"
+    },
+    {
+     "number": 9,
+     "name": "Pipe stand",
+     "known": "Holds the pipe off the floor"
+    }
+   ],
+   "notes": [
+    "The membrane is shown lifted, with the air on.",
+    "Tinted: the way of the air.",
+    "Slits and bubbles are a texture, not a number of them."
+   ],
+   "sizes": [
+    {
+     "what": "Across",
+     "size": "⌀ 276 mm"
+    },
+    {
+     "what": "Air pipe",
+     "size": "⌀ 110 mm"
+    },
+    {
+     "what": "Disc to disc",
+     "size": "600 mm"
+    },
+    {
+     "what": "Membrane above the floor",
+     "size": "300 mm",
+     "source": "SEW-2013-A:5.8.1.7.5.4 gives 0.3 to 0.6 m"
+    }
+   ]
+  },
+  {
+   "id": "mixer-top-entry",
+   "name": "Top-entry mixer",
+   "summary": "A gear motor on the bridge turns a long shaft slowly. Four pitched blades push the water down and keep the solids moving.",
+   "sheet": "equipment/mixer-top-entry/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/mixer-top-entry/section.svg"
+    },
+    {
+     "title": "The whole of it from beside, the drive and the impeller from above. Millimetres",
+     "file": "equipment/mixer-top-entry/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Motor",
+     "known": "Lies along the bridge, out of the way of the walkway"
+    },
+    {
+     "number": 2,
+     "name": "Bevel gears",
+     "known": "Turn the drive through a corner and slow it down"
+    },
+    {
+     "number": 3,
+     "name": "Bearings",
+     "known": "Two; they carry the weight and the pull of the impeller"
+    },
+    {
+     "number": 4,
+     "name": "Base",
+     "known": "Bolted to the deck of the bridge"
+    },
+    {
+     "number": 5,
+     "name": "Flange coupling",
+     "known": "The shaft comes away below it, and the drive stays"
+    },
+    {
+     "number": 6,
+     "name": "Shaft",
+     "known": "As long as the tank needs; no bearing under water"
+    },
+    {
+     "number": 7,
+     "name": "Hub",
+     "known": "Held up by the cap at the end of the shaft"
+    },
+    {
+     "number": 8,
+     "name": "Pitched blades",
+     "known": "Four, set at 45°. They push along the shaft",
+     "source": "ME-2003:F5-15"
+    }
+   ],
+   "notes": [
+    "The shaft is broken in the section, and whole beside it.",
+    "A pitched blade suits keeping solids in suspension (ME-2003:T5-11)."
+   ],
+   "sizes": [
+    {
+     "what": "Impeller",
+     "size": "⌀ 1200 mm"
+    },
+    {
+     "what": "Blade pitch",
+     "size": "45°",
+     "source": "ME-2003:F5-15, typical"
+    },
+    {
+     "what": "Shaft",
+     "size": "⌀ 100 mm"
+    },
+    {
+     "what": "Deck to impeller",
+     "size": "3000 mm here"
+    },
+    {
+     "what": "Drive above the deck",
+     "size": "350 mm"
+    }
+   ]
+  },
+  {
+   "id": "scraper-flight",
+   "name": "Chain and flight scraper",
+   "summary": "Two endless chains pull boards along the floor of a rectangular tank. They push the sludge to the hopper and come back above.",
+   "sheet": "equipment/scraper-flight/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/scraper-flight/section.svg"
+    },
+    {
+     "title": "Across the tank, and from above. Millimetres",
+     "file": "equipment/scraper-flight/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Sprocket",
+     "known": "Two on each shaft, one for each chain"
+    },
+    {
+     "number": 2,
+     "name": "Shaft",
+     "known": "Across the tank, in bearings on the walls"
+    },
+    {
+     "number": 3,
+     "name": "Chain",
+     "known": "A pair, of alloy steel, cast iron or plastic",
+     "source": "ME-2003:5-7/1"
+    },
+    {
+     "number": 4,
+     "name": "Return rail",
+     "known": "Carries the flights on their way back"
+    },
+    {
+     "number": 5,
+     "name": "Flight",
+     "known": "Wood or fibreglass, the full width of the tank",
+     "source": "ME-2003:5-7/1"
+    },
+    {
+     "number": 6,
+     "name": "Attachment link",
+     "known": "Bolts the flight to the chain"
+    },
+    {
+     "number": 7,
+     "name": "Wearing shoe",
+     "known": "Slides, and is changed when it is worn"
+    },
+    {
+     "number": 8,
+     "name": "Floor strip",
+     "known": "Flat bar set in the floor for the shoes"
+    }
+   ],
+   "notes": [
+    "The drive stands above the water and is not shown.",
+    "Below the section is one flight, nearer.",
+    "A floor that falls 1% to the hopper is recommended (SEW-2013-A:5.7.4.2.6.3). It is drawn level."
+   ],
+   "sizes": [
+    {
+     "what": "Flight to flight",
+     "size": "3000 mm",
+     "source": "ME-2003:5-7/1 gives about 3 m"
+    },
+    {
+     "what": "Flight",
+     "size": "5600 × 104 mm"
+    },
+    {
+     "what": "Chain speed",
+     "size": "0.010 to 0.015 m/s at most",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    }
+   ]
+  },
+  {
+   "id": "scraper-rotary",
+   "name": "Rotating sludge scraper",
+   "summary": "Two arms turn once or twice an hour, just above the floor of a round tank. Their ploughs stand at an angle and work the sludge in to the hopper.",
+   "sheet": "equipment/scraper-rotary/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/scraper-rotary/section.svg"
+    },
+    {
+     "title": "From above, and one plough on the floor. Millimetres",
+     "file": "equipment/scraper-rotary/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Drive",
+     "known": "On the bridge, still at the middle of the tank",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 2,
+     "name": "Bridge",
+     "known": "Spans the whole tank, up to 9 m across",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 3,
+     "name": "Feed well",
+     "known": "15 to 20% of the tank across. Hangs from the bridge",
+     "source": "ME-2003:5-7/1"
+    },
+    {
+     "number": 4,
+     "name": "Shaft",
+     "known": "Hangs from the drive and turns the arms"
+    },
+    {
+     "number": 5,
+     "name": "Tie",
+     "known": "Holds up the arm"
+    },
+    {
+     "number": 6,
+     "name": "Truss arm",
+     "known": "Two, opposite each other. It follows the fall of the floor",
+     "source": "ME-2003:F5-42"
+    },
+    {
+     "number": 7,
+     "name": "Plough",
+     "known": "Set at an angle, just above the floor",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 8,
+     "name": "Hopper blades",
+     "known": "Keep the sludge in the hopper from setting"
+    }
+   ],
+   "notes": [
+    "Only one arm is shown whole in the section. Its ploughs and the other arm’s take turns, so that together they sweep the whole floor.",
+    "A bridge over a tank wider than 9 m rests on a pillar in the middle instead (SEW-2013-A:5.7.4.2.6.3).",
+    "The bridge is left out of the view from above.",
+    "Tinted: the water."
+   ],
+   "sizes": [
+    {
+     "what": "Tank",
+     "size": "⌀ 9 m here"
+    },
+    {
+     "what": "Speed",
+     "size": "1 to 2 turns an hour",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "what": "Speed at the wall",
+     "size": "2.5 to 4 cm/s",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "what": "Plough",
+     "size": "700 mm long, at 45°"
+    },
+    {
+     "what": "Off the floor",
+     "size": "20 mm"
+    }
+   ]
+  },
+  {
+   "id": "decanter-floating",
+   "name": "Floating decanter",
+   "summary": "The draw tube hangs under a float, so it always takes water from just below the surface and follows it down. Neither scum nor sludge gets in.",
+   "sheet": "equipment/decanter-floating/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/decanter-floating/section.svg"
+    },
+    {
+     "title": "How far it swings, and from above. Millimetres",
+     "file": "equipment/decanter-floating/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Float",
+     "known": "Fibreglass filled with foam, as long as the tube",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 2,
+     "name": "Draw tube",
+     "known": "Below the scum, above the sludge",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 3,
+     "name": "Solids-excluding valve",
+     "known": "A spring shuts it while the tank is aerated",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 4,
+     "name": "Discharge pipe",
+     "known": "Swings with the water",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 5,
+     "name": "Hinged brace",
+     "known": "Carries the pipe, and lets it move one way only",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 6,
+     "name": "Flexible connector",
+     "known": "Rubber with steel in it. It bends at the hinge",
+     "source": "SEW-2013-A:F5.78"
+    },
+    {
+     "number": 7,
+     "name": "Stand",
+     "known": "Carries the outlet pipe and the hinge"
+    },
+    {
+     "number": 8,
+     "name": "Decant valve",
+     "known": "Outside the tank. How far it opens sets the rate",
+     "source": "SEW-2013-A:F5.78"
+    }
+   ],
+   "notes": [
+    "Solid: at the bottom water level. Dashed: at the top water level, and at rest with the tank empty.",
+    "Tinted: the water.",
+    "Mechanically driven decanters, with a weir that a motor lowers, are another type (SEW-2013-A:5.18.12.1)."
+   ],
+   "sizes": [
+    {
+     "what": "Draw tube",
+     "size": "⌀ 220 × 3120 mm"
+    },
+    {
+     "what": "Float",
+     "size": "⌀ 300 mm"
+    },
+    {
+     "what": "Tube below the water",
+     "size": "300 mm to its middle"
+    },
+    {
+     "what": "Arm",
+     "size": "3000 mm"
+    },
+    {
+     "what": "Hinge above the floor",
+     "size": "900 mm"
+    }
+   ]
+  }
+ ],
+ "structures": [
+  {
+   "id": "raw-sewage-wet-well",
+   "name": "Raw sewage wet well",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/raw-sewage-wet-well/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/raw-sewage-wet-well/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/raw-sewage-wet-well/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, along the pumps",
+     "file": "structures/raw-sewage-wet-well/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Benching",
+     "known": "Below the inlet only",
+     "source": "SEW-2013-A:F4.5"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, to take pumps now and later",
+     "source": "SEW-2013-A:4.6.3"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Pumped out",
+     "known": "Opening through the wall, 160 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Drain",
+     "known": "Pipe through the floor, 100 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Submersible pump",
+     "known": "On a coupling foot, with its own riser"
+    },
+    {
+     "number": 8,
+     "name": "Riser",
+     "known": "Up to the header that joins the pumps"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there.",
+    "Section A–A goes through the inlet and steps over to a pump. The other pumps are in the plan and in section B–B."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "6 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.9 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "raw-sewage-wet-well-structure",
+   "name": "Raw sewage wet well, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/raw-sewage-wet-well/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/raw-sewage-wet-well/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/raw-sewage-wet-well/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/raw-sewage-wet-well/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Benching",
+     "known": "Below the inlet only",
+     "source": "SEW-2013-A:F4.5"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, to take pumps now and later",
+     "source": "SEW-2013-A:4.6.3"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Pumped out",
+     "known": "Opening through the wall, 160 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Drain",
+     "known": "Pipe through the floor, 100 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there.",
+    "Section A–A goes through the inlet and steps over to the pumps’ outlet."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "6 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.9 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "equalisation-tank",
+   "name": "Equalisation tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/equalisation-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/equalisation-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/equalisation-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, along the pumps",
+     "file": "structures/equalisation-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Pumped out",
+     "known": "Opening through the wall, 160 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Overflow",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Submersible pump",
+     "known": "On a coupling foot, with its own riser"
+    },
+    {
+     "number": 7,
+     "name": "Riser",
+     "known": "Up to the header that joins the pumps"
+    },
+    {
+     "number": 8,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 9,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 10,
+     "name": "Mixer",
+     "known": "Keeps the solids moving"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there.",
+    "Section A–A goes through the inlet and steps over to a pump. The other pumps are in the plan and in section B–B."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "12 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "equalisation-tank-structure",
+   "name": "Equalisation tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/equalisation-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/equalisation-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/equalisation-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/equalisation-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Pumped out",
+     "known": "Opening through the wall, 160 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Overflow",
+     "known": "Opening through the wall, 300 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there.",
+    "Section A–A goes through the inlet and steps over to the pumps’ outlet."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "12 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "primary-clarifier",
+   "name": "Rectangular primary clarifier",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/primary-clarifier/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/primary-clarifier/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/primary-clarifier/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the hopper",
+     "file": "structures/primary-clarifier/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Flat here; a slope of 1% is recommended",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "At the inlet end, sides at 60°, 0.6 m wide",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Scum out",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 9,
+     "name": "Inlet baffle",
+     "known": "Spreads the flow"
+    },
+    {
+     "number": 10,
+     "name": "Scum baffle",
+     "known": "Holds the scum back from the launder"
+    },
+    {
+     "number": 11,
+     "name": "Chain and flights",
+     "known": "Bring the sludge to the hopper"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "18 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.6 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.75 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "primary-clarifier-structure",
+   "name": "Rectangular primary clarifier, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/primary-clarifier/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/primary-clarifier/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/primary-clarifier/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the hopper",
+     "file": "structures/primary-clarifier/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Flat here; a slope of 1% is recommended",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "At the inlet end, sides at 60°, 0.6 m wide",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Scum out",
+     "known": "Opening through the wall, 200 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "18 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.6 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.75 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "asp-aeration-tank",
+   "name": "ASP aeration tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/asp-aeration-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/asp-aeration-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/asp-aeration-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a row of diffusers",
+     "file": "structures/asp-aeration-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Mixed liquor out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Return sludge in",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Air pipe",
+     "known": "Down to the header on the floor"
+    },
+    {
+     "number": 9,
+     "name": "Disc diffusers",
+     "known": "At an even spacing"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "18 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6.2 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.35 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "asp-aeration-tank-structure",
+   "name": "ASP aeration tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/asp-aeration-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/asp-aeration-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/asp-aeration-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a row of diffusers",
+     "file": "structures/asp-aeration-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Mixed liquor out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Return sludge in",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "18 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6.2 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.35 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "sbr-basin",
+   "name": "SBR basin",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/sbr-basin/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/sbr-basin/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/sbr-basin/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the decanter",
+     "file": "structures/sbr-basin/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Decant out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Waste sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Air pipe",
+     "known": "Down to the header on the floor"
+    },
+    {
+     "number": 8,
+     "name": "Disc diffusers",
+     "known": "At an even spacing"
+    },
+    {
+     "number": 9,
+     "name": "Decanter",
+     "known": "Floats, and draws clear water from below the surface"
+    },
+    {
+     "number": 10,
+     "name": "Decanter arm",
+     "known": "Swings on a hinge as the water falls"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "15 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "sbr-basin-structure",
+   "name": "SBR basin, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/sbr-basin/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/sbr-basin/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/sbr-basin/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the decanter",
+     "file": "structures/sbr-basin/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Decant out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Waste sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "15 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "4.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "mbbr-reactor",
+   "name": "MBBR tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/mbbr-reactor/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/mbbr-reactor/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/mbbr-reactor/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a row of diffusers",
+     "file": "structures/mbbr-reactor/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Sewage out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Air pipe",
+     "known": "Down to the header on the floor"
+    },
+    {
+     "number": 7,
+     "name": "Disc diffusers",
+     "known": "At an even spacing"
+    },
+    {
+     "number": 8,
+     "name": "Carriers",
+     "known": "A texture, not a number of them"
+    },
+    {
+     "number": 9,
+     "name": "Screen",
+     "known": "Keeps the carriers in"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "12 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "mbbr-reactor-structure",
+   "name": "MBBR tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/mbbr-reactor/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/mbbr-reactor/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/mbbr-reactor/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a row of diffusers",
+     "file": "structures/mbbr-reactor/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Sewage out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Air in",
+     "known": "Opening through the wall, 150 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "12 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "anoxic-tank",
+   "name": "Anoxic tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/anoxic-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/anoxic-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/anoxic-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/anoxic-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Mixed liquor out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Nitrate recycle",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 7,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 8,
+     "name": "Mixer",
+     "known": "Keeps the solids moving"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "10 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "anoxic-tank-structure",
+   "name": "Anoxic tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/anoxic-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/anoxic-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/anoxic-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/anoxic-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Mixed liquor out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Nitrate recycle",
+     "known": "Opening through the wall, 200 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "10 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "sludge-holding-tank",
+   "name": "Sludge holding tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/sludge-holding-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/sludge-holding-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/sludge-holding-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/sludge-holding-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sludge in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Sludge out",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Supernatant out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 7,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 8,
+     "name": "Mixer",
+     "known": "Keeps the solids moving"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "3.9 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "sludge-holding-tank-structure",
+   "name": "Sludge holding tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/sludge-holding-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/sludge-holding-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/sludge-holding-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, across",
+     "file": "structures/sludge-holding-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Sludge in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Sludge out",
+     "known": "Opening through the wall, 200 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Supernatant out",
+     "known": "Opening through the wall, 300 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water now",
+     "size": "3.9 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "tube-settler",
+   "name": "Tube settler",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/tube-settler/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/tube-settler/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/tube-settler/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a hopper",
+     "file": "structures/tube-settler/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Hoppers with sides at 45°",
+     "source": "WS-2024-A:8.6.8.3"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Tube pack",
+     "known": "Inclined at 60°"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "4.65 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "tube-settler-structure",
+   "name": "Tube settler, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/tube-settler/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/tube-settler/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/tube-settler/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through a hopper",
+     "file": "structures/tube-settler/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick. Hoppers with sides at 45°",
+     "source": "WS-2024-A:8.6.8.3"
+    },
+    {
+     "number": 4,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "5.5 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "4.65 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "chlorine-contact-tank",
+   "name": "Chlorine contact tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/chlorine-contact-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/chlorine-contact-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/chlorine-contact-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, between two baffles",
+     "file": "structures/chlorine-contact-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Baffles",
+     "known": "Turn the flow back and forth in one long path",
+     "source": "ME-2003:12-5/9"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Treated out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Chemical in",
+     "known": "Opening through the wall, 80 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "16 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "3.4 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "2.55 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "chlorine-contact-tank-structure",
+   "name": "Chlorine contact tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/chlorine-contact-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/chlorine-contact-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/chlorine-contact-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, between two baffles",
+     "file": "structures/chlorine-contact-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick; its lip holds the water level"
+    },
+    {
+     "number": 3,
+     "name": "Baffles",
+     "known": "Turn the flow back and forth in one long path",
+     "source": "ME-2003:12-5/9"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Treated out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Chemical in",
+     "known": "Opening through the wall, 80 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "16 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "3.4 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "2.55 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "secondary-clarifier",
+   "name": "Circular secondary clarifier",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/secondary-clarifier/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/secondary-clarifier/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/secondary-clarifier/with-equipment/plan.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. All the way round, its lip level with the water",
+     "source": "SEW-2013-A:5.7.4.2.7"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick, falls 1 in 12 to the middle"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "In the middle, where the scraper brings the sludge",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 5,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Return sludge out, waste sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 9,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 10,
+     "name": "Feed well",
+     "known": "Stills the flow and turns it down"
+    },
+    {
+     "number": 11,
+     "name": "Scraper arm",
+     "known": "Brings the sludge to the middle"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "A round tank looks the same from every side, so it has one section.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside diameter",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.8 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.95 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "secondary-clarifier-structure",
+   "name": "Circular secondary clarifier, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/secondary-clarifier/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/secondary-clarifier/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/secondary-clarifier/structure-only/plan.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. All the way round, its lip level with the water",
+     "source": "SEW-2013-A:5.7.4.2.7"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick, falls 1 in 12 to the middle"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "In the middle, where the scraper brings the sludge",
+     "source": "SEW-2013-A:5.7.4.2.6.3"
+    },
+    {
+     "number": 5,
+     "name": "Mixed liquor in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Clarified out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Return sludge out, waste sludge out",
+     "known": "Pipe through the floor, 200 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "A round tank looks the same from every side, so it has one section.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside diameter",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.8 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.95 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "gravity-thickener",
+   "name": "Gravity thickener",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/gravity-thickener/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/gravity-thickener/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/gravity-thickener/with-equipment/plan.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. All the way round, its lip level with the water"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick, falls 1 in 6 to the middle"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "In the middle"
+    },
+    {
+     "number": 5,
+     "name": "Sludge in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Thickened out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Supernatant out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 9,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 10,
+     "name": "Feed well",
+     "known": "Stills the flow and turns it down"
+    },
+    {
+     "number": 11,
+     "name": "Scraper arm",
+     "known": "Brings the sludge to the middle"
+    },
+    {
+     "number": 12,
+     "name": "Pickets",
+     "known": "Open paths for water to leave the sludge"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "A round tank looks the same from every side, so it has one section.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside diameter",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.7 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.85 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "gravity-thickener-structure",
+   "name": "Gravity thickener, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/gravity-thickener/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/gravity-thickener/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/gravity-thickener/structure-only/plan.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. All the way round, its lip level with the water"
+    },
+    {
+     "number": 3,
+     "name": "Floor slab",
+     "known": "400 mm thick, falls 1 in 6 to the middle"
+    },
+    {
+     "number": 4,
+     "name": "Sludge hopper",
+     "known": "In the middle"
+    },
+    {
+     "number": 5,
+     "name": "Sludge in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Thickened out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Supernatant out",
+     "known": "Opening through the wall, 300 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "A round tank looks the same from every side, so it has one section.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside diameter",
+     "size": "9 m"
+    },
+    {
+     "what": "Inside depth, to the hopper",
+     "size": "4.7 m"
+    },
+    {
+     "what": "Water depth, to the hopper",
+     "size": "3.85 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  }
+ ]
+}

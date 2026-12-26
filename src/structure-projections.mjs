@@ -1,4 +1,6 @@
 import { floorProfile } from "./structure-geometry.mjs";
+import { constructionCut, floorPipes, isBuilt, isCut, partRole, soffitAt, wallsAt } from "./structure-construction.mjs";
+import { seenBeyond } from "./structure-beyond.mjs";
 import { solveStructureDecanter } from "./structure-decanters.mjs";
 
 const eps = 1e-8;
@@ -12,7 +14,7 @@ const circle = (x, y, radius) => ({ type: "circle", centre: [x,y], radius });
 const line = (x0, y0, x1, y1) => path([[x0,y0],[x1,y1]]);
 const tag = (entry, shapes) => shapes.map(shape => ({ ...shape, id: entry.id,
   ...(entry.secondary && { secondary: true }), ...(entry.dash && { dash: entry.dash }),
-  ...(entry.partId && { partId: entry.partId }) }));
+  ...(entry.partId && { partId: entry.partId }), ...(entry.role && { role: entry.role }) }));
 
 function intersectEdges(points, closed, orth, at, axis) {
   const output = [];
@@ -36,11 +38,20 @@ function intersectEdges(points, closed, orth, at, axis) {
   return output;
 }
 
+/** Where a part is along an axis. A stepped cut needs it to know which of its planes the part meets. */
+function middle({ min, max, points, at, ...entry }, axis) {
+  if (min) return (min[axis] + max[axis]) / 2;
+  if (points) return (Math.min(...points.map((p) => p[axis])) + Math.max(...points.map((p) => p[axis]))) / 2;
+  return at?.[axis] ?? (axis === 0 ? entry.x : entry.y ?? (entry.y0 + entry.y1) / 2);
+}
+
 function projectPrimitive(entry, view, axis, at, parameters) {
   const { type, min, max, x, y, z, z0, z1, y0, y1, radius, points, hollow, id, axialAxis = 1 } = entry;
   const orth = 1 - axis;
+  if (at !== null && entry.reach && inRange(at,...entry.reach)) at = points[0][orth];
   let result;
-  if (view === "plan") {
+  if (type === "dot") result = [circle(entry.at[view === "plan" ? 0 : axis],entry.at[view === "plan" ? 1 : 2],radius)];
+  else if (view === "plan") {
     if (type === "box") result = [rect(min[0], min[1], max[0], max[1])];
     else if (type === "cylinder") result = [circle(x, y, radius)];
     else if (type === "drum") result = [axialAxis === 1 ? rect(x-radius,y0,x+radius,y1) :
@@ -66,6 +77,10 @@ function projectPrimitive(entry, view, axis, at, parameters) {
   } else {
     result = at === null ? [path(points.map((point) => [point[axis],point[2]]), type === "panel")]
       : intersectEdges(points, type === "panel", orth, at, axis);
+  }
+  // A part with outlines of its own is drawn with them wherever its envelope is met.
+  if (entry.outline && result.length) {
+    return tag(entry, entry.outline[view === "plan" ? "plan" : axis === 0 ? "elevation" : "end"].map((shape) => ({ ...shape })));
   }
   const outline = result[0];
   if (outline?.closed && id === "carrier-volume") {
@@ -100,12 +115,12 @@ function projectPrimitive(entry, view, axis, at, parameters) {
   return tag(entry, result);
 }
 
-function portProjection(model, project, view, axis, at, face, span) {
+function portProjection(model, project, view, axis, planeAt, face, span) {
   const { geometry: { lengthM, widthM } } = model;
   const normal = { west: [-1,0,0], east: [1,0,0], south: [0,-1,0], north: [0,1,0], floor: [0,0,-1] };
   return model.ports.filter(({ surface, anchorM }) => {
     if (view === "plan" || view === "schematic") return true;
-    if (view === "section") return same(anchorM[1-axis], at) &&
+    if (view === "section") return same(anchorM[1-axis], planeAt(anchorM[axis])) &&
       (!span || inRange(anchorM[axis],...span));
     if (surface === face) return true;
     // At the exterior silhouette a side nozzle can be seen in profile.
@@ -163,16 +178,84 @@ function levelSegments(u0, u1, levelRL, profile, occupied, floorAtU) {
   return wet;
 }
 
-export function projectStructure(model, { view = model.viewPolicy.preferred, cut = "A-A", face = model.elevationFace } = {}) {
+/**
+ * What is past a cut, looking north from one along the tank and towards the outlet from one across it. Seen towards the
+ * outlet, north is on the left, so such a section is drawn with its horizontal axis reversed.
+ */
+function partsBeyond(model, { axis, planeAt, equipment, built, met, floor }) {
+  const { civil, construction: { launder, bores, wallM, slabM, pipe, benched }, ports, water, geometry: { lengthM: L, widthM: W, wallTopRL: T, floorRL: F, shape } } = model;
+  const orth = 1 - axis, far = [L, W][orth], extent = [L, W][axis], WL = water.wlRL ?? water.currentRL, parts = [];
+  const round = shape === "circular", R = L / 2, off = planeAt(0) - R, walls = wallsAt(model, axis, planeAt(0)), { lo, hi, outLo, outHi } = walls;
+  const start = ({ min, reach, points, y0, radius, type, axialAxis = 1, ...entry }) => min ? min[orth] : reach ? reach[0] : points ? Math.min(...points.map((p) => p[orth]))
+    : type === "drum" ? (orth === axialAxis ? y0 : entry.x - radius) : [entry.x, entry.y][orth] - radius;
+  const put = (id, depth, shapes, hides) => parts.push({ depth, hides, shapes: shapes.map((shape) => ({ ...shape, id })) });
+  for (const entry of civil.primitives) {
+    if (entry.planOnly || entry.type === "dot" || entry.only !== undefined && entry.only !== axis || !equipment && entry.id !== "contact-baffle") continue;
+    const depth = start(entry) - planeAt(middle(entry, axis));
+    if (entry.hollow) {
+      // The far half of a feed well that is cut, or all of one that stands past the cut.
+      if (off >= entry.radius) continue;
+      const half = off < 0 ? entry.radius : Math.sqrt(entry.radius ** 2 - off ** 2), whole = rect(R - half, entry.z0, R + half, entry.z1);
+      if (off < 0) put(entry.id, depth > eps ? depth : entry.radius - off, [whole]);
+      else put(entry.id, entry.radius - off, [entry.z0, entry.z1].map((z) => line(R - half, z, R + half, z)), [whole.points]);
+    } else if (depth > eps) parts.push({ depth, shapes: projectPrimitive(entry, "section", axis, null, model.parameters) });
+  }
+  if (launder && !round && axis === 1 && planeAt(0) < L - launder.widthM) put("launder", L - launder.widthM - planeAt(0), [rect(0, WL - launder.depthM, W, WL)]);
+  if (launder && round) {
+    const lip = R - launder.widthM, back = lip + launder.thicknessM, inside = (r) => Math.min(hi - R, off > 0 ? Math.sqrt(Math.max(0, r * r - off * off)) : r);
+    const band = (half) => [rect(R - half, WL - launder.depthM, R + half, WL)];
+    if (off < lip) put("launder", lip - off, band(inside(lip)));
+    // From in the channel, the near side of the lip stands in front of everything else.
+    if (off < -back) put("launder", 2 * eps, band(hi - R));
+  }
+  for (const { id, surface, anchorM } of ports) if (surface === ["east", "north"][orth]) put("wall-opening", far, [circle(anchorM[axis], anchorM[2], bores[id])]);
+  // The floor past the cut shows where it stands higher than at the cut, as the far side of a hopper does.
+  const at = (u, v) => axis === 0 ? civil.floorAt(u, v) : civil.floorAt(v, u);
+  const highest = (u) => Math.max(...Array.from({ length: 41 }, (_, i) => at(u, planeAt(u) + (far - planeAt(u)) * i / 40)));
+  const us = [...new Set([lo, ...floor.map(([u]) => u), hi])].sort((a, b) => a - b), ridge = us.map((u) => [u, shape === "circular" ? Math.max(...floor.map(([, z]) => z)) : highest(u)]);
+  if (ridge.some(([u, z]) => z > at(u, planeAt(u)) + 1e-6)) put("floor-beyond", far - 1e-3, [path(ridge)], [[...ridge, [hi, F], [lo, F]]]);
+  // Outside, a deeper hopper or the wider middle of a round tank shows past the cut, and so do the pipes there.
+  const beside = Array.from({ length: 41 }, (_, i) => planeAt(0) + (far - planeAt(0)) * i / 40).concat(civil.pit ? (civil.pit.bounds[orth] + civil.pit.bounds[orth + 2]) / 2 : []).filter((v) => v >= planeAt(0) && v < far);
+  const places = Array.from({ length: 81 }, (_, i) => extent * i / 80), depthOf = (v) => places.reduce((sum, u) => sum + at(u, v), 0), deepest = round ? R : beside.reduce((best, v) => depthOf(v) < depthOf(best) - 1e-6 ? v : best, planeAt(0));
+  if (round ? off < -eps : !benched && deepest > planeAt(0) + eps) {
+    const wide = wallsAt(model, axis, deepest), profile = floorProfile(civil, { axis, perpendicular: deepest }, [wide.lo, wide.hi]);
+    const under = soffitAt(model, { axis, at: deepest, floor: profile, walls: wide }), cut = built.soffit;
+    // The concrete there hides what is inside it.
+    const side = (a, b) => [[a, F - 2 * slabM], [b, F - 2 * slabM], [b, T], [a, T]];
+    put("outside", 2 * eps, [], [[...cut, ...under.toReversed()], ...round ? [side(wide.outLo, lo), side(hi, wide.outHi)] : []]);
+    put("outside", eps, [path(round ? [[outLo, T], [wide.outLo, T], ...under, [wide.outHi, T], [outHi, T]] : [cut[0], ...under, cut.at(-1)])]);
+  }
+  for (const { id, surface, anchorM } of ports) {
+    const side = [["west", "east"], ["south", "north"]][axis].indexOf(surface), b = bores[id], depth = anchorM[orth] - b - planeAt(anchorM[axis]);
+    if (side < 0 || depth < -1e-6) continue;
+    const [u0, u1] = side ? [extent + wallM, extent + wallM + pipe.projectionM] : [-wallM - pipe.projectionM, -wallM];
+    put("wall-pipe", depth, [rect(u0, anchorM[2] - b, u1, anchorM[2] + b)]);
+  }
+  for (const { at: spot, b } of floorPipes(model)) {
+    const depth = spot[orth] - b - planeAt(spot[axis]);
+    if (depth > -1e-6) put("wall-pipe", depth, [rect(spot[axis] - b, F - slabM - pipe.belowM, spot[axis] + b, F - slabM)]);
+  }
+  // Only closed outlines hide what is behind them. The cut concrete does too.
+  const front = [...met, ...built.primitives].filter((part) => part.type === "circle" || part.closed);
+  return seenBeyond([...front, ...built.materials.flatMap(({ rings }) => rings).map((ring) => path(ring, true))], parts);
+}
+
+export function projectStructure(model, { view = model.viewPolicy.preferred, cut = "A-A", face = model.elevationFace, equipment = true, beyond = false } = {}) {
   if (!model.viewPolicy.available.includes(view)) throw new RangeError(`Unknown structure view ${view}`);
   if (!["south","north","east","west"].includes(face)) throw new RangeError(`Unknown exterior face ${face}`);
   const selected = model.cuts.find(({ id }) => id === cut);
   if (!selected) throw new RangeError(`Unknown structure cut ${cut}`);
+  if (!equipment && (!model.construction || !["plan","section"].includes(view))) {
+    throw new RangeError("A structure is drawn without its equipment in plan or section, with a construction");
+  }
+  if (beyond && (!model.construction || view !== "section")) throw new RangeError("What is beyond a cut is drawn for a section with a construction");
   const { geometry: { shape, lengthM: L, widthM: W, floorRL: F, wallTopRL: T }, water } = model;
   const { civil } = model;
   const plan = view === "plan", section = view === "section", exterior = view === "elevation";
   const axis = section ? selected.axis : exterior && ["west","east"].includes(face) ? 1 : 0;
   const at = section ? selected.perpendicular : null;
+  const { step } = section ? selected : {};
+  const planeAt = (u) => step && u > step.at ? step.perpendicular : at;
   const reverse = exterior && ["north","west"].includes(face);
   const project = (point) => plan ? point.slice(0,2) : [point[axis],point[2]];
   const extent = [L,W][axis];
@@ -198,34 +281,38 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
     } else emit("section-shell",path([[left,T],...floor,[right,T]]));
   }
   for (const entry of civil.primitives) {
-    if (exterior && !entry.exterior || !plan && entry.planOnly || exterior && face !== "south" &&
-        entry.id === "belt-run") continue;
-    primitives.push(...projectPrimitive(entry,view,axis,at,model.parameters));
+    if (exterior && !entry.exterior || !plan && entry.planOnly || plan && entry.sectionOnly || exterior && face !== "south" &&
+        entry.id === "belt-run" || section && (entry.only !== undefined && entry.only !== axis || at >= entry.until)) continue;
+    primitives.push(...projectPrimitive(entry,view,axis,planeAt(middle(entry,axis)),model.parameters));
   }
+  // A construction draws its own cut faces, and says in which Plotter role each edge is.
+  const built = model.construction && (plan || section) ? constructionCut(model,{ plan,axis,at,planeAt,floor }) : null;
   const levels = [];
   if (!plan && !exterior && water.mode !== "none") {
     const levelTable = water.mode === "variable"
       ? [["TWL",water.twlRL],["CURRENT",water.currentRL],["BWL",water.bwlRL]] : [["WL",water.wlRL]];
     const floorAt = (u) => axis === 0 ? civil.floorAt(u,at ?? W/2) : civil.floorAt(at ?? L/2,u);
     for (const [name, rl] of levelTable) {
-      const occupied = civil.primitives.filter(({ id,type,min,max }) => type === "box" &&
+      const occupied = (equipment ? civil.primitives : civil.primitives.filter(({ id }) => id === "contact-baffle")).filter(({ id,type,min,max }) => type === "box" &&
         ["contact-baffle","inlet-baffle"].includes(id) && inRange(rl,min[2],max[2]) &&
-        (at === null || inRange(at,min[1-axis],max[1-axis]))).map(({ min,max }) => [min[axis],max[axis]]);
+        (at === null || inRange(at,min[1-axis],max[1-axis]))).map(({ min,max }) => [min[axis],max[axis]]).concat(built?.dry ?? []);
       const segments = levelSegments(left,right,rl,floor,occupied,floorAt);
       levels.push({ name, rl, segments });
     }
   }
   let decanter = null;
-  if (model.decanter && !exterior) {
+  if (model.decanter && !exterior && equipment) {
     decanter = solveStructureDecanter(model);
-    if (decanter.valid) {
+    // A construction has the floating one among its parts.
+    if (decanter.valid && !(model.construction && !decanter.pivotM)) {
       const { intakeM, pivotM, levelRL } = decanter;
       const [x,y,rl] = intakeM;
       // Open review envelope centred on the float or intake, bounded by the shell.
-      const dx = Math.min(L * 0.045, x, L-x);
-      const dy = Math.min(W * 0.1, y, W-y);
-      const top = Math.min(T,(pivotM ? rl : levelRL) + model.geometry.depthM * 0.035);
-      const lower = Math.max(F,rl-model.geometry.depthM * 0.02);
+      const fixed = model.construction;
+      const dx = Math.min(fixed ? 0.6 : L * 0.045, x, L-x);
+      const dy = fixed ? Math.min(1.5,W/2-0.3) : Math.min(W * 0.1, y, W-y);
+      const top = Math.min(T,(pivotM ? rl : levelRL) + (fixed ? 0.12 : model.geometry.depthM * 0.035));
+      const lower = Math.max(F,rl-(fixed ? 0.1 : model.geometry.depthM * 0.02));
       const float = { id: pivotM ? "swing-intake" : "float", type: "box", partId: "decanter",
         min: [x-dx,y-dy,lower], max: [x+dx,y+dy,top] };
       if (dx > 0 && dy > 0 && top > lower) primitives.push(...projectPrimitive(float,view,axis,at,model.parameters));
@@ -237,9 +324,21 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
       }
     }
   }
-  const ports = portProjection(model,project,view,axis,at,face,span);
-  return { assetId: model.assetId, kind: model.kind, view, axis, reverse, span,
-    extent, verticalExtent: plan ? [0,W] : [F,T], primitives, levels, ports, decanter,
+  const met = built && primitives.filter((part) => part.type !== "point" && !isCut(part) && (equipment || isBuilt(part)));
+  const past = beyond ? partsBeyond(model,{ axis,planeAt,equipment,built,met,floor }) : [];
+  const parts = built ? [...built.primitives,...[...met,...past].map((part) => ({ ...part,role:partRole(part) }))].map((part) => ({ ...part,secondary:part.role !== "section" && part.role !== "primary" })) : primitives;
+  const ports = portProjection(model,project,view,axis,planeAt,face,span);
+  // Pumps by number, from the south. A section names the ones it goes through, so a reader knows how many it does not show.
+  // What stands past the cut is named too where it is drawn, unless a nearer pump hides it.
+  const away = ({ mountM }) => mountM[1-axis] - planeAt(mountM[axis]), touched = (pump) => Math.abs(away(pump)) <= model.construction.pump.radiusM;
+  const pumps = built && equipment && model.construction.pumps ? model.components.filter(({ sourceSymbolId }) => sourceSymbolId === "pump-submersible")
+    .map(({ mountM },i,all) => ({ number: i+1, count: all.length, mountM }))
+    .filter((pump,i,all) => plan || touched(pump) || beyond && away(pump) > 0 &&
+      !all.some((other) => other !== pump && same(other.mountM[axis],pump.mountM[axis]) && (touched(other) || away(other) > 0) && away(other) < away(pump)))
+    .map((pump) => ({ ...pump, ...(!plan && !touched(pump) && { beyond: true }) }))
+    .map(({ mountM,...pump }) => ({ ...pump, at: project(mountM) })) : null;
+  return { assetId: model.assetId, kind: model.kind, view, axis, reverse: reverse || beyond && axis === 1, span,
+    extent, verticalExtent: plan ? [0,W] : [F,T], primitives: parts, ...(built && { materials: built.materials, wet: built.wet }), ...(pumps && { pumps }), levels, ports, decanter,
     portDiagnostics: model.portDiagnostics, viewPortDiagnostics: viewPortOverlaps(ports), cuts: plan ? model.cuts : [], cut: section ? selected : null, face: exterior ? face : null,
     floor: section ? floor : null };
 }

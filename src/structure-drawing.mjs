@@ -76,9 +76,9 @@ export function drawStructure(placeSymbol, model, options = {}) {
 
   if (plan) {
     for (const marker of result.cuts) {
-      const [a,b] = marker.points.map(project);
+      const line = marker.points.map(project), a = line[0], b = line.at(-1);
       const label = marker.id[0];
-      body.push(wire([a,b],` stroke-dasharray="6 4" data-plotter-role="secondary" opacity="${print ? 1 : 0.32}"`));
+      body.push(wire(line,` stroke-dasharray="6 4" data-plotter-role="secondary" opacity="${print ? 1 : 0.32}"`));
       const positions = marker.axis === 0 ? [[a[0]-15,a[1]-8],[b[0]+15,b[1]-8]]
         : [[a[0]+10,a[1]-6],[b[0]+10,b[1]+12]];
       for (const [x,y] of positions) body.push(text(x,y,label,{ anchor:"middle", bold:true }));
