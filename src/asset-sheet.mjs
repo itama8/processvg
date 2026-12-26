@@ -235,7 +235,7 @@ function structureSheet(model, { equipment = false } = {}) {
   // Letters stand at the tail of the arrows, which point the way each section is seen.
   const ends2 = [-out - 0.1, W + out + 0.1], look = 14 / planScale;
   const arrows = [...[cutLine[0], cutLine.at(-1)].map(([x, y], i) => [[x + (i ? 1 : -1) * 2 / planScale, y], [x + (i ? 1 : -1) * 2 / planScale, y + look]]),
-    ...round ? [] : ends2.map((y) => [[cross, y], [cross + look, y]])].map(([from, to]) => ({ from, to }));
+    ...round ? [] : ends2.map((y) => [[cross, y], [cross + look, y]])].map(([from, to]) => ({ from, to, cut: true }));
   const bottom = Math.max(y0 - low * scale, y0 - (F - c.slabM) * scale) + 0;
   const mark = markAt(section, [round || c.mixer ? 0.7 : 0.5, 0.3, 0.15]), length = round ? home ? across : m(hi - lo) : across;
   const title = `${name}${equipment ? "" : ", structure only"}`;
@@ -260,15 +260,15 @@ function structureSheet(model, { equipment = false } = {}) {
           ...(section.pumps ?? []).map(({ number, count, at }) => ({ at: [at[0] - 0.3, F + 0.62], text: `Pump ${number} of ${count}`, align: "end" }))] },
       { id: `${kind}-${equipment ? "full" : "structure"}-plan`, title: "Plan", description: `${title}, from above.`,
         placements: [{ view: plan, scale: planScale, at: [planLeft, py] }], callouts: callouts[1], columns: { top: Math.max(22, py - (W + out) * planScale - 26) },
-        marks: [{ d: `M${cutLine.map(([x, y]) => `${PX(x)} ${py - y * planScale}`).join("L")}`, role: "centerline" },
-          ...round ? [] : [{ d: `M${PX(cross)} ${py + (out - 0.1) * planScale}V${py - (W + out + 0.1) * planScale}`, role: "centerline" }]],
+        marks: [{ d: `M${cutLine.map(([x, y]) => `${PX(x)} ${py - y * planScale}`).join("L")}`, role: "centerline", cut: true },
+          ...round ? [] : [{ d: `M${PX(cross)} ${py + (out - 0.1) * planScale}V${py - (W + out + 0.1) * planScale}`, role: "centerline", cut: true }]],
         arrows,
         dimensions: [
           { axis: "x", from: [0, -c.wallM], to: [L, -c.wallM], position: py + out * planScale + (round ? 24 : 40), text: across },
           ...round ? [] : [{ axis: "y", from: [-c.wallM, 0], to: [-c.wallM, W], position: PX(-out) - 30, text: m(W) }],
         ],
-        labels: [...round ? [] : ends2.map((y, i) => ({ at: [cross - 8 / planScale, y - (i ? 0 : 7) / planScale], text: "B", value: false })),
-          ...[cutLine[0], cutLine.at(-1)].map((at, i) => ({ at: [at[0] + (i ? 8 : -8) / planScale, at[1] - 9 / planScale], text: "A", value: false })),
+        labels: [...round ? [] : ends2.map((y, i) => ({ at: [cross - 8 / planScale, y - (i ? 0 : 7) / planScale], text: "B", value: false, cut: true })),
+          ...[cutLine[0], cutLine.at(-1)].map((at, i) => ({ at: [at[0] + (i ? 8 : -8) / planScale, at[1] - 9 / planScale], text: "A", value: false, cut: true })),
           ...(plan.pumps ?? []).map(({ number, at }) => ({ at: [at[0], at[1] + 0.26 + 5 / planScale], text: String(number), value: false }))] },
       ...round ? [] : [crossSection(model, title, equipment)],
     ],
@@ -309,10 +309,14 @@ export function assetSheet(asset, options) {
   return equipmentSheet(asset);
 }
 
-/** The asset by itself as SVG drawings, one for each figure of its sheet. `annotated: false` leaves the drawing alone. */
-export function assetDrawings(asset, { annotated = true, equipment, ...options } = {}) {
+/**
+ * The asset by itself as SVG drawings, one for each figure of its sheet. `annotated: false` leaves the drawing alone.
+ * `cutMarks: false` leaves out only the section lines, their arrows and letters, for a page that draws its own to be dragged.
+ */
+export function assetDrawings(asset, { annotated = true, cutMarks = true, equipment, ...options } = {}) {
   return assetSheet(asset, { equipment }).figures.map((figure) => {
     const { id, title, description, placements } = figure;
+    if (!cutMarks) for (const key of ["marks", "arrows", "labels"]) if (figure[key]) figure[key] = figure[key].filter(({ cut }) => !cut);
     return { id, title, svg: figureSvg(annotated ? figure : { id, title, description, placements }, options) };
   });
 }

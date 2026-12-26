@@ -130,14 +130,14 @@ async function png(svg, name) {
     canvas.toBlob((blob) => save(blob, `${name}.png`));
   } catch { say("The picture could not be made. Download the SVG instead."); } finally { URL.revokeObjectURL(url); }
 }
-const TOOLS = `<div class="tools"><button type="button" data-do="copy">Copy SVG</button><button type="button" data-do="svg">Download SVG</button><button type="button" data-do="png">Download PNG</button></div>`;
+const TOOLS = `<div class="tools"><button type="button" data-do="copy">Copy<span> SVG</span></button><button type="button" data-do="svg"><span>Download </span>SVG</button><button type="button" data-do="png"><span>Download </span>PNG</button></div>`;
 const figure = (name, title, kind = "") => `<figure class="figure ${kind}" data-figure="${name}"><figcaption><h2>${esc(title)}</h2>${TOOLS}</figcaption><div class="art"></div></figure>`;
 /** Joins a figure's buttons to its drawing. `source({ profile })` answers the SVG as it is at that moment. */
 function tools(name, file, source) {
   const root = $(`[data-figure="${name}"]`);
   for (const button of root.querySelectorAll("[data-do]")) button.setAttribute("aria-label", `${button.textContent}: ${$("h2", root).textContent}`);
   root.onclick = async (event) => {
-    const what = event.target.dataset.do;
+    const what = event.target.closest("[data-do]")?.dataset.do;
     if (what === "copy") copy(await source({}), "SVG");
     if (what === "svg") save(new Blob([await source({})], { type: "image/svg+xml" }), `${file}.svg`);
     if (what === "png") png(await source({ profile: "print" }), file);
@@ -219,13 +219,51 @@ function structurePage(kind) {
   const cuts = {}, shown = { equipment: true, annotated: true };
   const DIMENSIONS = round ? [["lengthM", "Diameter"], ["depthM", "Depth"]] : [["lengthM", "Length"], ["widthM", "Width"], ["depthM", "Depth"]];
   const CUTS = round ? ["A-A"] : ["A-A", "B-B"], label = (id) => id.replace("-", "–");
-  const slider = (name, text, min, max, step) => `<label class="slider"><span>${text}</span><output data-out="${name}"></output><input type="range" data-slide="${name}" min="${min}" max="${max}" step="${step}"></label>`;
-  page(start.name, "Drag a section line in the plan, or change the size. The other views follow.", `<div class="views">${["plan", "section", ...round ? [] : ["across"]].map((view) => figure(view, "", view === "plan" ? "drag" : "")).join("")}</div>`,
-    `<section><h2>Size</h2>${DIMENSIONS.map(([key, text]) => slider(key, text, Math.ceil(original[key] * 1.2) / 2, Math.ceil(original[key] * 1.8), 0.1)).join("")}<p class="problem" role="status"></p></section>
-     <section><h2>Section line</h2>${CUTS.map((id) => slider(id, label(id), 0.05, 1, 0.05)).join("")}</section>
-     <section><h2>Show</h2><label class="check"><input type="checkbox" data-show="equipment" checked>Equipment</label><label class="check"><input type="checkbox" data-show="annotated" checked>Numbers and sizes</label><button type="button" id="reset">Start again</button></section>
-`, `<section><h2>Parts</h2><div id="parts"></div></section>${codeBlock}<section><h2>Notes</h2><p class="quiet">Illustrative, and not for construction. Sizes are assumed where no source is given. Nothing here checks a design.</p></section>`);
-  let now = start, place, waiting = false;
+  const slider = ([key, text]) => `<label class="slider ${key}"><span>${text}</span><input type="range" data-slide="${key}" min="${Math.ceil(original[key] * 1.2) / 2}" max="${Math.ceil(original[key] * 1.8)}" step="0.1"><output data-out="${key}"></output></label>`;
+  const VIEWS = ["plan", "section", ...round ? [] : ["across"]];
+  // Each size is changed at the edge of the drawing that it runs along, and each section line by the letters at its ends.
+  main.innerHTML = `<div class="bench${round ? " round" : ""}"><header><a href="#/">All drawings</a><h1>${esc(start.name)}</h1><p class="quiet">Drag ${CUTS.map((id) => id[0]).join(" or ")} to move ${round ? "the" : "a"} section line.</p>
+      <div class="row"><label class="check"><input type="checkbox" data-show="equipment" checked>Equipment</label><label class="check"><input type="checkbox" data-show="annotated" checked>Numbers and sizes</label><button type="button" id="reset">Start again</button></div></header>
+    ${VIEWS.map((view) => figure(view, "", view)).join("")}
+    <div class="sizes" role="group" aria-label="Size">${DIMENSIONS.map(slider).join("")}<p class="problem" role="status"></p></div></div>
+    <div class="below"><section><h2>Parts</h2><div id="parts"></div></section>${codeBlock}<section><h2>Notes</h2><p class="quiet">Illustrative, and not for construction. Sizes are assumed where no source is given. Nothing here checks a design.</p></section></div>`;
+  const plan = $('[data-figure="plan"]'), art = $(".art", plan);
+  for (const view of VIEWS) $(".art", $(`[data-figure="${view}"]`)).innerHTML = '<div class="ink"></div>';
+  // The letters stay in the page while the drawing under them is made again, so a drag and the keyboard keep hold of them.
+  const handles = CUTS.flatMap((id) => [0, 1].map((end) => {
+    const button = Object.assign(document.createElement("button"), { type: "button", className: `cut ${id === "A-A" ? "north" : "east"}`, textContent: id[0] });
+    button.dataset.cut = id;
+    // One of the two is enough for the keyboard and for a screen reader.
+    if (end) { button.tabIndex = -1; button.setAttribute("aria-hidden", "true"); } else {
+      button.setAttribute("role", "slider");
+      button.setAttribute("aria-label", `Section line ${label(id)}`);
+      button.setAttribute("aria-orientation", id === "A-A" ? "vertical" : "horizontal");
+    }
+    art.append(button);
+    return { id, end, button };
+  }));
+  let now = start, place, ends = {}, waiting = false;
+  const HANDLE = 12, frames = {};
+  /** Crops a view to what is in it. The crop only grows, so a drawing does not jump about while its size is changed. */
+  function frame(view) {
+    const svg = $("svg", $(`[data-figure="${view}"]`)), { x, y, width, height } = svg.getBBox(), old = frames[view] ?? [Infinity, Infinity, -Infinity, -Infinity];
+    const all = [[x, y], [x + width, y + height], ...view === "plan" ? Object.values(ends).flat().flatMap(([a, b]) => [[a - HANDLE, b - HANDLE], [a + HANDLE, b + HANDLE]]) : []];
+    const [x1, y1, x2, y2] = frames[view] = [0, 1].map((k) => Math.min(old[k], ...all.map((at) => at[k] - 6))).concat([0, 1].map((k) => Math.max(old[k + 2], ...all.map((at) => at[k] + 6))));
+    svg.setAttribute("viewBox", [x1, y1, x2 - x1, y2 - y1].map((v) => v.toFixed(2)).join(" "));
+  }
+  /** Puts the letters at the ends of their lines. */
+  function settle() {
+    const svg = $("svg", art);
+    if (!svg) return;
+    const box = art.getBoundingClientRect(), matrix = svg.getScreenCTM();
+    for (const { id, end, button } of handles) {
+      const at = new DOMPoint(...ends[id][end]).matrixTransform(matrix), cut = now.cuts.find((one) => one.id === id), far = now.geometry[id === "A-A" ? "widthM" : "lengthM"];
+      Object.assign(button.style, { left: `${at.x - box.x}px`, top: `${at.y - box.y}px` });
+      button.dataset.at = metres(cut.perpendicular);
+      if (end) continue;
+      for (const [name, value] of [["valuemin", 0.05], ["valuemax", Number((far - 0.05).toFixed(2))], ["valuenow", Number(cut.perpendicular.toFixed(2))], ["valuetext", `${metres(cut.perpendicular)} from the ${id === "A-A" ? "south" : "inlet"} wall`]]) button.setAttribute(`aria-${name}`, value);
+    }
+  }
   /** The water keeps its distance from the top of the walls when the depth changes. */
   const options = () => {
     const out = { construction: true };
@@ -247,30 +285,34 @@ function structurePage(kind) {
   const update = () => {
     waiting = false;
     let figures, sheet;
-    try { now = build(); sheet = assetSheet(now, shown); figures = assetDrawings(now, shown); $(".problem", main).textContent = ""; } catch (error) {
+    try { now = build(); sheet = assetSheet(now, shown); figures = assetDrawings(now, { ...shown, cutMarks: false }); $(".problem", main).textContent = ""; } catch (error) {
       $(".problem", main).textContent = `That size does not work: ${error.message}. The last one is still shown.`;
     }
     for (const input of main.querySelectorAll("[data-slide]")) {
-      const key = input.dataset.slide, isCut = key.includes("-"), value = isCut ? now.cuts.find(({ id }) => id === key).perpendicular : size[key];
-      if (isCut) input.max = now.geometry[key === "A-A" ? "widthM" : "lengthM"] - 0.05;
-      input.value = value;
-      input.setAttribute("aria-valuetext", metres(value));
-      $(`[data-out="${key}"]`).textContent = isCut ? `${metres(value)} from the wall` : metres(value);
+      const key = input.dataset.slide;
+      input.value = size[key];
+      input.setAttribute("aria-valuetext", metres(size[key]));
+      $(`[data-out="${key}"]`).textContent = metres(size[key]);
     }
     if (!figures) return;
     for (const { id, title, svg } of figures) {
-      const view = id.split("-").at(-1), root = $(`[data-figure="${view}"]`), art = $(".art", root);
+      const view = id.split("-").at(-1), root = $(`[data-figure="${view}"]`), ink = $(".ink", root);
       $("h2", root).textContent = title;
-      art.innerHTML = here(svg, "0 14 560 418");
+      ink.innerHTML = here(svg);
       tools(view, id, (more) => assetDrawings(now, { ...shown, ...more }).find((one) => one.id === id).svg);
     }
     place = sheet.figures[1].placements[0];
     // The lines a reader drags are drawn over the plan in full ink. They are for this page only, and are not in the SVG it gives.
-    const { scale, at: [x0, y0] } = place, { lengthM: L, widthM: W } = now.geometry, over = 30 / scale;
-    $("svg", $('[data-figure="plan"]')).insertAdjacentHTML("beforeend", now.cuts.filter(({ id }) => CUTS.includes(id)).map(({ axis, points }) => {
-      const ends = axis === 0 ? [[-over, points[0][1]], ...points.slice(1, -1), [L + over, points.at(-1)[1]]] : [[points[0][0], -over], [points[0][0], W + over]];
-      return `<path class="cutline" d="M${ends.map(([x, y]) => `${x0 + x * scale} ${y0 - y * scale}`).join("L")}" />`;
+    const { scale, at: [x0, y0] } = place, { lengthM: L, widthM: W } = now.geometry, { wallM, pipe } = now.construction, over = wallM + pipe.projectionM + 2 / scale;
+    ends = {};
+    $("svg", art).insertAdjacentHTML("beforeend", now.cuts.filter(({ id }) => CUTS.includes(id)).map(({ id, axis, points }) => {
+      const line = (axis === 0 ? [[-over, points[0][1]], ...points.slice(1, -1), [L + over, points.at(-1)[1]]] : [[points[0][0], -over], [points[0][0], W + over]]).map(([x, y]) => [x0 + x * scale, y0 - y * scale]);
+      const out = (at, sign) => at.map((v, k) => v + (k === axis ? sign * (axis ? -HANDLE : HANDLE) : 0));
+      ends[id] = [out(line[0], -1), out(line.at(-1), 1)];
+      return `<path class="cutline" data-line="${id}" d="M${line.map((at) => at.join(" ")).join("L")}" />`;
     }).join(""));
+    for (const view of VIEWS) frame(view);
+    settle();
     $("#parts").innerHTML = partList(sheet.parts);
     const given = options(), moved = CUTS.filter((id) => cuts[id] !== undefined);
     code(`import { assetDrawings, createStructureModel${moved.length ? ", moveCut" : ""} } from "processvg";
@@ -284,31 +326,46 @@ ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))
 
   main.querySelectorAll("[data-slide]").forEach((input) => { input.oninput = () => {
     const key = input.dataset.slide, value = Number(input.value);
-    if (key.includes("-")) return cutTo(key, value);
     size[key] = value;
     if (round && key === "lengthM") size.widthM = value;
     soon();
   }; });
   main.querySelectorAll("[data-show]").forEach((input) => { input.onchange = () => { shown[input.dataset.show] = input.checked; update(); }; });
-  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; update(); };
+  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; for (const view of VIEWS) delete frames[view]; update(); };
 
-  const plan = $('[data-figure="plan"]'), art = $(".art", plan);
   let held = null;
   const point = ({ clientX, clientY }) => { const p = new DOMPoint(clientX, clientY).matrixTransform($("svg", art).getScreenCTM().inverse()), { scale, at: [x, y] } = place; return [(p.x - x) / scale, (y - p.y) / scale]; };
-  art.onpointerdown = (event) => {
-    // The line nearest to the pointer is the one that is taken, if it is near enough.
-    const at = point(event), away = (id) => { const { axis, perpendicular, step } = now.cuts.find((one) => one.id === id), v = at[1 - axis]; return Math.min(Math.abs(v - perpendicular), step ? Math.abs(v - step.perpendicular) : Infinity) * place.scale; };
-    const id = CUTS.toSorted((a, b) => away(a) - away(b))[0];
-    if (away(id) > 24) return;
-    held = id;
-    plan.classList.add("held");
+  const across = (id, event) => point(event)[id === "A-A" ? 1 : 0];
+  /** Takes a line. It keeps its distance from the pointer, so it does not jump when it is taken. */
+  const take = (id, event, from) => {
+    held = { id, off: from - across(id, event), pointer: event.pointerId };
+    plan.dataset.held = id;
     art.setPointerCapture(event.pointerId);
     event.preventDefault();
   };
-  art.onpointermove = (event) => { if (held) cutTo(held, point(event)[held === "A-A" ? 1 : 0]); };
-  art.onpointerup = art.onpointercancel = () => { held = null; plan.classList.remove("held"); };
-  // On a touch screen a finger on a line moves it, and anywhere else it scrolls.
-  art.addEventListener("touchmove", (event) => { if (held) event.preventDefault(); }, { passive: false });
+  for (const { id, end, button } of handles) {
+    button.onpointerdown = (event) => {
+      if (held || event.button) return;
+      const { points } = now.cuts.find((one) => one.id === id);
+      take(id, event, points.at(end ? -1 : 0)[id === "A-A" ? 1 : 0]);
+      handles.find((one) => one.id === id).button.focus({ preventScroll: true });
+    };
+    button.onkeydown = (event) => {
+      const at = now.cuts.find((one) => one.id === id).perpendicular, far = now.geometry[id === "A-A" ? "widthM" : "lengthM"];
+      const to = { ArrowUp: at + 0.05, ArrowRight: at + 0.05, ArrowDown: at - 0.05, ArrowLeft: at - 0.05, PageUp: at + 0.5, PageDown: at - 0.5, Home: 0, End: far }[event.key];
+      if (to !== undefined) { event.preventDefault(); cutTo(id, to); }
+    };
+  }
+  // A mouse can take a line anywhere along it. A finger takes only the letters, and scrolls from everywhere else.
+  art.addEventListener("pointerdown", (event) => {
+    if (held || event.button || event.pointerType === "touch" || event.target.closest(".cut")) return;
+    const at = point(event), near = (id) => { const { axis, perpendicular, step } = now.cuts.find((one) => one.id === id), v = at[1 - axis]; return [perpendicular, ...step ? [step.perpendicular] : []].toSorted((a, b) => Math.abs(a - v) - Math.abs(b - v))[0]; };
+    const away = (id) => Math.abs(near(id) - at[id === "A-A" ? 1 : 0]) * place.scale, id = CUTS.toSorted((a, b) => away(a) - away(b))[0];
+    if (away(id) <= 10) take(id, event, near(id));
+  });
+  art.onpointermove = (event) => { if (held?.pointer === event.pointerId) cutTo(held.id, across(held.id, event) + held.off); };
+  art.onpointerup = art.onpointercancel = art.onlostpointercapture = (event) => { if (held?.pointer === event.pointerId) { held = null; delete plan.dataset.held; } };
+  new ResizeObserver(settle).observe(art);
   update();
 }
 

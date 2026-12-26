@@ -1,8 +1,8 @@
-# processvg
+# [processvg](https://itama8.github.io/processvg/)
 
 A library of ready-to-use SVGs for process engineering, and a JavaScript API to compose P&IDs, equipment drawings and treatment-structure sections.
 
-**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line, and copy or download the SVG, PNG or code.
+**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, and copy or download the SVG, PNG or code.
 
 Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) ([source](https://github.com/pasqualevitiello/plotter)), vendored in [`vendor/plotter/`](vendor/plotter/).
 

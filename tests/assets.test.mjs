@@ -166,3 +166,14 @@ test("the saved catalogue lists every asset, and its files are there", () => {
   assert.equal(tanks.length, 2 * structures.length);
   for (const { sheet, views } of [...equipment, ...tanks]) for (const file of [sheet, ...views.map(({ file }) => file)]) assert.ok(existsSync(new URL(file, root)), file);
 });
+
+test("a page that draws its own section lines can leave them out of the plan", () => {
+  const model = createStructureModel("asp-aeration-tank", { construction: true });
+  const [marked, bare] = [true, false].map((cutMarks) => assetDrawings(model, { cutMarks }));
+  const plan = (drawings) => drawings.find(({ id }) => id.endsWith("plan")).svg;
+  for (const letter of ["A", "B"]) {
+    assert.equal(plan(marked).split(`>${letter}</text>`).length - 1, 2);
+    assert.ok(!plan(bare).includes(`>${letter}</text>`));
+  }
+  for (const [i, { id, svg }] of marked.entries()) if (!id.endsWith("plan")) assert.equal(bare[i].svg, svg);
+});
