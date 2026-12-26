@@ -1,7 +1,7 @@
 {
  "name": "processvg",
  "version": "0.1.0",
- "commit": "954f2be43f2d7310f7406eb569510c8a9ff77273",
+ "commit": "061df8a0103bd0b7ab2f44cb6d973ea9b06a0fff",
  "repository": "https://github.com/itama8/processvg",
  "status": "Illustrative, and not for construction. A drawing that renders is not a checked design.",
  "runtime": "One classic script. No imports, network, fonts, eval or Node. Needs a browser with ES2023 (2023 or later).",
@@ -17,9 +17,9 @@
    "url": "https://itama8.github.io/processvg/dist/processvg.browser.js",
    "format": "iife",
    "global": "ProcessVG",
-   "bytes": 716445,
-   "gzipBytes": 227392,
-   "sha256": "53bc62d3fe5704258dbb715f6da039418b2aad9e809ef225663552ac165d9fda",
+   "bytes": 716950,
+   "gzipBytes": 227595,
+   "sha256": "d055e76dc5df79e041ee7790615493ca4d00d7f8bdd15f1e7a0a6b423f714b7b",
    "entry": "src/index.mjs",
    "features": [
     "symbols",
@@ -29,7 +29,7 @@
     "compact views",
     "asset sheets"
    ],
-   "source": "f963a0b1353e97e4",
+   "source": "cc687c8a0c9f2185",
    "sources": [
     "src/actuators.mjs",
     "src/asset-sheet.mjs",
@@ -101,16 +101,16 @@
    "url": "https://itama8.github.io/processvg/dist/processvg.units.browser.js",
    "format": "iife",
    "global": "ProcessVG",
-   "bytes": 340549,
-   "gzipBytes": 103839,
-   "sha256": "78cea50f6a1abf3aef082eb25a3251e2c1b5c4b82a9f58031194872f9f35d35c",
+   "bytes": 341054,
+   "gzipBytes": 104039,
+   "sha256": "24d5bca5544096682ef2b04e62d1f0a43215e9f25f08c7491bc94659d2f57551",
    "entry": "src/units.mjs",
    "features": [
     "structures",
     "machines",
     "compact views"
    ],
-   "source": "faf1305cdaee6dc3",
+   "source": "51093fa5c0c1db12",
    "sources": [
     "src/asset-sheet.mjs",
     "src/closest.mjs",
