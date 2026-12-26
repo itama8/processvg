@@ -74,7 +74,7 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .pick select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; height: 34px; padding: 0 8px; }
 .pick p { flex: 1; min-width: 0; }
 .pick [hidden] { display: none; }
-.machine [data-part] { pointer-events: all; cursor: pointer; }
+.machine [data-part-number] { pointer-events: all; cursor: pointer; }
 .machine svg:not([data-picked=""]) :is(path, circle, text):not(.on) { opacity: .3; }
 .machine svg[data-picked=alone] :is(path, circle, text):not(.on) { opacity: 0; }
 .machine svg .on { stroke-width: 2; }

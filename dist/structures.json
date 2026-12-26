@@ -1,0 +1,4899 @@
+{
+ "about": "What createStructureModel(kind, options) takes. Made from the library by npm run build:inline. A path such as water.currentRL is a nested option. Illustrative: no default or limit here is a design criterion.",
+ "diagnostics": [
+  {
+   "code": "BELOW_BWL",
+   "severity": "error",
+   "message": "The water is below the bottom water level. Raise water.currentRL."
+  },
+  {
+   "code": "ABOVE_TWL",
+   "severity": "error",
+   "message": "The water is above the top water level. Lower water.currentRL."
+  },
+  {
+   "code": "AT_LOW_WATER_LIMIT",
+   "severity": "info",
+   "message": "The water is at the bottom water level."
+  },
+  {
+   "code": "AT_HIGH_WATER_LIMIT",
+   "severity": "info",
+   "message": "The water is at the top water level."
+  },
+  {
+   "code": "INTAKE_NOT_SUBMERGED",
+   "severity": "error",
+   "message": "The intake is not under water. Make decanter.immersionM more than 0."
+  },
+  {
+   "code": "ARM_TRAVEL_UNREACHABLE",
+   "severity": "error",
+   "message": "The arm is too short for this water level. Lengthen decanter.armLengthM, move decanter.pivotM, or change the water level."
+  },
+  {
+   "code": "HIGH_WATER_ANGLE_STOP_EXCEEDED",
+   "severity": "error",
+   "message": "The arm would pass its stop for high water. Widen decanter.angleStopsDeg or lower the water."
+  },
+  {
+   "code": "LOW_WATER_ANGLE_STOP_EXCEEDED",
+   "severity": "error",
+   "message": "The arm would pass its stop for low water. Widen decanter.angleStopsDeg or raise the water."
+  },
+  {
+   "code": "AT_HIGH_WATER_ANGLE_STOP",
+   "severity": "info",
+   "message": "The arm is at its stop for high water."
+  },
+  {
+   "code": "AT_LOW_WATER_ANGLE_STOP",
+   "severity": "info",
+   "message": "The arm is at its stop for low water."
+  },
+  {
+   "code": "PIVOT_OUT_OF_BOUNDS",
+   "severity": "error",
+   "message": "The pivot is outside the basin. Move decanter.pivotM."
+  },
+  {
+   "code": "INTAKE_OUT_OF_BOUNDS",
+   "severity": "error",
+   "message": "The intake would be outside the basin. Move the decanter, shorten its arm or make the basin larger."
+  },
+  {
+   "code": "BOUNDARY_CLEARANCE",
+   "severity": "error",
+   "message": "The decanter is closer to a wall, the floor or the top than decanter.clearanceM allows."
+  },
+  {
+   "code": "COLLISION",
+   "severity": "error",
+   "message": "The decanter would hit something in the basin. Move it, or change the water level."
+  },
+  {
+   "code": "OBSTACLE_CLEARANCE",
+   "severity": "error",
+   "message": "The decanter is closer to something in the basin than decanter.clearanceM allows."
+  },
+  {
+   "code": "COINCIDENT_ILLUSTRATIVE_PORT_ANCHORS",
+   "severity": "warning",
+   "message": "Two ports are at one point, as an illustration. Set portAnchors to part them."
+  },
+  {
+   "code": "PORT_OFF_REVIEW_FLOOR",
+   "severity": "warning",
+   "message": "A floor port is not on the floor as drawn. Set its place in portAnchors."
+  },
+  {
+   "code": "PORT_OFF_PRESSURE_SHELL",
+   "severity": "warning",
+   "message": "A port is not on the straight part of the vessel. Set its place in portAnchors."
+  },
+  {
+   "code": "INLET_NOT_BELOW_OUTLET_ANCHOR",
+   "severity": "warning",
+   "message": "The inlet is not below the outlet. Set their places in portAnchors."
+  },
+  {
+   "code": "PROJECTED_PORT_OVERLAP",
+   "severity": "warning",
+   "message": "Two ports fall on each other in this view only."
+  }
+ ],
+ "diagnosticShape": {
+  "path": "the input it is about",
+  "code": "one of the codes above, when there is one",
+  "severity": "error | warning | info",
+  "message": "what is wrong and what to change"
+ },
+ "structures": [
+  {
+   "built": true,
+   "kind": "receiving-chamber",
+   "name": "Receiving chamber",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 2.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 5
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 5.25,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 8
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.15,
+     "minimum": 100,
+     "maximum": 105
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      2.5,
+      100.45
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.overflow-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8,
+      2.5,
+      102.98
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "RECEIVING_CHAMBER"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "overflow-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "screen-channel-assembly",
+   "name": "Screen channel assembly",
+   "shape": "channel",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 0.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 1.2
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 6.300000000000001,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 11
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 11,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 1.2,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 2,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 101.3,
+     "minimum": 100,
+     "maximum": 102
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      0.6,
+      100.69999999999999
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sewage-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      11,
+      0.6,
+      100.65
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.screenings-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8.19083487540115,
+      1.2,
+      102
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.screen-bar.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7.167949192431123,
+      0.6,
+      101
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.gate-slide-inlet.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.5,
+      0.6,
+      101
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.gate-slide-outlet.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      10.5,
+      0.6,
+      101
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "SCREEN_CHANNEL_ASSEMBLY"
+    }
+   ],
+   "derived": [
+    "screenBars"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "sewage-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "screenings-out",
+     "medium": "screenings-solids",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "screen-bar",
+     "symbolId": "screen-bar",
+     "membership": "distinct"
+    },
+    {
+     "id": "gate-slide-inlet",
+     "symbolId": "gate-slide",
+     "membership": "distinct"
+    },
+    {
+     "id": "gate-slide-outlet",
+     "symbolId": "gate-slide",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "raw-sewage-wet-well",
+   "name": "Raw sewage wet well",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 8.16,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 9
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 9,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.bwlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.9,
+     "minimum": 100,
+     "maximum": 104.9
+    },
+    {
+     "path": "water.currentRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.9,
+     "minimum": 103.9,
+     "maximum": 105.5
+    },
+    {
+     "path": "water.twlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 105.5,
+     "minimum": 104.9,
+     "maximum": 106
+    },
+    {
+     "path": "parameters.pumpCount",
+     "type": "integer",
+     "default": 2,
+     "minimum": 1,
+     "maximum": 6
+    },
+    {
+     "path": "parameters.sumpDropM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3,
+      103.72
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.pumped-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      9,
+      2.25,
+      105.75
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.drain",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7.7,
+      2.25,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.pump-submersible-1.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8.16,
+      2.25,
+      100.12
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.pump-submersible-2.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8.16,
+      3.75,
+      100.12
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "RAW_SEWAGE_WET_WELL"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "pumped-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "drain",
+     "medium": "drain",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "pump-submersible-1",
+     "symbolId": "pump-submersible",
+     "membership": "distinct"
+    },
+    {
+     "id": "pump-submersible-2",
+     "symbolId": "pump-submersible",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "stilling-chamber",
+   "name": "Stilling chamber",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.65,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.3
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 1.9,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 4
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.3,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.65,
+     "minimum": 100,
+     "maximum": 104.5
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.65,
+      100.4
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.overflow-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4,
+      1.65,
+      102.48
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "STILLING_CHAMBER"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "overflow-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "square-detritor",
+   "name": "Square detritor",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "plan"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 3.4,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 1.9,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 101.4,
+     "minimum": 100,
+     "maximum": 101.9
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3,
+      100.95
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sewage-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7,
+      3,
+      100.85000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.grit-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.4,
+      5.369999999999999,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.grit-classifier.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.4,
+      5.369999999999999,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "SQUARE_DETRITOR"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "sewage-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "grit-out",
+     "medium": "grit-slurry",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "grit-classifier",
+     "symbolId": "grit-classifier",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "equalisation-tank",
+   "name": "Equalisation tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 11.16,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 12
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 12,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5.5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.bwlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.4,
+     "minimum": 100,
+     "maximum": 104.4
+    },
+    {
+     "path": "water.currentRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.4,
+     "minimum": 103.4,
+     "maximum": 105
+    },
+    {
+     "path": "water.twlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 105,
+     "minimum": 104.4,
+     "maximum": 105.5
+    },
+    {
+     "path": "parameters.pumpCount",
+     "type": "integer",
+     "default": 2,
+     "minimum": 1,
+     "maximum": 6
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3.5,
+      104.3
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.pumped-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      12,
+      2.75,
+      105.25
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.overflow",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      5.45,
+      7,
+      105.2
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.mixer.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      5.45,
+      3.5,
+      101.1
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.pump-submersible-1.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      11.16,
+      2.75,
+      100.12
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.pump-submersible-2.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      11.16,
+      4.25,
+      100.12
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "EQUALISATION_TANK"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "pumped-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "overflow",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "distinct"
+    },
+    {
+     "id": "pump-submersible-1",
+     "symbolId": "pump-submersible",
+     "membership": "distinct"
+    },
+    {
+     "id": "pump-submersible-2",
+     "symbolId": "pump-submersible",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "sbr-basin",
+   "name": "SBR basin",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 11.092230618145802,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 15
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 15,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5.5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.bwlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.4,
+     "minimum": 100,
+     "maximum": 104.4
+    },
+    {
+     "path": "water.currentRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.4,
+     "minimum": 103.4,
+     "maximum": 105
+    },
+    {
+     "path": "water.twlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 105,
+     "minimum": 104.4,
+     "maximum": 105.5
+    },
+    {
+     "path": "decanter.id",
+     "type": "string",
+     "default": "decanter-floating",
+     "enum": [
+      "decanter-floating",
+      "decanter-swing-arm"
+     ]
+    },
+    {
+     "path": "decanter.immersionM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.08,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "decanter.clearanceM",
+     "type": "number",
+     "unit": "m",
+     "default": 0,
+     "minimum": 0
+    },
+    {
+     "path": "decanter.xM",
+     "type": "number",
+     "unit": "m",
+     "default": 11.092230618145802,
+     "minimum": 0,
+     "maximum": 15,
+     "when": {
+      "decanter.id": "decanter-floating"
+     }
+    },
+    {
+     "path": "decanter.yM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.5,
+     "minimum": 0,
+     "maximum": 7,
+     "when": {
+      "decanter.id": "decanter-floating"
+     }
+    },
+    {
+     "path": "decanter.pivotM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      14.4,
+      3.5,
+      105.18
+     ],
+     "items": "number",
+     "length": 3,
+     "when": {
+      "decanter.id": "decanter-swing-arm"
+     }
+    },
+    {
+     "path": "decanter.armLengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 2.3,
+     "exclusiveMinimum": 0,
+     "when": {
+      "decanter.id": "decanter-swing-arm"
+     }
+    },
+    {
+     "path": "decanter.branch",
+     "type": "string",
+     "default": "toward-inlet",
+     "enum": [
+      "toward-inlet",
+      "toward-outlet"
+     ],
+     "when": {
+      "decanter.id": "decanter-swing-arm"
+     }
+    },
+    {
+     "path": "decanter.angleStopsDeg",
+     "type": "array",
+     "unit": "deg",
+     "default": null,
+     "items": "number",
+     "length": 2,
+     "minimum": -90,
+     "maximum": 90,
+     "when": {
+      "decanter.id": "decanter-swing-arm"
+     }
+    },
+    {
+     "path": "decanter.obstacles",
+     "type": "array",
+     "default": [],
+     "items": "{ id, min: [x, y, RL], max: [x, y, RL] }"
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.mixed-liquor-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3.5,
+      104.7
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.decant-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      15,
+      3.5,
+      100.9
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.waste-sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      14.5,
+      3.5,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.air-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.6,
+      7,
+      105.4
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.valve-check.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7.5,
+      3.5,
+      102.75
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "SBR_BASIN"
+    }
+   ],
+   "derived": [
+    "diffuserRows",
+    "diffusersPerRow"
+   ],
+   "ports": [
+    {
+     "id": "mixed-liquor-in",
+     "medium": "mixed-liquor",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "decant-out",
+     "medium": "treated-effluent",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "waste-sludge-out",
+     "medium": "waste-sludge",
+     "direction": "out",
+     "surface": "floor"
+    },
+    {
+     "id": "air-in",
+     "medium": "air",
+     "direction": "in",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "diffuser-grid",
+     "symbolId": "diffuser-grid",
+     "membership": "integral"
+    },
+    {
+     "id": "decanter",
+     "symbolId": "decanter-floating",
+     "membership": "integral"
+    },
+    {
+     "id": "valve-check",
+     "symbolId": "valve-check",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "mbbr-reactor",
+   "name": "MBBR tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 5.7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 12
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 12,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.15,
+     "minimum": 100,
+     "maximum": 105
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3,
+      103.55000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sewage-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      12,
+      3,
+      103.55000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.air-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.6,
+      6,
+      104.9
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "MBBR_REACTOR"
+    }
+   ],
+   "derived": [
+    "diffuserRows",
+    "diffusersPerRow",
+    "carrierRows",
+    "carrierColumns"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "sewage-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "air-in",
+     "medium": "air",
+     "direction": "in",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "diffuser-grid",
+     "symbolId": "diffuser-grid",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "anoxic-tank",
+   "name": "Anoxic tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 10
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 10,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.15,
+     "minimum": 100,
+     "maximum": 105
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.mixed-liquor-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3,
+      103.55000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.mixed-liquor-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      10,
+      3,
+      103.55000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.nitrate-recycle",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.8,
+      6,
+      104.7
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.mixer.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      5,
+      3,
+      101.1
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "ANOXIC_TANK"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "mixed-liquor-in",
+     "medium": "mixed-liquor",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "mixed-liquor-out",
+     "medium": "mixed-liquor",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "nitrate-recycle",
+     "medium": "nitrate-recycle",
+     "direction": "in",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "asp-aeration-tank",
+   "name": "ASP aeration tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3.1,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6.2
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 8.7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 18
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 18,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6.2,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5.2,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.35,
+     "minimum": 100,
+     "maximum": 105.2
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3.1,
+      103.75
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.mixed-liquor-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      18,
+      3.1,
+      104.05000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.return-sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      1.5,
+      6.2,
+      104.9
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.air-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.6,
+      6.2,
+      105.10000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "ASP_AERATION_TANK"
+    }
+   ],
+   "derived": [
+    "diffuserRows",
+    "diffusersPerRow"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "mixed-liquor-out",
+     "medium": "mixed-liquor",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "return-sludge-in",
+     "medium": "return-activated-sludge",
+     "direction": "in",
+     "surface": "north"
+    },
+    {
+     "id": "air-in",
+     "medium": "air",
+     "direction": "in",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "diffuser-grid",
+     "symbolId": "diffuser-grid",
+     "membership": "integral"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "tube-settler",
+   "name": "Tube settler",
+   "shape": "hopper",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 2.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 5
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 4.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 9
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 9,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5.5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.65,
+     "minimum": 100,
+     "maximum": 105.5
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      2.5,
+      101.5
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.clarified-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      9,
+      2.5,
+      104.35000000000002
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      1.5,
+      2.5,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "TUBE_SETTLER"
+    }
+   ],
+   "derived": [
+    "tubeRows",
+    "tubeInclinationDeg"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "clarified-out",
+     "medium": "clarified-effluent",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "sludge-out",
+     "medium": "sludge",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "secondary-clarifier",
+   "name": "Circular secondary clarifier",
+   "shape": "circular",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "plan"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 14
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 14
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 14,
+     "exclusiveMinimum": 0,
+     "note": "The diameter. Give widthM the same value."
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 14,
+     "exclusiveMinimum": 0,
+     "equals": "lengthM"
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.8,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.95,
+     "minimum": 100,
+     "maximum": 104.8
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.mixed-liquor-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      7,
+      103.05
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.clarified-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      14,
+      7,
+      103.65000000000002
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.return-sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7,
+      7,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.waste-sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7,
+      7,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "SECONDARY_CLARIFIER"
+    }
+   ],
+   "derived": [
+    "feedwellDiameterFraction",
+    "scraperArms"
+   ],
+   "ports": [
+    {
+     "id": "mixed-liquor-in",
+     "medium": "mixed-liquor",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "clarified-out",
+     "medium": "clarified-effluent",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "return-sludge-out",
+     "medium": "return-activated-sludge",
+     "direction": "out",
+     "surface": "floor"
+    },
+    {
+     "id": "waste-sludge-out",
+     "medium": "waste-sludge",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "primary-clarifier",
+   "name": "Rectangular primary clarifier",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 6
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 0.877350269189626,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 18
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 18,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 6,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.6,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.75,
+     "minimum": 100,
+     "maximum": 104.6
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3,
+      103.4
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.clarified-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      18,
+      3,
+      103.45000000000002
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.877350269189626,
+      3,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.scum-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      16.4,
+      6,
+      103.75
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "PRIMARY_CLARIFIER"
+    }
+   ],
+   "derived": [
+    "flightMarkers"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "clarified-out",
+     "medium": "clarified-effluent",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "sludge-out",
+     "medium": "sludge",
+     "direction": "out",
+     "surface": "floor"
+    },
+    {
+     "id": "scum-out",
+     "medium": "scum",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "chlorine-contact-tank",
+   "name": "Chlorine contact tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "plan"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 3.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 8,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 16
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 16,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.4,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 102.55,
+     "minimum": 100,
+     "maximum": 103.4
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sewage-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      3.5,
+      100.4
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.treated-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      16,
+      3.5,
+      102.25000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.chemical-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0.6,
+      7,
+      103.25
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "CHLORINE_CONTACT_TANK"
+    }
+   ],
+   "derived": [
+    "baffleCount",
+    "baffleEndOpeningFraction"
+   ],
+   "ports": [
+    {
+     "id": "sewage-in",
+     "medium": "wastewater",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "treated-out",
+     "medium": "treated-effluent",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "chemical-in",
+     "medium": "chemical",
+     "direction": "in",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "weir",
+     "symbolId": "weir",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "pressure-sand-filter",
+   "name": "Pressure sand filter",
+   "shape": "pressure",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.2
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 1.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.2
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.2,
+     "exclusiveMinimum": 0,
+     "note": "The diameter. Give widthM the same value."
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.2,
+     "exclusiveMinimum": 0,
+     "equals": "lengthM"
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.feed-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.6,
+      102.976
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.filtrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.2,
+      1.6,
+      102.976
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.backwash-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": null,
+     "items": "number",
+     "length": 3,
+     "drawnAt": [
+      1.6,
+      3.2,
+      104.08
+     ],
+     "note": "Drawn off its surface. A place given here must be on it."
+    },
+    {
+     "path": "portAnchors.waste-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": null,
+     "items": "number",
+     "length": 3,
+     "drawnAt": [
+      1.6,
+      3.2,
+      104.08
+     ],
+     "note": "Drawn off its surface. A place given here must be on it."
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "PRESSURE_SAND_FILTER"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "feed-in",
+     "medium": "process-liquid",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "filtrate-out",
+     "medium": "filtrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "backwash-in",
+     "medium": "backwash-water",
+     "direction": "in",
+     "surface": "north"
+    },
+    {
+     "id": "waste-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "activated-carbon-filter",
+   "name": "Activated carbon filter",
+   "shape": "pressure",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.2
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 1.6,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.2
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.2,
+     "exclusiveMinimum": 0,
+     "note": "The diameter. Give widthM the same value."
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.2,
+     "exclusiveMinimum": 0,
+     "equals": "lengthM"
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.feed-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.6,
+      102.976
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.filtrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.2,
+      1.6,
+      102.976
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.backwash-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": null,
+     "items": "number",
+     "length": 3,
+     "drawnAt": [
+      1.6,
+      3.2,
+      104.08
+     ],
+     "note": "Drawn off its surface. A place given here must be on it."
+    },
+    {
+     "path": "portAnchors.waste-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": null,
+     "items": "number",
+     "length": 3,
+     "drawnAt": [
+      1.6,
+      3.2,
+      104.08
+     ],
+     "note": "Drawn off its surface. A place given here must be on it."
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "ACTIVATED_CARBON_FILTER"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "feed-in",
+     "medium": "process-liquid",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "filtrate-out",
+     "medium": "filtrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "backwash-in",
+     "medium": "backwash-water",
+     "direction": "in",
+     "surface": "north"
+    },
+    {
+     "id": "waste-out",
+     "medium": "wastewater",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "disc-filter",
+   "name": "Disc filter",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.75,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.5
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 2.9200000000000004,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 8
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.8,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 102.95,
+     "minimum": 100,
+     "maximum": 103.8
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.feed-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.75,
+      102.5
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.filtrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8,
+      1.75,
+      102.30000000000003
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.backwash-waste",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      1.5,
+      3.5,
+      101.30000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "DISC_FILTER"
+    }
+   ],
+   "derived": [
+    "discCount"
+   ],
+   "ports": [
+    {
+     "id": "feed-in",
+     "medium": "process-liquid",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "filtrate-out",
+     "medium": "filtrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "backwash-waste",
+     "medium": "backwash-waste",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "operator-motor",
+     "symbolId": "operator-motor",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "ultrafiltration-skid",
+   "name": "Ultrafiltration skid",
+   "shape": "skid",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "elevation"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.7,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3.4
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 4.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 9
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 9,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.4,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.1,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "parameters.membraneModuleCount",
+     "type": "integer",
+     "default": 6,
+     "minimum": 1,
+     "maximum": 20
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.feed-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.7,
+      101.922
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.permeate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      9,
+      1.7,
+      101.922
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.reject-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4.5,
+      1.7,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "ULTRAFILTRATION_SKID"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "feed-in",
+     "medium": "process-liquid",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "permeate-out",
+     "medium": "permeate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "reject-out",
+     "medium": "reject",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "sludge-holding-tank",
+   "name": "Sludge holding tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 2.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 5
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 4,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 8
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 5,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.bwlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 102.9,
+     "minimum": 100,
+     "maximum": 103.9
+    },
+    {
+     "path": "water.currentRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.9,
+     "minimum": 102.9,
+     "maximum": 104.5
+    },
+    {
+     "path": "water.twlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 104.5,
+     "minimum": 103.9,
+     "maximum": 105
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      2.5,
+      104.2
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.sludge-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8,
+      2.5,
+      100.4
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.supernatant-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4,
+      5,
+      104
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.mixer.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4,
+      2.5,
+      101.1
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "SLUDGE_HOLDING_TANK"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sludge-in",
+     "medium": "sludge",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "sludge-out",
+     "medium": "sludge",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "supernatant-out",
+     "medium": "supernatant",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "distinct"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "gravity-thickener",
+   "name": "Gravity thickener",
+   "shape": "circular",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 5.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 11
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 5.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 11
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 11,
+     "exclusiveMinimum": 0,
+     "note": "The diameter. Give widthM the same value."
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 11,
+     "exclusiveMinimum": 0,
+     "equals": "lengthM"
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.7,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.85,
+     "minimum": 100,
+     "maximum": 104.7
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      5.5,
+      102.94999999999999
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.thickened-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      5.5,
+      5.5,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.supernatant-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      11,
+      5.5,
+      103.55000000000001
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "GRAVITY_THICKENER"
+    }
+   ],
+   "derived": [
+    "picketCount"
+   ],
+   "ports": [
+    {
+     "id": "sludge-in",
+     "medium": "sludge",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "thickened-out",
+     "medium": "thickened-sludge",
+     "direction": "out",
+     "surface": "floor"
+    },
+    {
+     "id": "supernatant-out",
+     "medium": "supernatant",
+     "direction": "out",
+     "surface": "east"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "reference"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "dewatering-centrifuge",
+   "name": "Centrifuge dewatering assembly",
+   "shape": "machine",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "elevation"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.25,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 2.5
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 3.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 2.5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 2.7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.25,
+      101.674
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.centrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7,
+      1.25,
+      101.674
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.cake-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.5,
+      1.25,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "DEWATERING_CENTRIFUGE"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sludge-in",
+     "medium": "sludge",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "centrate-out",
+     "medium": "centrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "cake-out",
+     "medium": "sludge-cake",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "operator-motor",
+     "symbolId": "operator-motor",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "filter-press",
+   "name": "Filter press assembly",
+   "shape": "machine",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "elevation"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.35,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 2.7
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 3.75,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 7.5
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 7.5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 2.7,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "parameters.plateCount",
+     "type": "integer",
+     "default": 11,
+     "minimum": 1,
+     "maximum": 30
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.35,
+      101.86
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.filtrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      7.5,
+      1.35,
+      101.86
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.cake-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.75,
+      1.35,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "FILTER_PRESS"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sludge-in",
+     "medium": "sludge",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "filtrate-out",
+     "medium": "filtrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "cake-out",
+     "medium": "sludge-cake",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "operator-motor",
+     "symbolId": "operator-motor",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": false,
+   "kind": "belt-press",
+   "name": "Belt press assembly",
+   "shape": "machine",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [],
+    "preferred": "elevation"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 1.5,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 3
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 4,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 8
+    }
+   ],
+   "inputs": [
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 8,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 3.2,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "parameters.rollerCount",
+     "type": "integer",
+     "default": 4,
+     "minimum": 1,
+     "maximum": 16
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.sludge-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      1.5,
+      101.984
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.filtrate-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      8,
+      1.5,
+      101.984
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.cake-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4,
+      1.5,
+      100
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "BELT_PRESS"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "sludge-in",
+     "medium": "sludge",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "filtrate-out",
+     "medium": "filtrate",
+     "direction": "out",
+     "surface": "east"
+    },
+    {
+     "id": "cake-out",
+     "medium": "sludge-cake",
+     "direction": "out",
+     "surface": "floor"
+    }
+   ],
+   "components": [
+    {
+     "id": "operator-motor",
+     "symbolId": "operator-motor",
+     "membership": "integral"
+    }
+   ]
+  },
+  {
+   "built": true,
+   "kind": "polymer-preparation-tank",
+   "name": "Polymer preparation / dosing tank",
+   "shape": "rect",
+   "status": "illustrative-review-only",
+   "engineeringCriteria": [],
+   "basis": "Defaults are assumed and illustrative. Limits are what the library can draw, not design criteria. A size within them may still be refused when something no longer fits.",
+   "views": {
+    "composeStructure": [
+     "schematic",
+     "plan",
+     "section",
+     "elevation"
+    ],
+    "compactView": [
+     "section",
+     "plan"
+    ],
+    "preferred": "section"
+   },
+   "cuts": [
+    {
+     "id": "A-A",
+     "along": "length",
+     "from": "south wall",
+     "unit": "m",
+     "default": 2,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 4
+    },
+    {
+     "id": "B-B",
+     "along": "width",
+     "from": "inlet wall",
+     "unit": "m",
+     "default": 2.25,
+     "exclusiveMinimum": 0,
+     "exclusiveMaximum": 4.5
+    }
+   ],
+   "inputs": [
+    {
+     "path": "construction",
+     "type": "boolean",
+     "default": true,
+     "note": "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it."
+    },
+    {
+     "path": "construction.wallM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.3,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "construction.slabM",
+     "type": "number",
+     "unit": "m",
+     "default": 0.4,
+     "exclusiveMinimum": 0,
+     "note": "Give construction as an object to set it."
+    },
+    {
+     "path": "lengthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.5,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "widthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4,
+     "exclusiveMinimum": 0
+    },
+    {
+     "path": "depthM",
+     "type": "number",
+     "unit": "m",
+     "default": 4.2,
+     "exclusiveMinimum": 0,
+     "note": "Water levels are absolute. Move them too when the depth changes."
+    },
+    {
+     "path": "floorRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 100
+    },
+    {
+     "path": "water.wlRL",
+     "type": "number",
+     "unit": "m RL",
+     "default": 103.35,
+     "minimum": 100,
+     "maximum": 104.2
+    },
+    {
+     "path": "elevationFace",
+     "type": "string",
+     "default": "south",
+     "enum": [
+      "west",
+      "east",
+      "south",
+      "north"
+     ]
+    },
+    {
+     "path": "portAnchors.water-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      0,
+      2,
+      103.95
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.polymer-in",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      4.5,
+      2,
+      103.95
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "portAnchors.solution-out",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.6,
+      4,
+      100.35
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.mixer.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      2.25,
+      2,
+      101.1
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "components.pump-dosing.mountM",
+     "type": "array",
+     "unit": "m, m, m RL",
+     "default": [
+      3.6,
+      4,
+      100.35
+     ],
+     "items": "number",
+     "length": 3
+    },
+    {
+     "path": "assetId",
+     "type": "string",
+     "default": "POLYMER_PREPARATION_TANK"
+    }
+   ],
+   "derived": [],
+   "ports": [
+    {
+     "id": "water-in",
+     "medium": "service-water",
+     "direction": "in",
+     "surface": "west"
+    },
+    {
+     "id": "polymer-in",
+     "medium": "polymer",
+     "direction": "in",
+     "surface": "east"
+    },
+    {
+     "id": "solution-out",
+     "medium": "polymer-solution",
+     "direction": "out",
+     "surface": "north"
+    }
+   ],
+   "components": [
+    {
+     "id": "tank-open",
+     "symbolId": "tank-open",
+     "membership": "reference"
+    },
+    {
+     "id": "mixer",
+     "symbolId": "mixer",
+     "membership": "distinct"
+    },
+    {
+     "id": "pump-dosing",
+     "symbolId": "pump-dosing",
+     "membership": "distinct"
+    }
+   ]
+  }
+ ]
+}

@@ -69,8 +69,13 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
   them all to `drawings/assets/`: open `index.html`, or read `catalogue.json` for names, parts, sizes,
   sources and files.
   `assetDrawings("filter-press", { settings: { plates: 30, open: 400 } })` changes a machine; `EQUIPMENT_SETTINGS[id]` lists what each takes, with its range.
-  `apart: 100` takes the submersible pump or the disc diffuser apart. `parts: true` marks each shape with `data-part`, the number of its part.
+  `apart: 100` takes the submersible pump or the disc diffuser apart. `parts: true` adds `data-part-number` to each shape; `data-part`, the ID of its part, is always there.
   `moveCut(model, "A-A", metres)` moves a section line parallel to a wall; the sheet and all views follow.
+
+- In a host with no imports, such as a chat widget: `dist/processvg.units.browser.js` (structures and machines) or
+  `dist/processvg.browser.js` (everything) is the library as one script. `compactView(asset, { view })` draws one view for a phone,
+  `validateStructure(kind, options, cuts)` answers what is wrong in place of throwing, and `assetInfo(id)` lists parts by the
+  `data-part` that finds them in the SVG. Read `docs/embed.md`.
 
 ## Before delivering
 
@@ -93,6 +98,8 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 
 ```sh
 npm run build    # regenerate drawings/ and the Family 01 gallery
+npm run build:inline # dist/ from src/; needs `npm ci` for esbuild. Never edit dist/ by hand
+npm run check:embed  # the offline example in headless Chromium, at phone and desktop widths
 npm run check    # processvg check (Plotter + P&ID exceptions) on every drawing, plus node tests
 npm run review   # review/index.html
 npm run build:gifs  # the README's moving pictures; needs Chromium and ffmpeg, so not part of build

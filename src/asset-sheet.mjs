@@ -1,6 +1,6 @@
 // Spec sheets: one asset by itself, as aligned views with numbered parts, a few sizes and where each fact comes from.
 // The asset is a piece of equipment, or a structure with or without the equipment in it.
-import { EQUIPMENT, EQUIPMENT_SHEETS, EQUIPMENT_VIEWS, diffuserApart, partNumbers, pumpApart, withSettings } from "./equipment.mjs";
+import { EQUIPMENT, EQUIPMENT_SHEETS, EQUIPMENT_VIEWS, diffuserApart, equipmentMarks, partNumbers, pumpApart, withSettings } from "./equipment.mjs";
 import { figureSvg } from "./figure.mjs";
 import { esc } from "./render.mjs";
 import { wallsAt } from "./structure-construction.mjs";
@@ -52,7 +52,7 @@ const equipmentSheet = (id, settings) => withSettings(id, settings, ({ sizes, kn
   const { name, summary, parts } = EQUIPMENT[id];
   const { section, outside } = LAYOUTS[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].layout();
   const drawn = (view) => EQUIPMENT_VIEWS[id][view]();
-  const placed = ({ placements }) => placements.map(([view, scale, at]) => ({ view: drawn(view), scale, at }));
+  const placed = ({ placements }) => placements.map(([view, scale, at]) => ({ name: view, view: drawn(view), scale, at }));
   const axis = ([on, from, to]) => {
     const { 1: scale, 2: [x, y] } = outside.placements[on];
     const [a, b] = [from, to].map(([u, v]) => `${x + u * scale} ${y - v * scale}`);
@@ -60,13 +60,13 @@ const equipmentSheet = (id, settings) => withSettings(id, settings, ({ sizes, kn
   };
   return {
     id, name, summary, notes, sizes: SIZES[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].table(),
-    parts: parts.map(([one, part, known, source], i) => ({ number: i + 1, name: part, known: said[one] ?? known, source })),
+    parts: parts.map(([one, part, known, source], i) => ({ number: i + 1, id: one, name: part, known: said[one] ?? known, source })),
     figures: [
       { id: `${id}-section`, title: "Section, with its parts", description: `${name} cut through its middle. ${notes.join(" ")}`,
         placements: placed(section.placements ? section : { placements: [["section", section.scale, section.at]] }), arrows: section.arrows, columns: section.columns,
-        callouts: section.callouts.map(([side, at, want, on], i) => ({ number: i + 1, side, at, want, on })) },
+        callouts: section.callouts.map(([side, at, want, on], i) => ({ number: i + 1, part: parts[i][0], side, at, want, on })), ...equipmentMarks(id) },
       { id: `${id}-outside`, title: `${outside.title}. Millimetres`, description: `${name} from outside. Sizes are assumed and in millimetres.`,
-        placements: placed(outside), marks: outside.axes.map(axis), dimensions: outside.dimensions, arrows: outside.arrows, labels: outside.labels },
+        placements: placed(outside), marks: outside.axes.map(axis), dimensions: outside.dimensions, arrows: outside.arrows, labels: outside.labels, ...equipmentMarks(id) },
     ],
   };
 });
@@ -315,14 +315,19 @@ export function assetSheet(asset, { settings, ...options } = {}) {
 /**
  * The asset by itself as SVG drawings, one for each figure of its sheet. `annotated: false` leaves the drawing alone.
  * `cutMarks: false` leaves out only the section lines, their arrows and letters, for a page that draws its own to be dragged.
- * `parts: true` marks the shapes of a piece of equipment with `data-part`, the number of their part, so that a page can pick one out.
+ * `parts: true` marks the shapes of a piece of equipment also with `data-part-number`, for a page that picks parts by number. `data-part`, the ID, is always there.
  */
 export function assetDrawings(asset, { parts = false, annotated = true, cutMarks = true, equipment, settings, ...options } = {}) {
   return assetSheet(asset, { equipment, settings }).figures.map((figure) => {
-    const { id, title, description, placements } = figure;
-    const numbers = parts && typeof asset === "string" ? partNumbers(asset) : undefined;
+    const { id, title, description, placements, identify, fluid } = figure;
     if (!cutMarks) for (const key of ["marks", "arrows", "labels"]) if (figure[key]) figure[key] = figure[key].filter(({ cut }) => !cut);
-    return { id, title, svg: figureSvg(annotated ? { ...figure, numbers } : { id, title, description, placements, numbers }, options) };
+    const drawn = annotated ? figure : { id, title, description, placements, identify, fluid };
+    if (parts && typeof asset === "string") {
+      const numbers = partNumbers(asset);
+      drawn.identify = (one) => ({ ...identify(one), "part-number": numbers[one.id] });
+      drawn.callouts = drawn.callouts?.map((one) => ({ ...one, data: { "part-number": one.number } }));
+    }
+    return { id, title, svg: figureSvg(drawn, options) };
   });
 }
 

@@ -205,9 +205,9 @@ test("shapes carry the number of their part only when a page asks for it", () =>
   for (const id of Object.keys(EQUIPMENT)) {
     const plain = assetDrawings(id), marked = assetDrawings(id, { parts: true }), numbers = new Set();
     for (const [i, { svg }] of marked.entries()) {
-      for (const [, number] of svg.matchAll(/ data-part="([^"]*)"/g)) numbers.add(Number(number));
-      assert.doesNotMatch(plain[i].svg, /data-part/);
-      assert.equal(svg.replace(/ data-part="[^"]*"/g, ""), plain[i].svg, id);
+      for (const [, number] of svg.matchAll(/ data-part-number="([^"]*)"/g)) numbers.add(Number(number));
+      assert.doesNotMatch(plain[i].svg, /data-part-number/);
+      assert.equal(svg.replace(/ data-part-number="[^"]*"/g, ""), plain[i].svg, id);
     }
     assert.deepEqual([...numbers].sort((a, b) => a - b), EQUIPMENT[id].parts.map((_, i) => i + 1), id);
   }

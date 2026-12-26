@@ -242,7 +242,7 @@ function machinePage(id) {
     $("#alone").parentElement.hidden = !part;
     $("#picked").textContent = part ? [`${part.known.replace(/\.$/, "")}.`, part.source].filter(Boolean).join(" ") : "Click a part to see what it does.";
     for (const svg of main.querySelectorAll(".bench .art svg")) {
-      const own = part ? [...svg.querySelectorAll(`[data-part="${number}"]`)] : [];
+      const own = part ? [...svg.querySelectorAll(`[data-part-number="${number}"]`)] : [];
       for (const one of svg.querySelectorAll(".on")) one.classList.remove("on");
       for (const one of own) one.classList.add("on");
       // A view that does not show the part stays as it is.
@@ -290,7 +290,7 @@ const { svg } = drawings[0];`);
   // Parts lie inside each other, so the smallest one under the pointer is the one that is meant. A click beside them all lets go.
   for (const art of main.querySelectorAll(".bench .art")) art.onclick = ({ clientX, clientY }) => {
     const size = (one) => { const { width, height } = one.getBoundingClientRect(); return width * height; };
-    const [one] = document.elementsFromPoint(clientX, clientY).filter((each) => each.dataset.part && art.contains(each)).sort((a, b) => size(a) - size(b)), number = Number(one?.dataset.part ?? 0);
+    const [one] = document.elementsFromPoint(clientX, clientY).filter((each) => each.dataset.partNumber && art.contains(each)).sort((a, b) => size(a) - size(b)), number = Number(one?.dataset.partNumber ?? 0);
     pick(number === picked ? 0 : number);
   };
   picked = Number(wanted.get("part")) || 0;

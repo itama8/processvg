@@ -3,118 +3,118 @@
 <desc id="scraper-rotary-section-desc">Rotating sludge scraper cut through its middle. Only one arm is shown whole in the section. Its ploughs and the other arm’s take turns, so that together they sweep the whole floor. A bridge over a tank wider than 9 m rests on a pillar in the middle instead (SEW-2013-A:5.7.4.2.6.3). The bridge is left out of the view from above. Tinted: the water.</desc>
 <style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
 <g fill="currentColor" fill-opacity="0.055" stroke="none">
-<path data-processvg-fluid="" d="M70.68 125.42L70.68 344.91L108.35 348.05L135.75 396L204.25 396L231.65 348.05L478.25 327.5L478.25 125.42Z" />
+<path data-processvg-fluid="" d="M70.68 125.42L70.68 344.91L108.35 348.05L135.75 396L204.25 396L231.65 348.05L478.25 327.5L478.25 125.42Z" data-fluid="water" />
 </g>
 <g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
-<path d="M70.68 350.53L75.86 345.34M70.68 358.33L83.06 345.94M70.68 366.13L90.26 346.54M72.18 372.42L97.46 347.14M79.38 373.02L104.66 347.74M86.58 373.62L109.73 350.47M93.79 374.21L112.57 355.43M97.11 378.69L115.4 360.4M99.9 383.7L118.24 365.36M102.69 388.71L121.08 370.32M105.49 393.71L123.91 375.29M108.28 398.72L126.75 380.25M111.07 403.73L129.59 385.21M113.87 408.73L132.42 390.18M116.66 413.74L135.26 395.14M119.45 418.75L142.2 396M122.6 423.4L150 396M478.25 67.75L478.8 67.2M130.4 423.4L157.8 396M478.25 75.55L486.6 67.2M138.2 423.4L163.15 398.45M478.25 83.35L494.4 67.2M146 423.4L163.15 406.25M478.25 91.15L498.8 70.6M153.8 423.4L163.15 414.05M176.85 400.35L181.2 396M478.25 98.95L498.8 78.4M161.6 423.4L163.15 421.85M176.85 408.15L189 396M224.58 360.42L237.43 347.57M478.25 106.75L498.8 86.2M176.85 415.95L196.8 396M214.18 378.62L245.94 346.86M478.25 114.55L498.8 94M177.2 423.4L254.45 346.15M478.25 122.35L498.8 101.8M185 423.4L262.96 345.44M478.25 130.15L498.8 109.6M192.8 423.4L271.47 344.73M478.25 137.95L498.8 117.4M200.6 423.4L239.84 384.16M250.11 373.89L279.98 344.02M478.25 145.75L498.8 125.2M208.4 423.4L230 401.8M258.62 373.18L288.49 343.31M478.25 153.55L498.8 133M216.2 423.4L220.16 419.44M267.13 372.47L297 342.6M478.25 161.35L498.8 140.8M275.64 371.76L305.5 341.9M478.25 169.15L498.8 148.6M284.14 371.06L314.01 341.19M478.25 176.95L498.8 156.4M292.65 370.35L322.52 340.48M478.25 184.75L498.8 164.2M301.16 369.64L331.03 339.77M478.25 192.55L498.8 172M309.67 368.93L339.54 339.06M478.25 200.35L498.8 179.8M318.18 368.22L348.05 338.35M478.25 208.15L498.8 187.6M326.68 367.52L356.56 337.64M478.25 215.95L498.8 195.4M335.19 366.81L365.07 336.93M478.25 223.75L498.8 203.2M343.7 366.1L373.58 336.22M478.25 231.55L498.8 211M352.21 365.39L382.09 335.51M478.25 239.35L498.8 218.8M360.72 364.68L390.6 334.8M478.25 247.15L498.8 226.6M369.23 363.97L399.1 334.1M478.25 254.95L498.8 234.4M377.73 363.27L407.61 333.39M478.25 262.75L498.8 242.2M386.24 362.56L416.12 332.68M478.25 270.55L498.8 250M394.75 361.85L424.63 331.97M478.25 278.35L498.8 257.8M403.26 361.14L433.14 331.26M478.25 286.15L498.8 265.6M411.77 360.43L441.65 330.55M478.25 293.95L498.8 273.4M420.27 359.73L450.16 329.84M478.25 301.75L498.8 281.2M428.78 359.02L458.67 329.13M478.25 309.55L498.8 289M437.29 358.31L467.18 328.42M478.25 317.35L498.8 296.8M445.8 357.6L475.69 327.71M478.25 325.15L498.8 304.6M454.31 356.89L498.8 312.4M462.82 356.18L498.8 320.2M471.32 355.48L498.8 328M479.7 354.9L498.8 335.8M487.5 354.9L498.8 343.6M495.3 354.9L498.8 351.4" />
+<path d="M70.68 350.53L75.86 345.34M70.68 358.33L83.06 345.94M70.68 366.13L90.26 346.54M72.18 372.42L97.46 347.14M79.38 373.02L104.66 347.74M86.58 373.62L109.73 350.47M93.79 374.21L112.57 355.43M97.11 378.69L115.4 360.4M99.9 383.7L118.24 365.36M102.69 388.71L121.08 370.32M105.49 393.71L123.91 375.29M108.28 398.72L126.75 380.25M111.07 403.73L129.59 385.21M113.87 408.73L132.42 390.18M116.66 413.74L135.26 395.14M119.45 418.75L142.2 396M122.6 423.4L150 396M478.25 67.75L478.8 67.2M130.4 423.4L157.8 396M478.25 75.55L486.6 67.2M138.2 423.4L163.15 398.45M478.25 83.35L494.4 67.2M146 423.4L163.15 406.25M478.25 91.15L498.8 70.6M153.8 423.4L163.15 414.05M176.85 400.35L181.2 396M478.25 98.95L498.8 78.4M161.6 423.4L163.15 421.85M176.85 408.15L189 396M224.58 360.42L237.43 347.57M478.25 106.75L498.8 86.2M176.85 415.95L196.8 396M214.18 378.62L245.94 346.86M478.25 114.55L498.8 94M177.2 423.4L254.45 346.15M478.25 122.35L498.8 101.8M185 423.4L262.96 345.44M478.25 130.15L498.8 109.6M192.8 423.4L271.47 344.73M478.25 137.95L498.8 117.4M200.6 423.4L239.84 384.16M250.11 373.89L279.98 344.02M478.25 145.75L498.8 125.2M208.4 423.4L230 401.8M258.62 373.18L288.49 343.31M478.25 153.55L498.8 133M216.2 423.4L220.16 419.44M267.13 372.47L297 342.6M478.25 161.35L498.8 140.8M275.64 371.76L305.5 341.9M478.25 169.15L498.8 148.6M284.14 371.06L314.01 341.19M478.25 176.95L498.8 156.4M292.65 370.35L322.52 340.48M478.25 184.75L498.8 164.2M301.16 369.64L331.03 339.77M478.25 192.55L498.8 172M309.67 368.93L339.54 339.06M478.25 200.35L498.8 179.8M318.18 368.22L348.05 338.35M478.25 208.15L498.8 187.6M326.68 367.52L356.56 337.64M478.25 215.95L498.8 195.4M335.19 366.81L365.07 336.93M478.25 223.75L498.8 203.2M343.7 366.1L373.58 336.22M478.25 231.55L498.8 211M352.21 365.39L382.09 335.51M478.25 239.35L498.8 218.8M360.72 364.68L390.6 334.8M478.25 247.15L498.8 226.6M369.23 363.97L399.1 334.1M478.25 254.95L498.8 234.4M377.73 363.27L407.61 333.39M478.25 262.75L498.8 242.2M386.24 362.56L416.12 332.68M478.25 270.55L498.8 250M394.75 361.85L424.63 331.97M478.25 278.35L498.8 257.8M403.26 361.14L433.14 331.26M478.25 286.15L498.8 265.6M411.77 360.43L441.65 330.55M478.25 293.95L498.8 273.4M420.27 359.73L450.16 329.84M478.25 301.75L498.8 281.2M428.78 359.02L458.67 329.13M478.25 309.55L498.8 289M437.29 358.31L467.18 328.42M478.25 317.35L498.8 296.8M445.8 357.6L475.69 327.71M478.25 325.15L498.8 304.6M454.31 356.89L498.8 312.4M462.82 356.18L498.8 320.2M471.32 355.48L498.8 328M479.7 354.9L498.8 335.8M487.5 354.9L498.8 343.6M495.3 354.9L498.8 351.4" data-feature="floor" />
 </g>
 <g data-plotter-role="primary" opacity="1" stroke-dasharray="none">
-<path d="M70.68 67.2L498.8 67.2L498.8 56.92L70.68 56.92Z" />
-<path d="M156.99 56.92L183.02 56.92L183.02 55.69L156.99 55.69Z" />
-<path d="M159.73 55.69L180.28 55.69L179.59 52.82L160.41 52.82Z" />
-<path d="M160.41 52.82L179.59 52.82L179.59 33.63L160.41 33.63Z" />
-<path d="M179.59 50.76L180.82 50.76L180.82 35.69L179.59 35.69Z" />
-<path d="M180.82 49.39L199.46 49.39L199.46 37.06L180.82 37.06Z" />
-<path d="M199.46 48.84L203.43 48.84L204.25 48.02L204.25 38.43L203.43 37.61L199.46 37.61Z" />
-<path d="M165.89 33.63L174.11 33.63L174.11 32.81L165.89 32.81Z" />
-<path d="M185.76 37.06L191.92 37.06L191.92 33.98L185.76 33.98Z" />
-<path d="M108.35 200.77L108.35 115.15" />
-<path d="M231.65 200.77L231.65 115.15" />
-<path d="M164.52 373.4L175.48 373.4L175.48 67.2L164.52 67.2Z" />
-<path d="M175.48 328.87L231.65 328.87L231.65 332.98L175.48 332.98Z" />
-<path d="M231.48 328.88L471.23 308.9L471.57 312.99L231.82 332.97Z" />
-<path d="M175.6 277.5L471.52 295.19L471.28 299.3L175.36 281.6Z" />
-<path d="M164.52 330.93L70.68 327.79" />
-<path d="M164.52 279.22L70.68 285.16" />
-<path d="M221.55 343.94L255.45 341.96L255.45 332.37L221.55 334.35Z" />
-<path d="M221.55 346.68L255.45 344.7" />
-<path d="M290.05 339.07L323.95 336.25L323.95 326.66L290.05 329.48Z" />
-<path d="M290.05 341.81L323.95 338.99" />
-<path d="M358.55 333.37L392.45 330.54L392.45 320.95L358.55 323.78Z" />
-<path d="M358.55 336.11L392.45 333.28" />
-<path d="M427.05 327.66L460.95 324.83L460.95 315.24L427.05 318.07Z" />
-<path d="M427.05 330.4L460.95 327.57" />
-<path d="M164.52 371.34L141.23 371.34L147.4 382.3L164.52 382.3Z" />
-<path d="M175.48 371.34L198.77 371.34L192.61 382.3L175.48 382.3Z" />
+<path d="M70.68 67.2L498.8 67.2L498.8 56.92L70.68 56.92Z" data-feature="bridge" data-part="bridge" />
+<path d="M156.99 56.92L183.02 56.92L183.02 55.69L156.99 55.69Z" data-feature="drive" data-part="drive" />
+<path d="M159.73 55.69L180.28 55.69L179.59 52.82L160.41 52.82Z" data-feature="drive" data-part="drive" />
+<path d="M160.41 52.82L179.59 52.82L179.59 33.63L160.41 33.63Z" data-feature="drive" data-part="drive" />
+<path d="M179.59 50.76L180.82 50.76L180.82 35.69L179.59 35.69Z" data-feature="motor" data-part="drive" />
+<path d="M180.82 49.39L199.46 49.39L199.46 37.06L180.82 37.06Z" data-feature="motor" data-part="drive" />
+<path d="M199.46 48.84L203.43 48.84L204.25 48.02L204.25 38.43L203.43 37.61L199.46 37.61Z" data-feature="motor" data-part="drive" />
+<path d="M165.89 33.63L174.11 33.63L174.11 32.81L165.89 32.81Z" data-feature="drive" data-part="drive" />
+<path d="M185.76 37.06L191.92 37.06L191.92 33.98L185.76 33.98Z" data-feature="motor" data-part="drive" />
+<path d="M108.35 200.77L108.35 115.15" data-feature="feedwell" data-part="feedwell" />
+<path d="M231.65 200.77L231.65 115.15" data-feature="feedwell" data-part="feedwell" />
+<path d="M164.52 373.4L175.48 373.4L175.48 67.2L164.52 67.2Z" data-feature="shaft" data-part="shaft" />
+<path d="M175.48 328.87L231.65 328.87L231.65 332.98L175.48 332.98Z" data-feature="arm" data-part="arm" />
+<path d="M231.48 328.88L471.23 308.9L471.57 312.99L231.82 332.97Z" data-feature="arm" data-part="arm" />
+<path d="M175.6 277.5L471.52 295.19L471.28 299.3L175.36 281.6Z" data-feature="arm" data-part="arm" />
+<path d="M164.52 330.93L70.68 327.79" data-feature="arm" data-part="arm" />
+<path d="M164.52 279.22L70.68 285.16" data-feature="arm" data-part="arm" />
+<path d="M221.55 343.94L255.45 341.96L255.45 332.37L221.55 334.35Z" data-feature="plough" data-part="plough" />
+<path d="M221.55 346.68L255.45 344.7" data-feature="squeegee" data-part="plough" />
+<path d="M290.05 339.07L323.95 336.25L323.95 326.66L290.05 329.48Z" data-feature="plough" data-part="plough" />
+<path d="M290.05 341.81L323.95 338.99" data-feature="squeegee" data-part="plough" />
+<path d="M358.55 333.37L392.45 330.54L392.45 320.95L358.55 323.78Z" data-feature="plough" data-part="plough" />
+<path d="M358.55 336.11L392.45 333.28" data-feature="squeegee" data-part="plough" />
+<path d="M427.05 327.66L460.95 324.83L460.95 315.24L427.05 318.07Z" data-feature="plough" data-part="plough" />
+<path d="M427.05 330.4L460.95 327.57" data-feature="squeegee" data-part="plough" />
+<path d="M164.52 371.34L141.23 371.34L147.4 382.3L164.52 382.3Z" data-feature="stirrer" data-part="stirrer" />
+<path d="M175.48 371.34L198.77 371.34L192.61 382.3L175.48 382.3Z" data-feature="stirrer" data-part="stirrer" />
 </g>
 <g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
-<path d="M70.68 378.19L70.68 220.64L65.88 217.44L75.47 214.25L70.68 211.05L70.68 53.5" />
-<path d="M70.68 125.42L478.25 125.42" />
-<path d="M70.68 57.88L498.8 57.88" />
-<path d="M70.68 66.24L498.8 66.24" />
-<path d="M181.37 48.29L199.04 48.29" />
-<path d="M181.37 47.2L199.04 47.2" />
-<path d="M181.37 46.1L199.04 46.1" />
-<path d="M181.37 45.01L199.04 45.01" />
-<path d="M181.37 43.91L199.04 43.91" />
-<path d="M181.37 42.81L199.04 42.81" />
-<path d="M181.37 41.72L199.04 41.72" />
-<path d="M181.37 40.62L199.04 40.62" />
-<path d="M181.37 39.53L199.04 39.53" />
-<path d="M181.37 38.43L199.04 38.43" />
-<path d="M181.37 37.33L199.04 37.33" />
-<path d="M200.96 48.29L200.96 38.16" />
-<path d="M201.92 48.29L201.92 38.16" />
-<path d="M202.88 48.29L202.88 38.16" />
-<path d="M160.41 51.17L179.59 51.17" />
-<path d="M160.41 35.28L179.59 35.28" />
-<path d="M157.74 55.69L158.97 55.69L158.97 54.73L157.74 54.73Z" />
-<path d="M181.03 55.69L182.26 55.69L182.26 54.73L181.03 54.73Z" />
-<path d="M108.35 115.15L108.35 67.2" />
-<path d="M231.65 115.15L231.65 67.2" />
-<path d="M230.42 328.87L230.42 284.96L232.88 284.96L232.88 328.87Z" />
-<path d="M231.65 282.91L300.15 325.22" />
-<path d="M298.92 323.16L298.92 289.06L301.38 289.06L301.38 323.16Z" />
-<path d="M300.15 287.01L368.65 319.51" />
-<path d="M367.42 317.45L367.42 293.16L369.88 293.16L369.88 317.45Z" />
-<path d="M368.65 291.1L437.15 313.8" />
-<path d="M435.92 311.75L435.92 297.25L438.38 297.25L438.38 311.75Z" />
-<path d="M437.15 295.2L471.4 310.95" />
-<path d="M470.17 308.89L470.17 299.3L472.63 299.3L472.63 308.89Z" />
-<path d="M175.48 279.55L231.65 330.93" />
-<path d="M175.48 217.57L368.65 291.1" />
+<path d="M70.68 378.19L70.68 220.64L65.88 217.44L75.47 214.25L70.68 211.05L70.68 53.5" data-feature="break" />
+<path d="M70.68 125.42L478.25 125.42" data-feature="water" />
+<path d="M70.68 57.88L498.8 57.88" data-feature="bridge" data-part="bridge" />
+<path d="M70.68 66.24L498.8 66.24" data-feature="bridge" data-part="bridge" />
+<path d="M181.37 48.29L199.04 48.29" data-feature="motor" data-part="drive" />
+<path d="M181.37 47.2L199.04 47.2" data-feature="motor" data-part="drive" />
+<path d="M181.37 46.1L199.04 46.1" data-feature="motor" data-part="drive" />
+<path d="M181.37 45.01L199.04 45.01" data-feature="motor" data-part="drive" />
+<path d="M181.37 43.91L199.04 43.91" data-feature="motor" data-part="drive" />
+<path d="M181.37 42.81L199.04 42.81" data-feature="motor" data-part="drive" />
+<path d="M181.37 41.72L199.04 41.72" data-feature="motor" data-part="drive" />
+<path d="M181.37 40.62L199.04 40.62" data-feature="motor" data-part="drive" />
+<path d="M181.37 39.53L199.04 39.53" data-feature="motor" data-part="drive" />
+<path d="M181.37 38.43L199.04 38.43" data-feature="motor" data-part="drive" />
+<path d="M181.37 37.33L199.04 37.33" data-feature="motor" data-part="drive" />
+<path d="M200.96 48.29L200.96 38.16" data-feature="motor" data-part="drive" />
+<path d="M201.92 48.29L201.92 38.16" data-feature="motor" data-part="drive" />
+<path d="M202.88 48.29L202.88 38.16" data-feature="motor" data-part="drive" />
+<path d="M160.41 51.17L179.59 51.17" data-feature="drive" data-part="drive" />
+<path d="M160.41 35.28L179.59 35.28" data-feature="drive" data-part="drive" />
+<path d="M157.74 55.69L158.97 55.69L158.97 54.73L157.74 54.73Z" data-feature="bolt" />
+<path d="M181.03 55.69L182.26 55.69L182.26 54.73L181.03 54.73Z" data-feature="bolt" />
+<path d="M108.35 115.15L108.35 67.2" data-feature="feedwell" data-part="feedwell" />
+<path d="M231.65 115.15L231.65 67.2" data-feature="feedwell" data-part="feedwell" />
+<path d="M230.42 328.87L230.42 284.96L232.88 284.96L232.88 328.87Z" data-feature="arm" data-part="arm" />
+<path d="M231.65 282.91L300.15 325.22" data-feature="arm" data-part="arm" />
+<path d="M298.92 323.16L298.92 289.06L301.38 289.06L301.38 323.16Z" data-feature="arm" data-part="arm" />
+<path d="M300.15 287.01L368.65 319.51" data-feature="arm" data-part="arm" />
+<path d="M367.42 317.45L367.42 293.16L369.88 293.16L369.88 317.45Z" data-feature="arm" data-part="arm" />
+<path d="M368.65 291.1L437.15 313.8" data-feature="arm" data-part="arm" />
+<path d="M435.92 311.75L435.92 297.25L438.38 297.25L438.38 311.75Z" data-feature="arm" data-part="arm" />
+<path d="M437.15 295.2L471.4 310.95" data-feature="arm" data-part="arm" />
+<path d="M470.17 308.89L470.17 299.3L472.63 299.3L472.63 308.89Z" data-feature="arm" data-part="arm" />
+<path d="M175.48 279.55L231.65 330.93" data-feature="arm" data-part="arm" />
+<path d="M175.48 217.57L368.65 291.1" data-feature="tie" data-part="tie" />
 </g>
 <g data-plotter-role="section" opacity="1" stroke-dasharray="none">
-<path d="M70.68 344.91L108.35 348.05L135.75 396L163.15 396" />
-<path d="M176.85 396L204.25 396L231.65 348.05L478.25 327.5L478.25 67.2L498.8 67.2L498.8 354.9L478.25 354.9L245.35 374.29L217.95 423.4L176.85 423.4L176.85 396" />
-<path d="M163.15 396L163.15 423.4L122.05 423.4L94.65 374.29L70.68 372.3" />
+<path d="M70.68 344.91L108.35 348.05L135.75 396L163.15 396" data-feature="floor" />
+<path d="M176.85 396L204.25 396L231.65 348.05L478.25 327.5L478.25 67.2L498.8 67.2L498.8 354.9L478.25 354.9L245.35 374.29L217.95 423.4L176.85 423.4L176.85 396" data-feature="floor" />
+<path d="M163.15 396L163.15 423.4L122.05 423.4L94.65 374.29L70.68 372.3" data-feature="floor" />
 </g>
 <g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
-<circle cx="24" cy="34" r="9" />
-<path d="M32.99 34.45L165.89 41.17" />
-<circle cx="24" cy="150" r="9" />
-<path d="M32.98 150.67L108.35 156.25" />
-<circle cx="24" cy="230" r="9" />
-<path d="M33 230.1L167.26 231.6" />
-<circle cx="24" cy="372" r="9" />
-<path d="M32.99 372.35L149.45 376.82" />
-<circle cx="536" cy="40" r="9" />
-<path d="M527.11 41.4L396.05 62.06" />
-<circle cx="536" cy="190" r="9" />
-<path d="M527.2 191.89L259.05 249.41" />
-<circle cx="536" cy="270" r="9" />
-<path d="M527.22 271.97L368.65 307.64" />
-<circle cx="536" cy="320" r="9" />
-<path d="M527.02 320.55L375.5 329.9" />
+<circle cx="24" cy="34" r="9" data-callout="1" data-part="drive" />
+<path d="M32.99 34.45L165.89 41.17" data-callout="1" data-part="drive" />
+<circle cx="24" cy="150" r="9" data-callout="3" data-part="feedwell" />
+<path d="M32.98 150.67L108.35 156.25" data-callout="3" data-part="feedwell" />
+<circle cx="24" cy="230" r="9" data-callout="4" data-part="shaft" />
+<path d="M33 230.1L167.26 231.6" data-callout="4" data-part="shaft" />
+<circle cx="24" cy="372" r="9" data-callout="8" data-part="stirrer" />
+<path d="M32.99 372.35L149.45 376.82" data-callout="8" data-part="stirrer" />
+<circle cx="536" cy="40" r="9" data-callout="2" data-part="bridge" />
+<path d="M527.11 41.4L396.05 62.06" data-callout="2" data-part="bridge" />
+<circle cx="536" cy="190" r="9" data-callout="5" data-part="tie" />
+<path d="M527.2 191.89L259.05 249.41" data-callout="5" data-part="tie" />
+<circle cx="536" cy="270" r="9" data-callout="6" data-part="arm" />
+<path d="M527.22 271.97L368.65 307.64" data-callout="6" data-part="arm" />
+<circle cx="536" cy="320" r="9" data-callout="7" data-part="plough" />
+<path d="M527.02 320.55L375.5 329.9" data-callout="7" data-part="plough" />
 </g>
 <g fill="currentColor">
-<circle cx="165.89" cy="41.17" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="108.35" cy="156.25" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="167.26" cy="231.6" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="149.45" cy="376.82" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="396.05" cy="62.06" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="259.05" cy="249.41" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="368.65" cy="307.64" r="1.6" fill="currentColor" stroke="none" />
-<circle cx="375.5" cy="329.9" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="165.89" cy="41.17" r="1.6" fill="currentColor" stroke="none" data-callout="1" data-part="drive" />
+<circle cx="108.35" cy="156.25" r="1.6" fill="currentColor" stroke="none" data-callout="3" data-part="feedwell" />
+<circle cx="167.26" cy="231.6" r="1.6" fill="currentColor" stroke="none" data-callout="4" data-part="shaft" />
+<circle cx="149.45" cy="376.82" r="1.6" fill="currentColor" stroke="none" data-callout="8" data-part="stirrer" />
+<circle cx="396.05" cy="62.06" r="1.6" fill="currentColor" stroke="none" data-callout="2" data-part="bridge" />
+<circle cx="259.05" cy="249.41" r="1.6" fill="currentColor" stroke="none" data-callout="5" data-part="tie" />
+<circle cx="368.65" cy="307.64" r="1.6" fill="currentColor" stroke="none" data-callout="6" data-part="arm" />
+<circle cx="375.5" cy="329.9" r="1.6" fill="currentColor" stroke="none" data-callout="7" data-part="plough" />
 </g>
 <g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
-<text x="24" y="37.6" text-anchor="middle">1</text>
-<text x="24" y="153.6" text-anchor="middle">3</text>
-<text x="24" y="233.6" text-anchor="middle">4</text>
-<text x="24" y="375.6" text-anchor="middle">8</text>
-<text x="536" y="43.6" text-anchor="middle">2</text>
-<text x="536" y="193.6" text-anchor="middle">5</text>
-<text x="536" y="273.6" text-anchor="middle">6</text>
-<text x="536" y="323.6" text-anchor="middle">7</text>
+<text x="24" y="37.6" text-anchor="middle" data-callout="1" data-part="drive">1</text>
+<text x="24" y="153.6" text-anchor="middle" data-callout="3" data-part="feedwell">3</text>
+<text x="24" y="233.6" text-anchor="middle" data-callout="4" data-part="shaft">4</text>
+<text x="24" y="375.6" text-anchor="middle" data-callout="8" data-part="stirrer">8</text>
+<text x="536" y="43.6" text-anchor="middle" data-callout="2" data-part="bridge">2</text>
+<text x="536" y="193.6" text-anchor="middle" data-callout="5" data-part="tie">5</text>
+<text x="536" y="273.6" text-anchor="middle" data-callout="6" data-part="arm">6</text>
+<text x="536" y="323.6" text-anchor="middle" data-callout="7" data-part="plough">7</text>
 </g>
 </svg>
