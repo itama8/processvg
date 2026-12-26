@@ -44,6 +44,8 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
   const groups = Object.fromEntries(ROLE_ORDER.map((role) => [role, []]));
   const defs = [], tints = [], dots = [], names = [], values = [], identities = [];
   for (const sh of shapes) {
+    // The number of the part that a shape belongs to, for a page that lets a reader pick one.
+    const part = sh.part ? ` data-part="${esc(sh.part)}"` : "";
     if (sh.identityInk || sh.annotationInk) {
       const label = esc(sh.identityInk ?? sh.annotationInk);
       const description = sh.identityTitle ? ` aria-description="${esc(sh.identityTitle)}"` : "";
@@ -65,7 +67,7 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
       const font = sh.fontFamily ? ` font-family="${esc(sh.fontFamily)}"` : "";
       const baseline = sh.verticalCenter ? ' dominant-baseline="central"' : "";
       const shift = ["dx", "dy"].map((axis) => sh[axis] ? ` ${axis}="${fmt(sh[axis])}"` : "").join("");
-      (sh.value ? values : names).push(`<text x="${fmt(sh.t[0])}" y="${fmt(sh.t[1])}" text-anchor="${esc(sh.align ?? "middle")}"${font}${baseline}${shift}>${esc(sh.t[2])}</text>`);
+      (sh.value ? values : names).push(`<text${part} x="${fmt(sh.t[0])}" y="${fmt(sh.t[1])}" text-anchor="${esc(sh.align ?? "middle")}"${font}${baseline}${shift}>${esc(sh.t[2])}</text>`);
       continue;
     }
     if (sh.fill === "tint") {
@@ -95,8 +97,8 @@ export function render(shapes, { profile = "screen", idPrefix } = {}) {
     const role = sh.role ?? "primary";
     if (!ROLES.includes(role)) throw new RangeError(`Unknown drawing role: ${role}`);
     const stroke = role === "dot" ? ' stroke="none"' : nonScaling;
-    const el = sh.d ? `<path d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke} />`
-      : `<circle cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke} />`;
+    const el = sh.d ? `<path${part} d="${esc(sh.d)}"${fill}${dash}${cap}${mask}${transform}${stroke} />`
+      : `<circle${part} cx="${circleNumber(sh.c[0])}" cy="${circleNumber(sh.c[1])}" r="${circleNumber(sh.c[2])}"${fill}${stroke} />`;
     (role === "dot" ? dots : groups[role]).push(el);
   }
   const out = defs.length ? [`<defs>${defs.join("")}</defs>`] : [];

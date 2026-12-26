@@ -2,7 +2,7 @@
 
 A library of ready-to-use SVGs for process engineering, and a JavaScript API to compose P&IDs, equipment drawings and treatment-structure sections.
 
-**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, and copy or download the SVG, PNG or code.
+**[Open the interactive gallery](https://itama8.github.io/processvg/)** to search every symbol, machine and structure, resize a tank, drag its section line by its letters, change a machine or pick out one of its parts, take a pump apart, share what you made as a link, and copy or download the SVG, PNG or code.
 
 Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) ([source](https://github.com/pasqualevitiello/plotter)), vendored in [`vendor/plotter/`](vendor/plotter/).
 
@@ -158,6 +158,17 @@ const { svg } = drawings[0];
   <source media="(prefers-color-scheme: light)" srcset="docs/images/section-line-light.gif">
   <img alt="A section line moving across a round clarifier, with the section it cuts changing beside it" src="docs/images/section-line-light.gif" width="1000">
 </picture>
+
+Machines change with `settings`, and `EQUIPMENT_SETTINGS` lists what each one takes and its range:
+
+```js
+import { assetDrawings, EQUIPMENT_SETTINGS } from "processvg";
+
+const drawings = assetDrawings("filter-press", { settings: { plates: 30, open: 400 } });
+console.log(EQUIPMENT_SETTINGS["filter-press"]); // chamber, plates, open
+```
+
+`{ settings: { apart: 100 } }` draws the submersible pump or the disc diffuser in parts. `{ parts: true }` marks every shape with `data-part`, the number of its part, for a page that lets a reader pick one.
 
 Pass `{ profile: "print" }` to `svgDoc` or `assetDrawings` for black ink on white paper, or `{ profile: "inline" }` for hosts that do not allow `<style>` elements.
 

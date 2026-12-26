@@ -30,9 +30,9 @@ function spread(wanted, gap, low, high) {
  * `placements`: `{ view, scale, at }`, where `at` is where the view's origin goes.
  * Everything else names its placement with `on` (the first by default) and is in that view's own coordinates:
  * `callouts` `{ number, at, side }`, `dimensions` `{ axis, from, to, position, text }` with `position` on the canvas,
- * `arrows` `{ from, to }` and `labels` `{ at, text }`.
+ * `arrows` `{ from, to }` and `labels` `{ at, text }`. `numbers` gives the part number of each primitive ID, to mark the shapes with.
  */
-export function figureShapes({ placements, callouts = [], columns = {}, dimensions = [], arrows = [], labels = [], marks = [] }) {
+export function figureShapes({ placements, callouts = [], columns = {}, dimensions = [], arrows = [], labels = [], marks = [], numbers = {} }) {
   const shapes = [];
   const onto = (index = 0) => {
     const { scale, at: [ox, oy] } = placements[index];
@@ -41,12 +41,12 @@ export function figureShapes({ placements, callouts = [], columns = {}, dimensio
   for (const [index, { view, scale }] of placements.entries()) {
     const to = onto(index);
     for (const ring of view.fluid ?? []) shapes.push({ d: draw(ring.map(to), true), fill: "tint" });
-    for (const { rings, lean = 1, pitch = 1 } of view.materials ?? []) {
+    for (const { id, rings, lean = 1, pitch = 1 } of view.materials ?? []) {
       const lines = hatchRings(rings.map((ring) => ring.map(to)), HATCH * pitch, -lean);
-      if (lines.length) shapes.push({ d: lines.map((ends) => draw(ends)).join(""), role: "hatch" });
+      if (lines.length) shapes.push({ d: lines.map((ends) => draw(ends)).join(""), role: "hatch", part: numbers[id] });
     }
-    for (const { type, role, points, closed, centre, radius } of view.primitives) {
-      shapes.push(type === "circle" ? { c: [...to(centre), radius * scale], role } : { d: draw(points.map(to), closed), role });
+    for (const { id, type, role, points, closed, centre, radius } of view.primitives) {
+      shapes.push(type === "circle" ? { c: [...to(centre), radius * scale], role, part: numbers[id] } : { d: draw(points.map(to), closed), role, part: numbers[id] });
     }
   }
   for (const { on, from, to } of arrows) {
@@ -72,10 +72,11 @@ export function figureShapes({ placements, callouts = [], columns = {}, dimensio
     const places = spread(row.map(({ point, want }) => want ?? point[along]), 2 * BALLOON + 6, 20, (upright ? HEIGHT : WIDTH) - 20);
     const line = columns[side] ?? { left: 24, right: WIDTH - 24, top: 24, bottom: HEIGHT - 24 }[side];
     for (const [i, { number, point }] of row.entries()) {
+      const part = Object.keys(numbers).length ? number : undefined;
       const centre = upright ? [line, places[i]] : [places[i], line];
       const far = Math.hypot(point[0] - centre[0], point[1] - centre[1]), edge = centre.map((c, k) => c + (point[k] - c) * BALLOON / far);
-      shapes.push({ c: [...centre, BALLOON], role: "leader" }, { d: draw([edge, point]), role: "leader" }, { c: [...point, 1.6], role: "dot", fill: "solid" });
-      shapes.push({ t: [centre[0], centre[1] + 3.6, String(number)] });
+      shapes.push({ c: [...centre, BALLOON], role: "leader", part }, { d: draw([edge, point]), role: "leader", part }, { c: [...point, 1.6], role: "dot", fill: "solid", part });
+      shapes.push({ t: [centre[0], centre[1] + 3.6, String(number)], part });
     }
   }
   for (const { on, at, text, align = "middle", value = true } of labels) shapes.push({ t: [...onto(on)(at), text], align, value });

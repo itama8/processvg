@@ -1,66 +1,66 @@
 // Spec sheets: one asset by itself, as aligned views with numbered parts, a few sizes and where each fact comes from.
 // The asset is a piece of equipment, or a structure with or without the equipment in it.
-import { EQUIPMENT, EQUIPMENT_SHEETS, EQUIPMENT_SIZES, equipmentView } from "./equipment.mjs";
+import { EQUIPMENT, EQUIPMENT_SHEETS, EQUIPMENT_VIEWS, diffuserApart, partNumbers, pumpApart, withSettings } from "./equipment.mjs";
 import { figureSvg } from "./figure.mjs";
 import { esc } from "./render.mjs";
 import { wallsAt } from "./structure-construction.mjs";
 import { projectStructure } from "./structure-projections.mjs";
 
-const pump = EQUIPMENT_SIZES["pump-submersible"], disc = EQUIPMENT_SIZES["diffuser-disc"];
-
 /** How each piece of equipment is laid out. A callout is `[side, point, where on that side]` for each part, in the order of the parts. */
 const LAYOUTS = {
-  "pump-submersible": {
-    section: { scale: 0.42, at: [183, 410], callouts: [["left", [-55, 843]], ["left", [-121, 804]], ["left", [-54, 738]], ["left", [-177, 640]], ["left", [-140, 560]],
-      ["left", [-34, 375]], ["left", [-105, 273]], ["left", [-196, 190]], ["right", [410, 760]], ["right", [350, 389], 218], ["right", [339, 313]], ["right", [606, 292]]],
-      arrows: [{ from: [0, 25], to: [0, 105] }, { from: [540, 480], to: [540, 620] }] },
+  "pump-submersible": (pump, up = pump.lift, smaller = 940 / (940 + up), moved = ([x, z], id, top) => { const [dx, dz] = pumpApart(id, -1, top); return [x + dx, z + dz]; }) => ({
+    section: { scale: 0.42 * 940 / (940 + up + 358 * pump.apart), at: [183, 410], callouts: [["left", moved([-55, 843], "handle")], ["left", moved([-121, 804], "gland")], ["left", moved([-54, 738], "bearing")], ["left", moved([-177, 640], "motor")], ["left", moved([-140, 560], "stator")],
+      ["left", moved([-34, 375], "seal")], ["left", moved([-105, 273], "impeller")], ["left", moved([-196, 190], "casing")], ["right", moved([410, 760], "rail")], ["right", moved([350, 389], "claw"), up || pump.apart ? undefined : 218], ["right", moved([339, 313], "ring")], ["right", moved([606, 292], "foot")]],
+      arrows: up || pump.apart ? [] : [{ from: [0, 25], to: [0, 105] }, { from: [540, 480], to: [540, 620] }] },
     outside: {
       title: "Outside, from beside and from above",
-      placements: [["elevation", 0.27, [215, 270]], ["plan", 0.27, [215, 356]]],
-      axes: [[0, [0, -30], [0, 905]], [0, [pump.riser, -30], [pump.riser, 905]], [1, [-275, 0], [715, 0]], [1, [0, -275], [0, 240]], [1, [pump.riser, -175], [pump.riser, 175]]],
+      placements: [["elevation", 0.27 * smaller, [215, 270]], ["plan", 0.27, [215, 356]]],
+      axes: [[0, [0, -30], [0, 905 + up]], [0, [pump.riser, -30], [pump.riser, 905 + up]], [1, [-275, 0], [715, 0]], [1, [0, -275], [0, 240]], [1, [pump.riser, -175], [pump.riser, 175]]],
       dimensions: [
-        { axis: "y", from: [-300, 0], to: [-62, pump.top], position: 100, text: "850" },
-        { axis: "y", from: [-300, 0], to: [-128, pump.clearance], position: 128, text: "120" },
+        { axis: "y", from: [-300, 0], to: [-62, pump.top + up], position: 100, text: String(pump.top + up) },
+        { axis: "y", from: [-300, 0], to: [-128, pump.clearance + up], position: 128, text: String(pump.clearance + up) },
         { on: 1, axis: "y", from: [0, -205], to: [0, 205], position: 128, text: "⌀ 410" },
         { on: 1, axis: "x", from: [0, -241], to: [pump.riser, -125], position: 434, text: "540" },
         { on: 1, axis: "y", from: [pump.riser, -75], to: [pump.riser, 75], position: 424, text: "150 bore", after: true },
       ],
     },
-  },
-  "diffuser-disc": {
-    section: { scale: 1.5, at: [280, 282], callouts: [["left", [-96, 122]], ["left", [-136, 99]], ["left", [-10, 78]], ["left", [-46, 35]], ["left", [-68, 2]],
-      ["right", [17, 116.5]], ["right", [84, 104]], ["right", [52, -5]], ["right", [6, -72]]],
-      arrows: [{ from: [0, -20], to: [0, 40] }] },
+  }),
+  // The view from beside gets smaller as it gets longer or stands higher, so that it stays clear of the one below it.
+  "diffuser-disc": (disc, scale = Math.min(0.42, 348.6 / (disc.pitch + 230), 195 / (disc.aboveFloor + 70)), moved = ([x, z], id) => [x, z + diffuserApart(id)]) => ({
+    section: { scale: 1.5 - 0.6 * disc.apart, at: [280, 282 - 44 * disc.apart], callouts: [["left", moved([-96, 106 + 16 * disc.air], "membrane")], ["left", moved([-136, 99], "clamp")], ["left", moved([-10, 78], "thread")], ["left", moved([-46, 35], "saddle")], ["left", moved([-68, 2], "wedge")],
+      ["right", moved([17, 110.5 + 6 * disc.air], "limiter")], ["right", moved([84, 104], "disc")], ["right", moved([52, -5], "pipe")], ["right", moved([6, -72], "stand")]],
+      arrows: disc.apart ? [] : [{ from: [0, -20], to: [0, 40] }] },
     outside: {
       title: "Along the pipe, from beside and from above",
-      placements: [["elevation", 0.42, [154, 100]], ["plan", 0.42, [154, 305]]],
-      axes: [[0, [0, -75], [0, 150]], [0, [disc.pitch, -75], [disc.pitch, 150]], [1, [-230, 0], [830, 0]], [1, [0, -160], [0, 160]], [1, [disc.pitch, -160], [disc.pitch, 160]]],
+      placements: [["elevation", scale, [154, 100]], ["plan", scale, [154, 305]]],
+      axes: [[0, [0, -75], [0, 150]], [0, [disc.pitch, -75], [disc.pitch, 150]], [1, [-230, 0], [disc.pitch + 230, 0]], [1, [0, -160], [0, 160]], [1, [disc.pitch, -160], [disc.pitch, 160]]],
       dimensions: [
-        { axis: "y", from: [-230, disc.top + 2 - disc.aboveFloor], to: [-90, disc.top + 2.4], position: 44, text: "300" },
-        { axis: "y", from: [830, -disc.pipe], to: [830, disc.pipe], position: 516, text: "110", after: true },
+        { axis: "y", from: [-230, disc.top + 2 - disc.aboveFloor], to: [-90, disc.top + 2.4], position: 44, text: String(disc.aboveFloor) },
+        { axis: "y", from: [disc.pitch + 230, -disc.pipe], to: [disc.pitch + 230, disc.pipe], position: 516, text: "110", after: true },
         { axis: "x", from: [-138, 104], to: [138, 104], position: 36, text: "⌀ 276" },
-        { on: 1, axis: "x", from: [0, -138], to: [disc.pitch, -138], position: 392, text: "600" },
+        { on: 1, axis: "x", from: [0, -138], to: [disc.pitch, -138], position: 392, text: String(disc.pitch) },
       ],
     },
-  },
+  }),
 };
 const SIZES = {
-  "pump-submersible": [["Height", "850 mm"], ["Clear of the floor", "120 mm"], ["Motor flange", "⌀ 410 mm"], ["Shaft to riser", "540 mm"], ["Outlet bore", "150 mm"]],
-  "diffuser-disc": [["Across", "⌀ 276 mm"], ["Air pipe", "⌀ 110 mm"], ["Disc to disc", "600 mm"], ["Membrane above the floor", "300 mm", "SEW-2013-A:5.8.1.7.5.4 gives 0.3 to 0.6 m"]],
+  "pump-submersible": ({ lift, clearance }) => [["Height", "850 mm"], ["Clear of the floor", `${clearance + lift} mm`], ["Motor flange", "⌀ 410 mm"], ["Shaft to riser", "540 mm"], ["Outlet bore", "150 mm"]],
+  "diffuser-disc": ({ pitch, aboveFloor }) => [["Across", "⌀ 276 mm"], ["Air pipe", "⌀ 110 mm"], ["Disc to disc", `${pitch} mm`], ["Membrane above the floor", `${aboveFloor} mm`, "SEW-2013-A:5.8.1.7.5.4 gives 0.3 to 0.6 m"]],
 };
 
-function equipmentSheet(id) {
-  const { name, summary, parts, notes } = EQUIPMENT[id];
-  const { section, outside } = LAYOUTS[id] ?? EQUIPMENT_SHEETS[id].layout;
-  const placed = ({ placements }) => placements.map(([view, scale, at]) => ({ view: equipmentView(id, view), scale, at }));
+const equipmentSheet = (id, settings) => withSettings(id, settings, ({ sizes, known: said, notes }) => {
+  const { name, summary, parts } = EQUIPMENT[id];
+  const { section, outside } = LAYOUTS[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].layout();
+  const drawn = (view) => EQUIPMENT_VIEWS[id][view]();
+  const placed = ({ placements }) => placements.map(([view, scale, at]) => ({ view: drawn(view), scale, at }));
   const axis = ([on, from, to]) => {
     const { 1: scale, 2: [x, y] } = outside.placements[on];
     const [a, b] = [from, to].map(([u, v]) => `${x + u * scale} ${y - v * scale}`);
     return { d: `M${a}L${b}`, role: "centerline" };
   };
   return {
-    id, name, summary, notes, sizes: SIZES[id] ?? EQUIPMENT_SHEETS[id].table,
-    parts: parts.map(([, part, known, source], i) => ({ number: i + 1, name: part, known, source })),
+    id, name, summary, notes, sizes: SIZES[id]?.(sizes) ?? EQUIPMENT_SHEETS[id].table(),
+    parts: parts.map(([one, part, known, source], i) => ({ number: i + 1, name: part, known: said[one] ?? known, source })),
     figures: [
       { id: `${id}-section`, title: "Section, with its parts", description: `${name} cut through its middle. ${notes.join(" ")}`,
         placements: placed(section.placements ? section : { placements: [["section", section.scale, section.at]] }), arrows: section.arrows, columns: section.columns,
@@ -69,7 +69,7 @@ function equipmentSheet(id) {
         placements: placed(outside), marks: outside.axes.map(axis), dimensions: outside.dimensions, arrows: outside.arrows, labels: outside.labels },
     ],
   };
-}
+});
 
 /** A view of a structure as a figure takes it: metres, with the water as its fluid and its levels drawn. */
 export function structureView(model, options = {}) {
@@ -302,22 +302,27 @@ function crossSection(model, title, equipment) {
     }) };
 }
 
-/** What a sheet holds: its parts, sizes, notes and figures, before they are drawn. The asset is an equipment ID or a structure's model. */
-export function assetSheet(asset, options) {
-  if (typeof asset !== "string") return structureSheet(asset, options);
-  if (!Object.hasOwn(EQUIPMENT, asset)) throw new RangeError(`Unknown equipment ${asset}`);
-  return equipmentSheet(asset);
+/**
+ * What a sheet holds: its parts, sizes, notes and figures, before they are drawn. The asset is an equipment ID or a structure's model.
+ * `settings` changes a piece of equipment: `{ diameter: 2800, sand: 700 }`. `EQUIPMENT_SETTINGS` lists what each one takes.
+ */
+export function assetSheet(asset, { settings, ...options } = {}) {
+  if (typeof asset === "string") return equipmentSheet(asset, settings);
+  if (settings) throw new TypeError("Only equipment takes settings. Give a structure its sizes when its model is made");
+  return structureSheet(asset, options);
 }
 
 /**
  * The asset by itself as SVG drawings, one for each figure of its sheet. `annotated: false` leaves the drawing alone.
  * `cutMarks: false` leaves out only the section lines, their arrows and letters, for a page that draws its own to be dragged.
+ * `parts: true` marks the shapes of a piece of equipment with `data-part`, the number of their part, so that a page can pick one out.
  */
-export function assetDrawings(asset, { annotated = true, cutMarks = true, equipment, ...options } = {}) {
-  return assetSheet(asset, { equipment }).figures.map((figure) => {
+export function assetDrawings(asset, { parts = false, annotated = true, cutMarks = true, equipment, settings, ...options } = {}) {
+  return assetSheet(asset, { equipment, settings }).figures.map((figure) => {
     const { id, title, description, placements } = figure;
+    const numbers = parts && typeof asset === "string" ? partNumbers(asset) : undefined;
     if (!cutMarks) for (const key of ["marks", "arrows", "labels"]) if (figure[key]) figure[key] = figure[key].filter(({ cut }) => !cut);
-    return { id, title, svg: figureSvg(annotated ? figure : { id, title, description, placements }, options) };
+    return { id, title, svg: figureSvg(annotated ? { ...figure, numbers } : { id, title, description, placements, numbers }, options) };
   });
 }
 
@@ -336,8 +341,8 @@ ul{margin:0;padding-left:18px;color:var(--quiet)}li{margin:3px 0}cite{font-style
 @media print{@page{size:A4 landscape;margin:10mm}:root{--paper:#fff;--ink:#000;--quiet:#444;--rule:#bbb;--fluid:#dbe8f4}body{font-size:9.5px;print-color-adjust:exact}main{padding:0;max-width:none}h1{font-size:18px}.sheet{margin-top:10px;gap:0 24px;grid-template-columns:1fr 1fr 190px}.figures{grid-column:1/3;display:grid;grid-template-columns:1fr 1fr;gap:16px}td{padding:3px 0}cite{font-size:8px}figure,section{margin-bottom:12px;break-inside:avoid}}`;
 
 /** The whole sheet as one HTML page. `font` is a URL or data URI for Cal Sans. */
-export function assetSheetHtml(asset, { equipment, font, theme = "auto" } = {}) {
-  const { name, summary, parts, sizes, notes, figures } = assetSheet(asset, { equipment });
+export function assetSheetHtml(asset, { equipment, settings, font, theme = "auto" } = {}) {
+  const { name, summary, parts, sizes, notes, figures } = assetSheet(asset, { equipment, settings });
   const face = font ? `@font-face{font-family:"Cal Sans";src:url("${esc(font)}") format("woff2");font-weight:300 700}` : "";
   const cite = (source) => source ? `<cite>${esc(source)}</cite>` : "";
   return `<!doctype html>

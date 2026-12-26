@@ -51,6 +51,7 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .cards .art { height: 190px; margin-bottom: 10px; }
 .cards.small .art { height: 74px; }
 .none { padding: 48px 0; }
+.about { margin: 0; max-width: 60ch; }
 
 .back { display: inline-block; margin: 24px 0 16px; }
 .detail { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 24px 56px; align-items: start; }
@@ -68,6 +69,16 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .bench h1 { font-size: 24px; max-width: none; }
 .bench > header p { margin: 0; }
 .bench > header .row { margin-left: auto; gap: 4px 20px; }
+/* A picked part stands out by its weight, and what is round it goes back. */
+.pick { flex-basis: 100%; display: flex; align-items: center; gap: 4px 16px; min-height: 34px; }
+.pick select { font: inherit; color: inherit; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; height: 34px; padding: 0 8px; }
+.pick p { flex: 1; min-width: 0; }
+.pick [hidden] { display: none; }
+.machine [data-part] { pointer-events: all; cursor: pointer; }
+.machine svg:not([data-picked=""]) :is(path, circle, text):not(.on) { opacity: .3; }
+.machine svg[data-picked=alone] :is(path, circle, text):not(.on) { opacity: 0; }
+.machine svg .on { stroke-width: 2; }
+.machine svg text.on { stroke-width: 0; }
 .bench .figure { margin: 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
 .bench .figure figcaption { flex-flow: row nowrap; }
 .bench .figure h2 { font-size: 15px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -95,26 +106,39 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 @media (min-width: 961px) {
   .bench { height: calc(100dvh - 108px); min-height: 500px; grid-template: "head head head head" auto "width plan section depth" minmax(0, 1fr) "width plan across depth" minmax(0, 1fr) ". length problem ." auto / 52px minmax(0, 1fr) minmax(0, 1fr) 52px; }
   .bench.round { grid-template: "head head head" auto "plan section depth" minmax(0, 1fr) "length problem ." auto / minmax(0, 1fr) minmax(0, 1fr) 52px; }
+  .bench.machine { grid-template: "head head head head" auto "left section outside right" minmax(0, 1fr) ". under-section under-outside ." auto / auto minmax(0, 1fr) minmax(0, 1fr) auto; }
   .bench > header { grid-area: head; }
+  /* The gaps belong to the parts, because a machine may have no slider at one side. */
+  .bench.machine { column-gap: 0; }
+  .outside { grid-area: outside; }
+  .bench .outside, .slot:is(.outside-x, .outside-y) { margin-left: 20px; }
+  .slot { min-width: 0; min-height: 0; display: grid; }
+  .pick p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .section-y { grid-area: left; width: 72px; margin-right: 16px; } .outside-y { grid-area: right; width: 72px; }
+  .section-x { grid-area: under-section; } .outside-x { grid-area: under-outside; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 24px; }
+  .slot .upright span { text-align: center; line-height: 1.25; }
   .plan { grid-area: plan; } .section { grid-area: section; } .across { grid-area: across; }
   .bench .art > .ink { position: absolute; inset: 0; }
   .bench .art svg { height: 100%; }
   .sizes { display: contents; }
   .sizes .problem { grid-area: problem; margin: 0; align-self: center; }
-  .slider.lengthM { grid-area: length; grid-template-columns: auto 1fr auto; align-items: center; }
-  .slider.lengthM input { grid-column: auto; }
-  .slider:is(.widthM, .depthM) { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 0; }
+  .slider.lengthM { grid-area: length; }
+  .sizes .slider:not(.upright) { grid-template-columns: auto 1fr auto; align-items: center; }
+  .sizes .slider:not(.upright) input { grid-column: auto; min-width: 0; }
+  .slider.upright { display: flex; flex-direction: column; align-items: center; gap: 6px; min-height: 0; padding: 0; }
   .slider.widthM { grid-area: width; } .slider.depthM { grid-area: depth; }
-  .slider:is(.widthM, .depthM) input { flex: 1; min-height: 0; width: 24px; height: auto; writing-mode: vertical-lr; direction: rtl; }
+  .slider.upright input { flex: 1; min-height: 0; width: 24px; height: auto; writing-mode: vertical-lr; direction: rtl; }
 }
 /* On a narrow screen the views are stacked, and the sizes stay at the foot of the screen under whichever is in sight. */
 @media (max-width: 960px) {
   .bench > header .row { margin-left: 0; gap: 4px 14px; }
+  .pick { flex-wrap: wrap; }
+  .pick p { flex-basis: 100%; min-height: 3em; }
   .cut { width: 20px; height: 20px; margin: -10px; font-size: 12px; line-height: 20px; }
   .cut::before { inset: -12px; clip-path: polygon(calc(50% - 6px) 14px, 50% 7px, calc(50% + 6px) 14px); }
   .bench .art svg { height: auto; max-height: 60vh; }
   .sizes { position: sticky; bottom: 0; z-index: 1; margin: 0 -16px; padding: 6px 16px max(6px, env(safe-area-inset-bottom)); background: var(--paper); border-top: 1px solid var(--rule); }
-  .sizes .slider { grid-template-columns: 70px 1fr 52px; align-items: center; padding: 0; }
+  .sizes .slider { grid-template-columns: 84px 1fr 64px; align-items: center; padding: 0; }
   .sizes .slider input { grid-column: auto; height: 34px; }
   .sizes output { text-align: right; }
 }

@@ -1,5 +1,5 @@
 // The gallery: everything in the library, drawn in the browser by the library itself. No build and no dependencies.
-import { CONSTRUCTION_DEFAULTS, EQUIPMENT, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, renderScene, symbolOptions, symbolSvg } from "../src/index.mjs";
+import { CONSTRUCTION_DEFAULTS, EQUIPMENT, EQUIPMENT_SETTINGS, STRUCTURE_RECORDS, SYMBOLS, assetDrawings, assetSheet, createStructureModel, esc, moveCut, renderScene, symbolOptions, symbolSvg } from "../src/index.mjs";
 
 const $ = (selector, root = document) => root.querySelector(selector);
 const main = $("#main"), search = $("#search"), REPO = "https://github.com/itama8/processvg/blob/main/";
@@ -50,7 +50,7 @@ const items = [
   ...SYMBOLS.map(({ id, name, cat }) => ({ group: "Symbols", sub: cat, id: `symbols/${id}`, name, words: cat, draw: () => here(symbolSvg(id).svg) })),
 ];
 const GROUPS = {
-  Structures: "Tanks as they are built. Resize one and move its section line.", Machines: "Cut open, with their parts numbered.", Symbols: "For P&IDs and flow diagrams. Each is a small SVG.",
+  Structures: "Tanks as they are built. Resize one and move its section line.", Machines: "Cut open, with their parts numbered. Change one and it is drawn again.", Symbols: "For P&IDs and flow diagrams. Each is a small SVG.",
   Drawings: "Composed from the library.",
 };
 const drawn = new Map();
@@ -150,6 +150,30 @@ const cite = (source) => source ? `<small>${esc(source)}</small>` : "";
 const partList = (parts) => `<ol class="parts">${parts.map(({ number, name, known, source }) => `<li><span class="n">${number}</span><span>${esc(name)}<small>${esc(known)}</small>${cite(source)}</span></li>`).join("")}</ol>`;
 const page = (name, about, figures, side, below = "") => { main.innerHTML = `<a class="back" href="#/">All drawings</a><div class="detail"><div><h1>${esc(name)}</h1><p>${esc(about)}</p>${figures}</div><aside>${side}</aside>${below && `<div class="below">${below}</div>`}</div>`; };
 
+/** A slider with its name and its value. An upright one stands beside a drawing where there is room for that. */
+const slider = ({ key, text, min, max, step, upright }) => `<label class="slider ${key}${upright ? " upright" : ""}"><span>${text}</span><input type="range" data-slide="${key}" min="${min}" max="${max}" step="${step}"><output data-out="${key}"></output></label>`;
+/** Crops each view to what is in it, and to `more` points round it. A crop only grows, so a drawing does not jump about while it is changed. */
+function framer() {
+  const frames = {};
+  return (view, svg, more = []) => {
+    const { x, y, width, height } = svg.getBBox(), old = frames[view] ?? [Infinity, Infinity, -Infinity, -Infinity], all = [[x, y], [x + width, y + height], ...more];
+    const [x1, y1, x2, y2] = frames[view] = [0, 1].map((k) => Math.min(old[k], ...all.map((at) => at[k] - 6))).concat([0, 1].map((k) => Math.max(old[k + 2], ...all.map((at) => at[k] + 6))));
+    svg.setAttribute("viewBox", [x1, y1, x2 - x1, y2 - y1].map((v) => v.toFixed(2)).join(" "));
+  };
+}
+
+/** Keeps what was changed in the address, so that the page can be sent to someone or come back to. */
+const asked = () => new URLSearchParams(location.hash.split("?")[1] ?? "");
+let later;
+function remember(changed) {
+  clearTimeout(later);
+  const path = location.hash.split("?")[0], query = new URLSearchParams(changed).toString();
+  later = setTimeout(() => { if (location.hash.split("?")[0] === path) history.replaceState(null, "", path + (query && `?${query}`)); }, 250);
+  return location.href.split("#")[0] + path + (query && `?${query}`);
+}
+/** A number from the address, on the slider's own steps and between its ends, or nothing. */
+const between = (text, min, max, step) => text === null || text === "" || !Number.isFinite(Number(text)) ? undefined : Math.min(max, Math.max(min, Number((min + Math.round((Number(text) - min) / step) * step).toFixed(4))));
+
 // ---- One symbol
 
 function symbolPage(id) {
@@ -192,23 +216,82 @@ const { shapes } = placed;${ports.map(({ name }) => `\nplaced.port("${name}");`)
 // ---- One machine
 
 function machinePage(id) {
-  const { name, summary, parts, sizes, notes, figures } = assetSheet(id);
-  let annotated = true;
-  page(name, summary, figures.map((one) => figure(one.id, one.title)).join(""), `<section><h2>Show</h2><label class="check"><input type="checkbox" id="notes" checked>Numbers and sizes</label></section>
-    ${codeBlock}`, `<section><h2>Parts</h2>${partList(parts)}</section><section><h2>Sizes</h2><dl class="facts">${sizes.map(([what, size]) => `<dt>${esc(what)}</dt><dd>${esc(size)}</dd>`).join("")}</dl></section><section><h2>Notes</h2><p class="quiet">${notes.map(esc).join(" ")} Sizes are assumed where no source is given.</p></section>`);
-  const update = () => {
-    for (const { id: one, svg } of assetDrawings(id, { annotated })) {
-      $(".art", $(`[data-figure="${one}"]`)).innerHTML = fitted(here(svg));
-      tools(one, one, (options) => assetDrawings(id, { annotated, ...options }).find((drawing) => drawing.id === one).svg);
+  const { name, summary, figures: own } = assetSheet(id), given = {}, view = (figure) => figure.split("-").at(-1);
+  let annotated = true, waiting = false, picked = 0, link;
+  const original = Object.fromEntries(EQUIPMENT_SETTINGS[id].map(({ key, value }) => [key, value]));
+  const wanted = asked();
+  for (const { key, min, max, step } of EQUIPMENT_SETTINGS[id]) { const value = between(wanted.get(key), min, max, step); if (value !== undefined) given[key] = value; }
+  const settings = () => Object.fromEntries(Object.entries(given).filter(([key, value]) => value !== original[key]));
+  const shown = (key, value) => { const { unit } = EQUIPMENT_SETTINGS[id].find((one) => one.key === key); return `${value}${unit === "%" ? "%" : unit && ` ${unit}`}`; };
+  // Each setting is at the edge of the drawing that it changes most.
+  const slot = (on, along) => { const all = EQUIPMENT_SETTINGS[id].filter((one) => one.on === on && one.along === along); return all.length ? `<div class="slot ${on}-${along}">${all.map((one) => slider({ ...one, text: one.name, upright: along === "y" })).join("")}</div>` : ""; };
+  main.innerHTML = `<div class="bench machine"><header><a href="#/">All drawings</a><h1>${esc(name)}</h1>
+      <div class="row"><label class="check"><input type="checkbox" id="notes" checked>Numbers and sizes</label><button type="button" id="link">Copy link</button><button type="button" id="reset">Start again</button></div>
+      <div class="pick"><select id="part" aria-label="Part"><option value="0">All parts</option>${assetSheet(id).parts.map((part) => `<option value="${part.number}">${part.number} ${esc(part.name)}</option>`).join("")}</select><label class="check" hidden><input type="checkbox" id="alone">On its own</label><p class="quiet" id="picked" role="status"></p></div></header>
+    ${own.map((one) => figure(view(one.id), one.title, view(one.id))).join("")}
+    <div class="sizes" role="group" aria-label="Settings">${["section", "outside"].flatMap((on) => ["y", "x"].map((along) => slot(on, along))).join("")}</div></div>
+    <div class="below"><section><h2>About</h2><p class="about">${esc(summary)}</p></section><section><h2>Parts</h2><div id="parts"></div></section><section><h2>Sizes</h2><dl class="facts" id="sizes"></dl></section>${codeBlock}<section><h2>Notes</h2><p class="quiet" id="about"></p></section></div>`;
+  let frames = framer(), shownParts;
+  /** Brings one part forward in every view that shows it. */
+  const pick = (number = picked) => {
+    picked = number;
+    const part = shownParts.find((one) => one.number === number);
+    $("#part").value = part ? number : 0;
+    $("#alone").parentElement.hidden = !part;
+    $("#picked").textContent = part ? [`${part.known.replace(/\.$/, "")}.`, part.source].filter(Boolean).join(" ") : "Click a part to see what it does.";
+    for (const svg of main.querySelectorAll(".bench .art svg")) {
+      const own = part ? [...svg.querySelectorAll(`[data-part="${number}"]`)] : [];
+      for (const one of svg.querySelectorAll(".on")) one.classList.remove("on");
+      for (const one of own) one.classList.add("on");
+      // A view that does not show the part stays as it is.
+      svg.dataset.picked = own.length ? $("#alone").checked ? "alone" : "one" : "";
     }
-    fit(main, 8, true);
+    link = remember({ ...settings(), ...(part && { part: number }) });
+  };
+  const update = () => {
+    waiting = false;
+    const changed = settings(), { parts, sizes, notes } = assetSheet(id, { settings: changed });
+    for (const { id: one, title, svg } of assetDrawings(id, { annotated, settings: changed, parts: true })) {
+      const root = $(`[data-figure="${view(one)}"]`);
+      $("h2", root).textContent = title;
+      $(".art", root).innerHTML = `<div class="ink">${here(svg)}</div>`;
+      frames(view(one), $("svg", $(".art", root)));
+      tools(view(one), one, (options) => assetDrawings(id, { annotated, settings: changed, ...options }).find((drawing) => drawing.id === one).svg);
+    }
+    for (const input of main.querySelectorAll("[data-slide]")) {
+      const key = input.dataset.slide, value = given[key] ?? original[key];
+      input.value = value;
+      input.setAttribute("aria-valuetext", shown(key, value));
+      $(`[data-out="${key}"]`).textContent = shown(key, value);
+    }
+    shownParts = parts;
+    pick();
+    $("#parts").innerHTML = partList(parts);
+    $("#sizes").innerHTML = sizes.map(([what, size]) => `<dt>${esc(what)}</dt><dd>${esc(size)}</dd>`).join("");
+    $("#about").textContent = `${notes.join(" ")} Illustrative, and not for construction. Sizes are assumed where no source is given.`;
+    const options = { ...(Object.keys(changed).length && { settings: changed }), ...(!annotated && { annotated }) };
     code(`import { assetDrawings } from "processvg";
 
-const drawings = assetDrawings("${id}"${annotated ? "" : ", { annotated: false }"});
-// ${figures.map((one) => one.id).join(", ")}
+const drawings = assetDrawings("${id}"${Object.keys(options).length ? `, ${literal(options)}` : ""});
+// ${own.map((one) => one.id).join(", ")}
 const { svg } = drawings[0];`);
   };
+  main.querySelectorAll("[data-slide]").forEach((input) => { input.oninput = () => {
+    given[input.dataset.slide] = Number(input.value);
+    if (!waiting) { waiting = true; requestAnimationFrame(() => { if (input.isConnected) update(); }); }
+  }; });
   $("#notes").onchange = (event) => { annotated = event.target.checked; update(); };
+  $("#reset").onclick = () => { for (const key of Object.keys(given)) delete given[key]; picked = 0; frames = framer(); update(); };
+  $("#part").onchange = (event) => pick(Number(event.target.value));
+  $("#alone").onchange = () => pick();
+  $("#link").onclick = () => copy(link, "Link");
+  // Parts lie inside each other, so the smallest one under the pointer is the one that is meant. A click beside them all lets go.
+  for (const art of main.querySelectorAll(".bench .art")) art.onclick = ({ clientX, clientY }) => {
+    const size = (one) => { const { width, height } = one.getBoundingClientRect(); return width * height; };
+    const [one] = document.elementsFromPoint(clientX, clientY).filter((each) => each.dataset.part && art.contains(each)).sort((a, b) => size(a) - size(b)), number = Number(one?.dataset.part ?? 0);
+    pick(number === picked ? 0 : number);
+  };
+  picked = Number(wanted.get("part")) || 0;
   update();
 }
 
@@ -219,13 +302,12 @@ function structurePage(kind) {
   const cuts = {}, shown = { equipment: true, annotated: true };
   const DIMENSIONS = round ? [["lengthM", "Diameter"], ["depthM", "Depth"]] : [["lengthM", "Length"], ["widthM", "Width"], ["depthM", "Depth"]];
   const CUTS = round ? ["A-A"] : ["A-A", "B-B"], label = (id) => id.replace("-", "–");
-  const slider = ([key, text]) => `<label class="slider ${key}"><span>${text}</span><input type="range" data-slide="${key}" min="${Math.ceil(original[key] * 1.2) / 2}" max="${Math.ceil(original[key] * 1.8)}" step="0.1"><output data-out="${key}"></output></label>`;
   const VIEWS = ["plan", "section", ...round ? [] : ["across"]];
   // Each size is changed at the edge of the drawing that it runs along, and each section line by the letters at its ends.
   main.innerHTML = `<div class="bench${round ? " round" : ""}"><header><a href="#/">All drawings</a><h1>${esc(start.name)}</h1><p class="quiet">Drag ${CUTS.map((id) => id[0]).join(" or ")} to move ${round ? "the" : "a"} section line.</p>
-      <div class="row"><label class="check"><input type="checkbox" data-show="equipment" checked>Equipment</label><label class="check"><input type="checkbox" data-show="annotated" checked>Numbers and sizes</label><button type="button" id="reset">Start again</button></div></header>
+      <div class="row"><label class="check"><input type="checkbox" data-show="equipment" checked>Equipment</label><label class="check"><input type="checkbox" data-show="annotated" checked>Numbers and sizes</label><button type="button" id="link">Copy link</button><button type="button" id="reset">Start again</button></div></header>
     ${VIEWS.map((view) => figure(view, "", view)).join("")}
-    <div class="sizes" role="group" aria-label="Size">${DIMENSIONS.map(slider).join("")}<p class="problem" role="status"></p></div></div>
+    <div class="sizes" role="group" aria-label="Size">${DIMENSIONS.map(([key, text]) => slider({ key, text, min: Math.ceil(original[key] * 1.2) / 2, max: Math.ceil(original[key] * 1.8), step: 0.1, upright: key !== "lengthM" })).join("")}<p class="problem" role="status"></p></div></div>
     <div class="below"><section><h2>Parts</h2><div id="parts"></div></section>${codeBlock}<section><h2>Notes</h2><p class="quiet">Illustrative, and not for construction. Sizes are assumed where no source is given. Nothing here checks a design.</p></section></div>`;
   const plan = $('[data-figure="plan"]'), art = $(".art", plan);
   for (const view of VIEWS) $(".art", $(`[data-figure="${view}"]`)).innerHTML = '<div class="ink"></div>';
@@ -242,15 +324,10 @@ function structurePage(kind) {
     art.append(button);
     return { id, end, button };
   }));
-  let now = start, place, ends = {}, waiting = false;
-  const HANDLE = 12, frames = {};
-  /** Crops a view to what is in it. The crop only grows, so a drawing does not jump about while its size is changed. */
-  function frame(view) {
-    const svg = $("svg", $(`[data-figure="${view}"]`)), { x, y, width, height } = svg.getBBox(), old = frames[view] ?? [Infinity, Infinity, -Infinity, -Infinity];
-    const all = [[x, y], [x + width, y + height], ...view === "plan" ? Object.values(ends).flat().flatMap(([a, b]) => [[a - HANDLE, b - HANDLE], [a + HANDLE, b + HANDLE]]) : []];
-    const [x1, y1, x2, y2] = frames[view] = [0, 1].map((k) => Math.min(old[k], ...all.map((at) => at[k] - 6))).concat([0, 1].map((k) => Math.max(old[k + 2], ...all.map((at) => at[k] + 6))));
-    svg.setAttribute("viewBox", [x1, y1, x2 - x1, y2 - y1].map((v) => v.toFixed(2)).join(" "));
-  }
+  let now = start, link, place, ends = {}, waiting = false;
+  const HANDLE = 12;
+  let crop = framer();
+  const frame = (view) => crop(view, $("svg", $(`[data-figure="${view}"]`)), view === "plan" ? Object.values(ends).flat().flatMap(([x, y]) => [[x - HANDLE, y - HANDLE], [x + HANDLE, y + HANDLE]]) : []);
   /** Puts the letters at the ends of their lines. */
   function settle() {
     const svg = $("svg", art);
@@ -314,6 +391,8 @@ function structurePage(kind) {
     for (const view of VIEWS) frame(view);
     settle();
     $("#parts").innerHTML = partList(sheet.parts);
+    link = remember({ ...Object.fromEntries(DIMENSIONS.filter(([key]) => size[key] !== original[key]).map(([key]) => [key, size[key]])), ...Object.fromEntries(CUTS.filter((id) => cuts[id] !== undefined).map((id) => [id, Number(cuts[id].toFixed(2))])),
+      ...Object.fromEntries(Object.entries(shown).filter(([, on]) => !on).map(([key]) => [key, 0])) });
     const given = options(), moved = CUTS.filter((id) => cuts[id] !== undefined);
     code(`import { assetDrawings, createStructureModel${moved.length ? ", moveCut" : ""} } from "processvg";
 
@@ -331,7 +410,8 @@ ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))
     soon();
   }; });
   main.querySelectorAll("[data-show]").forEach((input) => { input.onchange = () => { shown[input.dataset.show] = input.checked; update(); }; });
-  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; for (const view of VIEWS) delete frames[view]; update(); };
+  $("#link").onclick = () => copy(link, "Link");
+  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; crop = framer(); update(); };
 
   let held = null;
   const point = ({ clientX, clientY }) => { const p = new DOMPoint(clientX, clientY).matrixTransform($("svg", art).getScreenCTM().inverse()), { scale, at: [x, y] } = place; return [(p.x - x) / scale, (y - p.y) / scale]; };
@@ -365,6 +445,13 @@ ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))
   });
   art.onpointermove = (event) => { if (held?.pointer === event.pointerId) cutTo(held.id, across(held.id, event) + held.off); };
   art.onpointerup = art.onpointercancel = art.onlostpointercapture = (event) => { if (held?.pointer === event.pointerId) { held = null; delete plan.dataset.held; } };
+  const wanted = asked();
+  for (const input of main.querySelectorAll("[data-slide]")) {
+    const key = input.dataset.slide, value = between(wanted.get(key), Number(input.min), Number(input.max), 0.1);
+    if (value !== undefined) { size[key] = value; if (round && key === "lengthM") size.widthM = value; }
+  }
+  for (const id of CUTS) { const value = between(wanted.get(id), 0.05, 1000, 0.05); if (value !== undefined) cuts[id] = value; }
+  for (const input of main.querySelectorAll("[data-show]")) if (wanted.get(input.dataset.show) === "0") input.checked = shown[input.dataset.show] = false;
   new ResizeObserver(settle).observe(art);
   update();
 }
@@ -388,7 +475,7 @@ function drawingPage(id) {
 function scenePage(id) {
   const { name, about, file } = DRAWINGS.find((one) => one.id === id);
   page(name, `${about} Change the text and the drawing follows.`, `${figure("drawing", "Drawing")}<div id="problems" role="status"></div>`,
-    `<section><h2><label for="scene">Scene</label></h2><textarea id="scene" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button type="button" id="copyscene">Copy scene</button><button type="button" id="reset">Start again</button></div></section>`,
+    `<section><h2><label for="scene">Scene</label></h2><textarea id="scene" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea><div class="row"><button type="button" id="copyscene">Copy scene</button><button type="button" id="link">Copy link</button><button type="button" id="reset">Start again</button></div></section>`,
     `${codeBlock}<section><h2>How to write one</h2><p class="quiet">Name each item, and say what it is next to. The library finds the places and the routes. <a href="${REPO}docs/scenes.md">The words of a scene</a>. <a href="${REPO}docs/scene-references.md#${id}">Engineering references for the original example</a>. <a href="${REPO + file}">${file}</a></p></section>`);
   const art = $(".art", main), text = $("#scene"), problems = $("#problems");
   let good, soon;
@@ -411,8 +498,16 @@ const scene = JSON.parse(readFileSync("scene.json", "utf8"));
 const { svg, warnings } = renderScene(scene);`);
   load(id).then((first) => {
     if (!text.isConnected) return;
-    text.value = first;
+    // A scene that came with the address is drawn in place of the example.
+    let sent;
+    try { const packed = asked().get("scene"); if (packed) sent = new TextDecoder("utf-8", { fatal: true }).decode(Uint8Array.from(atob(packed.replaceAll("-", "+").replaceAll("_", "/")), (one) => one.charCodeAt(0))); } catch { say("The scene in this link could not be read"); }
+    good = JSON.parse(first);
+    text.value = sent ?? first;
     update();
+    $("#link").onclick = () => {
+      const packed = btoa(Array.from(new TextEncoder().encode(text.value), (one) => String.fromCharCode(one)).join("")).replaceAll("+", "-").replaceAll("/", "_").replaceAll("=", "");
+      copy(location.href.split("?")[0] + (text.value === first ? "" : `?scene=${packed}`), "Link");
+    };
     text.oninput = () => { clearTimeout(soon); soon = setTimeout(() => { if (text.isConnected) update(); }, 150); };
     $("#copyscene").onclick = () => copy(text.value, "Scene");
     $("#reset").onclick = () => { text.value = first; update(); };
@@ -424,7 +519,7 @@ const { svg, warnings } = renderScene(scene);`);
 const PAGES = { symbols: symbolPage, machines: machinePage, structures: structurePage, drawings: drawingPage };
 let listAt = 0, onList = true;
 function go() {
-  const [group, id] = location.hash.replace(/^#\//, "").split("/"), item = items.find((one) => one.id === `${group}/${id}`);
+  const [group, id] = location.hash.split("?")[0].replace(/^#\//, "").split("/"), item = items.find((one) => one.id === `${group}/${id}`);
   near.disconnect();
   if (item) {
     if (onList) listAt = scrollY;

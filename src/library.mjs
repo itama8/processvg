@@ -37,7 +37,7 @@ export { createStructureModel, assertStructurePortConnection, structureInventory
   DECANTER_IDS, moveCut, solveStructureDecanter } from "./structures.mjs";
 export { projectStructure } from "./structure-projections.mjs";
 export { CONSTRUCTION_DEFAULTS } from "./structure-construction.mjs";
-export { EQUIPMENT, equipmentView } from "./equipment.mjs";
+export { EQUIPMENT, EQUIPMENT_SETTINGS, equipmentView } from "./equipment.mjs";
 export { assetDrawings, assetSheet, assetSheetHtml, structureView } from "./asset-sheet.mjs";
 
 /** Render one of the four Family 09 views from a validated metric assembly. */

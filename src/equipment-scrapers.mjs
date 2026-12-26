@@ -6,7 +6,7 @@ import { gearMotor } from "./equipment-mixer.mjs";
 // ---------------------------------------------------------------------------------------------------------------------
 // Chain and flights. x runs along the tank from the shaft over the hopper, y across it.
 
-const C = freeze({ sprocket: 250, axle: 400, shaft: 45, teeth: 12, pitch: 3000, low: 24, high: 128, thick: 60, chain: 400, wall: 200, width: 6000 });
+let C = freeze({ sprocket: 250, axle: 400, shaft: 45, teeth: 12, pitch: 3000, low: 24, high: 128, thick: 60, chain: 400, wall: 200, width: 6000 });
 /** The flights for anything they are put in, in metres. */
 export const FLIGHT_ENVELOPE = freeze({ pitchM: C.pitch / 1000, sprocketM: C.sprocket / 1000, axleM: C.axle / 1000, lowM: C.low / 1000, highM: C.high / 1000, thickM: C.thick / 1000,
   shaftM: C.shaft / 1000, chainFromWallM: C.chain / 1000, wallGapM: C.wall / 1000 });
@@ -92,7 +92,7 @@ function flightAcross() {
 function flightPlan() {
   const s = sheet(), W = C.width, end = -4000, at = (points) => points.map(([y, x]) => [y, -x]);
   for (const y of [0, W]) s.line("wall", [[y, 420], [y, end]], "section");
-  const flights = [[700, "secondary"], [2200, "primary"], [3700, "secondary"]];
+  const flights = [[700, "secondary"], [700 + C.pitch / 2, "primary"], [700 + C.pitch, "secondary"]];
   for (const [x, role] of flights) s.shape("flight", at(rect(C.wall, x, W - C.wall, x + C.thick)), role);
   for (const y of [C.chain, W - C.chain]) {
     s.shape("sprocket", at(rect(y - 20, -274, y + 20, 274)));
@@ -128,8 +128,13 @@ export const FLIGHT_SCRAPER = {
   },
   sizes: C,
   views: { section: flightSection, detail: flightDetail, elevation: flightAcross, plan: flightPlan },
-  table: [["Flight to flight", "3000 mm", "ME-2003:5-7/1 gives about 3 m"], ["Flight", "5600 × 104 mm"], ["Chain speed", "0.010 to 0.015 m/s at most", manual]],
-  layout: {
+  adjust: {
+    settings: [{ key: "width", name: "Tank width", unit: "mm", min: 3000, max: 6000, step: 100, value: 6000, on: "outside", along: "x" },
+      { key: "pitch", name: "Spacing", unit: "mm", min: 2000, max: 3200, step: 50, value: 3000, on: "outside", along: "y" }],
+    resize: (values) => values, put: (sizes) => { C = sizes; },
+  },
+  table: () => [["Flight to flight", `${C.pitch} mm`, "ME-2003:5-7/1 gives about 3 m"], ["Flight", `${C.width - 2 * C.wall} × 104 mm`], ["Chain speed", "0.010 to 0.015 m/s at most", manual]],
+  layout: () => ({
     section: { placements: [["section", 0.175, [92, 190]], ["detail", 0.72, [262, 380]]],
       callouts: [["top", [-150, 560]], ["top", [0, 400]], ["top", [1100, 650]], ["top", [1650, 608]], ["right", [4, 76], 330, 1], ["left", [13, 130], 262, 1], ["right", [30, 16], 366, 1], ["left", [-120, 4], 378, 1]],
       columns: { top: 26 }, arrows: [{ from: [1500, 95], to: [1150, 95] }, { from: [1250, 760], to: [1600, 760] }] },
@@ -138,11 +143,11 @@ export const FLIGHT_SCRAPER = {
       placements: [["elevation", 0.066, [82, 100]], ["plan", 0.066, [82, 158]]],
       axes: [],
       dimensions: [
-        { axis: "x", from: [C.wall, 776], to: [C.width - C.wall, 776], position: 26, text: "5600" },
-        { on: 1, axis: "y", from: [6260, -700], to: [6260, -3700], position: 520, text: "3000", after: true },
+        { axis: "x", from: [C.wall, 776], to: [C.width - C.wall, 776], position: 26, text: String(C.width - 2 * C.wall) },
+        { on: 1, axis: "y", from: [C.width + 260, -700], to: [C.width + 260, -700 - C.pitch], position: 520 - (6000 - C.width) * 0.066, text: String(C.pitch), after: true },
       ],
     },
-  },
+  }),
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -162,26 +167,27 @@ export function scraperArm(radius, floorAt, second = false, roof = Infinity) {
   return { end, from, ploughs, low, high, posts: [...every(ARM.pitchM, from, end - 0.4), end] };
 }
 
-const R = 4500, HOPPER = [[0, 0], [500, 0], [900, 700], [R, 1000]];
+const hopperOf = (radius) => [[0, 0], [500, 0], [900, 700], [radius, 1000]];
+let R = 4500, TOP_OF_WALL = 4800, HOPPER = hopperOf(R);
 const floorOf = (r) => { const i = Math.max(1, HOPPER.findIndex(([v]) => v >= r)); const [[a, za], [b, zb]] = [HOPPER[i - 1], HOPPER[i]]; return za + (zb - za) * (r - a) / (b - a); };
 const armOf = (second) => scraperArm(R / 1000, (r) => floorOf(r * 1000) / 1000, second);
 const mm = (points) => points.map(([a, b]) => [a * 1000, b * 1000]);
 
 function rotarySection() {
-  const s = sheet(), cutOff = -1450, top = 4800;
+  const s = sheet(), cutOff = -1450, top = TOP_OF_WALL, water = top - 850, well = 0.2 * R;
   const side = ([x, z]) => [-x, z];
   // The tank, as far as it is needed to see what the arms do.
   s.line("floor", [[cutOff, floorOf(-cutOff)], ...HOPPER.slice(1, 3).reverse().map(side), [-100, 0]], "section");
   s.line("floor", [[100, 0], ...HOPPER.slice(1), [R, top], [R + 300, top], [R + 300, 600], [R, 600], [1100, 317], [700, -400], [100, -400], [100, 0]], "section");
   s.line("floor", [[-100, 0], [-100, -400], [-700, -400], [-1100, 317], [cutOff, 346]], "section");
-  s.line("break", brokenOff([cutOff, 260], [cutOff, 5000], 70), "secondary");
-  s.line("water", [[cutOff, 3950], [R, 3950]], "secondary");
+  s.line("break", brokenOff([cutOff, 260], [cutOff, top + 200], 70), "secondary");
+  s.line("water", [[cutOff, water], [R, water]], "secondary");
   s.shape("bridge", rect(cutOff, top, R + 300, top + 150));
   s.line("bridge", [[cutOff, top + 136], [R + 300, top + 136]], "secondary");
   s.line("bridge", [[cutOff, top + 14], [R + 300, top + 14]], "secondary");
   gearMotor(s, top + 150);
   // The feed well hangs from the bridge, and the shaft turns inside it.
-  for (const x of [-900, 900]) { s.line("feedwell", [[x, 2850], [x, 4100]]); s.line("feedwell", [[x, 4100], [x, top]], "secondary"); }
+  for (const x of [-well, well]) { s.line("feedwell", [[x, top - 1950], [x, top - 700]]); s.line("feedwell", [[x, top - 700], [x, top]], "secondary"); }
   const shaft = ARM.shaftM * 1000, arm = armOf(false), { low, high, end, from, posts, ploughs } = arm;
   s.shape("shaft", rect(-shaft, 330, shaft, top));
   const tube = (id, a, b, half = 30, role = "primary") => s.shape(id, bar(...mm([a, b]), half), role);
@@ -207,7 +213,7 @@ function rotarySection() {
   const view = s.done();
   view.materials.push({ id: "floor", rings: [[[100, 0], ...HOPPER.slice(1), [R, top], [R + 300, top], [R + 300, 600], [R, 600], [1100, 317], [700, -400], [100, -400]],
     [[-100, 0], [-100, -400], [-700, -400], [-1100, 317], [cutOff, 346], [cutOff, floorOf(-cutOff)], [-900, 700], [-500, 0]]], lean: 1, pitch: 1.3 });
-  view.fluid.push([[cutOff, 3950], [cutOff, floorOf(-cutOff)], [-900, 700], [-500, 0], [500, 0], [900, 700], [R, 1000], [R, 3950]]);
+  view.fluid.push([[cutOff, water], [cutOff, floorOf(-cutOff)], [-900, 700], [-500, 0], [500, 0], [900, 700], [R, 1000], [R, water]]);
   return view;
 }
 
@@ -254,6 +260,10 @@ function ploughDetail() {
   return view;
 }
 
+/** Points for the numbers: on the tie, and on the plough that is last but one. */
+const tieAt = (x) => { const { high, posts } = armOf(false), a = [ARM.shaftM, high(0) + 0.9], b = [posts[2], high(posts[2])]; return [x, Math.round((a[1] + (b[1] - a[1]) * (x / 1000 - a[0]) / (b[0] - a[0])) * 100) * 10]; };
+const ploughAt = () => { const x = armOf(false).ploughs.at(-2) * 1000; return [x, floorOf(x) + 90]; };
+
 export const ROTARY_SCRAPER = {
   about: {
     name: "Rotating sludge scraper",
@@ -272,22 +282,27 @@ export const ROTARY_SCRAPER = {
     notes: ["Only one arm is shown whole in the section. Its ploughs and the other arm’s take turns, so that together they sweep the whole floor.",
       "A bridge over a tank wider than 9 m rests on a pillar in the middle instead (SEW-2013-A:5.7.4.2.6.3).", "The bridge is left out of the view from above.", "Tinted: the water."],
   },
-  sizes: freeze({ radius: R }),
+  sizes: freeze({ radius: R, top: TOP_OF_WALL }),
   views: { section: rotarySection, plan: rotaryPlan, detail: ploughDetail },
-  table: [["Tank", "⌀ 9 m here"], ["Speed", "1 to 2 turns an hour", manual], ["Speed at the wall", "2.5 to 4 cm/s", manual], ["Plough", "700 mm long, at 45°"], ["Off the floor", "20 mm"]],
-  layout: {
-    section: { placements: [["section", 0.0685, [170, 396]]], callouts: [["left", [-60, 5180], 34], ["right", [3300, 4875], 40], ["left", [-900, 3500], 150], ["left", [-40, 2400], 230], ["right", [1300, 2090], 190],
-      ["right", [2900, 1290], 270], ["right", [3000, 965], 320], ["left", [-300, 280], 372]] },
+  adjust: {
+    settings: [{ key: "diameter", name: "Tank", unit: "mm", min: 6000, max: 9000, step: 100, value: 9000, on: "section", along: "x" },
+      { key: "wall", name: "Wall", unit: "mm", min: 3800, max: 5400, step: 50, value: 4800, on: "section", along: "y" }],
+    resize: ({ diameter, wall }) => ({ radius: diameter / 2, top: wall }), put: ({ radius, top }) => { R = radius; TOP_OF_WALL = top; HOPPER = hopperOf(R); },
+  },
+  table: () => [["Tank", `⌀ ${2 * R / 1000} m here`], ["Speed", "1 to 2 turns an hour", manual], ["Speed at the wall", "2.5 to 4 cm/s", manual], ["Plough", "700 mm long, at 45°"], ["Off the floor", "20 mm"]],
+  layout: () => ({
+    section: { placements: [["section", 0.0685 * Math.min(1, 5300 / (TOP_OF_WALL + 500)), [170, 396]]], callouts: [["left", [-60, TOP_OF_WALL + 380], 34], ["right", [R * 11 / 15, TOP_OF_WALL + 75], 40], ["left", [-0.2 * R, TOP_OF_WALL - 1300], 150], ["left", [-40, 2400], 230], ["right", tieAt(1300), 190],
+      ["right", [armOf(false).posts[2] * 1000, 1290], 270], ["right", ploughAt(), 320], ["left", [-300, 280], 372]] },
     outside: {
       title: "From above, and one plough on the floor",
       placements: [["plan", 0.0345, [186, 190]], ["detail", 0.42, [464, 280]]],
-      axes: [[0, [-4950, 0], [4950, 0]], [0, [0, -4950], [0, 4950]]],
+      axes: [[0, [-R - 450, 0], [R + 450, 0]], [0, [0, -R - 450], [0, R + 450]]],
       dimensions: [
-        { axis: "x", from: [-R, 0], to: [R, 0], position: 386, text: "⌀ 9000" },
+        { axis: "x", from: [-R, 0], to: [R, 0], position: 230.75 + R * 0.0345, text: `⌀ ${2 * R}` },
         { on: 1, axis: "y", from: [-14, 20], to: [-14, 200], position: 414, text: "180" },
         { on: 1, axis: "y", from: [30, 0], to: [15, 20], position: 510, text: "20", beside: true },
       ],
-      arrows: [{ on: 0, from: [2500, 1500], to: [2900, 700] }, { on: 0, from: [-2500, -1500], to: [-2900, -700] }],
+      arrows: [1, -1].map((k) => k * R / 4500).map((k) => ({ on: 0, from: [2500 * k, 1500 * k], to: [2900 * k, 700 * k] })),
     },
-  },
+  }),
 };

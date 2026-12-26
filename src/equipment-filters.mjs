@@ -3,7 +3,7 @@
 // x runs towards the pipes, z up from the floor.
 import { arc, brokenOff, freeze, rect, sheet } from "./equipment-draft.mjs";
 
-const V = freeze({ radius: 1600, wall: 14, low: 900, high: 3300, dish: 640, foot: 120, inlet: 2950, outlet: 1010, drain: 150, pipe: 100, top: 4250, manifold: 2080, out: 2830 });
+let V = freeze({ valve: 2380, sand: 2200, carbon: 2350, radius: 1600, wall: 14, low: 900, high: 3300, dish: 640, foot: 120, inlet: 2950, outlet: 1010, drain: 150, pipe: 100, top: 4250, manifold: 2080, out: 2830 });
 
 /** Grains spread evenly over a layer, each row set between the grains of the last. `wide` says how far the vessel lets a row go. */
 function grains(s, id, [z0, z1], pitch, draw, wide = () => V.radius - V.wall, clear = () => false) {
@@ -17,13 +17,20 @@ const stone = (radius) => (s, id, x, z, seed) => s.circle(id, x + (seed % 5 - 2)
 /** Broken carbon has corners, where sand is round. */
 const chip = (size) => (s, id, x, z, seed) => { const turn = Math.abs(seed * 37) % 90 * Math.PI / 180; s.shape(id, [0, 1.9, 4.1].map((a) => [x + size * Math.cos(a + turn), z + size * Math.sin(a + turn)]), "secondary"); };
 
+/** How much further out the vessel is than the one that the legs and pipes were drawn for. */
+const wider = () => V.radius - 1600;
 const shellLine = (r, dish) => [...arc(0, V.high, r, 0, 180, dish), ...arc(0, V.low, r, 180, 360, dish)];
-const dishAt = (z) => (V.radius - V.wall) * Math.sqrt(Math.max(0, 1 - ((V.low - z) / (V.dish - V.wall)) ** 2));
+/** The height of the lower dish, inside. */
+const dishAt = (x) => V.low - Math.sqrt(1 - (x / (V.radius - V.wall)) ** 2) * (V.dish - V.wall);
+const lastStrainer = () => Math.floor((V.radius - 200) / 200) * 200;
+/** The laterals stand 180 mm apart. */
+const laterals = () => Array.from({ length: Math.floor((2 * V.radius - 500) / 180) + 1 }, (_, i) => 300 - V.radius + 180 * i);
 
 function legs(s) {
+  const x = 1330 + wider();
   s.both((m) => {
-    s.shape("leg", m([[1230, 0], [1430, 0], [1430, 18], [1395, 18], [1395, V.low + 60], [1265, V.low + 60], [1265, 18], [1230, 18]]));
-    s.line("leg", m([[1330, 18], [1330, V.low + 60]]), "secondary");
+    s.shape("leg", m([[x - 100, 0], [x + 100, 0], [x + 100, 18], [x + 65, 18], [x + 65, V.low + 60], [x - 65, V.low + 60], [x - 65, 18], [x - 100, 18]]));
+    s.line("leg", m([[x, 18], [x, V.low + 60]]), "secondary");
   });
 }
 /** A flanged branch to the right of `x`, at a height. */
@@ -61,7 +68,7 @@ function distributor(s) {
 }
 
 function vessel(s, { carbon }) {
-  const inner = shellLine(V.radius - V.wall, V.dish - V.wall);
+  const inner = shellLine(V.radius - V.wall, V.dish - V.wall), d = wider();
   s.shape("shell", shellLine(V.radius, V.dish), "section");
   s.shape("shell", inner, "section");
   legs(s);
@@ -69,20 +76,21 @@ function vessel(s, { carbon }) {
   manhole(s, 2700);
   distributor(s);
   branch(s, "nozzle", V.radius, V.radius + 220, V.inlet);
-  s.line("floor", [[-1950, 0], [2000, 0]], "section");
+  s.line("floor", [[-1950 - d, 0], [2000 + d, 0]], "section");
   const media = [];
   if (carbon) {
     // Strainers screwed into a plate hold the carbon up, let the water down, and spread the backwash.
     const z = 1000;
     s.cut("plate", rect(-V.radius + V.wall, z, V.radius - V.wall, z + 36), -1);
-    for (let x = -1400; x <= 1400; x += 200) {
+    const last = lastStrainer();
+    for (let x = -last; x <= last; x += 200) {
       s.shape("strainer", [[x - 38, z + 36], [x + 38, z + 36], [x + 30, z + 92], [x - 30, z + 92]]);
       s.line("strainer", [[x - 34, z + 62], [x + 34, z + 62]], "secondary");
       s.shape("strainer", rect(x - 14, z - 110, x + 14, z));
     }
-    for (const x of [-800, 800]) s.shape("plate", rect(x - 25, V.low - Math.sqrt(1 - (x / 1586) ** 2) * 626, x + 25, z), "secondary");
-    grains(s, "carbon", [z + 100, 2350], 78, chip(17));
-    s.line("carbon", [[-V.radius + V.wall, 2350], [V.radius - V.wall, 2350]]);
+    for (const x of [-V.radius / 2, V.radius / 2]) s.shape("plate", rect(x - 25, dishAt(x), x + 25, z), "secondary");
+    grains(s, "carbon", [z + 100, V.carbon], 78, chip(17));
+    s.line("carbon", [[-V.radius + V.wall, V.carbon], [V.radius - V.wall, V.carbon]]);
     // The outlet is at the lowest point, and turns to the pipes outside.
     const bottom = V.low - V.dish;
     drainPipe(s, bottom, V.radius + 194);
@@ -96,19 +104,19 @@ function vessel(s, { carbon }) {
     const fill = [...arc(0, V.low, V.radius - V.wall, 180, 360, V.dish - V.wall)];
     media.push({ id: "fill", rings: [fill], lean: -1, pitch: 1.6 });
     s.line("fill", [[-V.radius + V.wall, V.low], [V.radius - V.wall, V.low]], "section");
-    s.line("header", [[V.radius, V.outlet + V.pipe], [-1420, V.outlet + V.pipe], [-1420, V.outlet - V.pipe], [V.radius, V.outlet - V.pipe]]);
-    for (let x = -1300; x <= 1400; x += 180) s.circle("lateral", x, V.outlet, 32);
+    s.line("header", [[V.radius, V.outlet + V.pipe], [180 - V.radius, V.outlet + V.pipe], [180 - V.radius, V.outlet - V.pipe], [V.radius, V.outlet - V.pipe]]);
+    for (const x of laterals()) s.circle("lateral", x, V.outlet, 32);
     branch(s, "nozzle", V.radius, V.radius + 220, V.outlet);
-    const clear = (r) => (x, z) => z < V.outlet + V.pipe + r && x > -1420 - r;
+    const clear = (r) => (x, z) => z < V.outlet + V.pipe + r && x > 180 - V.radius - r;
     grains(s, "gravel", [V.outlet + V.pipe, 1230], 74, stone(30), undefined, clear(0));
     grains(s, "gravel", [1230, 1330], 50, stone(20));
     grains(s, "gravel", [1330, 1400], 35, stone(13));
-    grains(s, "sand", [1400, 2200], 57, (sheet, id, x, z, seed) => sheet.circle(id, x + (seed % 5 - 2) * 4, z + (seed % 7 - 3) * 3, 7, "secondary"));
-    for (const z of [1400, 2200]) s.line("sand", [[-V.radius + V.wall, z], [V.radius - V.wall, z]]);
+    grains(s, "sand", [1400, V.sand], 57, (sheet, id, x, z, seed) => sheet.circle(id, x + (seed % 5 - 2) * 4, z + (seed % 7 - 3) * 3, 7, "secondary"));
+    for (const z of [1400, V.sand]) s.line("sand", [[-V.radius + V.wall, z], [V.radius - V.wall, z]]);
   }
   s.flow(carbon ? inner : [...arc(0, V.high, V.radius - V.wall, 0, 180, V.dish - V.wall), [-V.radius + V.wall, V.low], [V.radius - V.wall, V.low]]);
   const view = s.done();
-  view.materials.push(...media, { id: "floor", rings: [rect(-1950, -90, 2000, 0)], lean: 1, pitch: 1.6 });
+  view.materials.push(...media, { id: "floor", rings: [rect(-1950 - d, -90, 2000 + d, 0)], lean: 1, pitch: 1.6 });
   return view;
 }
 
@@ -125,15 +133,15 @@ function valve(s, x, z, up) {
 }
 /** The pipes at the face of a filter: four valves let one pair of nozzles both filter and wash. */
 function manifold(s, low) {
-  const { pipe: r, manifold: x, inlet, out, radius } = V;
+  const { pipe: r, manifold: x, inlet, out, radius, valve: v } = V;
   for (const [z, bend, way] of [[inlet, inlet - 750, -1], [low, low + 750, 1]]) {
     // From the nozzle to the outside, with a branch that turns away from it.
     const inside = z + way * r;
     s.shape("pipe", rect(radius + 194, z - r - 55, radius + 220, z + r + 55));
-    s.line("pipe", [[radius, z - way * r], [2380 - 86, z - way * r]]); s.line("pipe", [[2380 + 86, z - way * r], [out, z - way * r]]);
-    s.line("pipe", [[radius, inside], [x - r, inside], [x - r, z + way * 290]]); s.line("pipe", [[2380 - 86, inside], [x + r, inside], [x + r, z + way * 290]]);
-    s.line("pipe", [[2380 + 86, inside], [out, inside]]);
-    valve(s, 2380, z, false); valve(s, x, z + way * 376, true);
+    s.line("pipe", [[radius, z - way * r], [v - 86, z - way * r]]); s.line("pipe", [[v + 86, z - way * r], [out, z - way * r]]);
+    s.line("pipe", [[radius, inside], [x - r, inside], [x - r, z + way * 290]]); s.line("pipe", [[v - 86, inside], [x + r, inside], [x + r, z + way * 290]]);
+    s.line("pipe", [[v + 86, inside], [out, inside]]);
+    valve(s, v, z, false); valve(s, x, z + way * 376, true);
     s.line("pipe", [[x - r, z + way * 462], [x - r, bend], ...arc(x, bend, r, 180, 180 + way * -90).slice(1), [out, bend + way * r]]);
     s.line("pipe", [[x + r, z + way * 462], [x + r, bend - way * r], [out, bend - way * r]]);
   }
@@ -149,26 +157,26 @@ function filterElevation(carbon) {
   s.circle("gauge", 0, 3000, 75); s.line("gauge", [[0, 3000], [40, 3050]], "secondary"); s.shape("plate-name", rect(-180, 2050, 180, 2280), "secondary");
   if (carbon) drainPipe(s, V.low - V.dish, V.radius);
   manifold(s, carbon ? V.drain : V.outlet);
-  s.line("floor", [[-1950, 0], [V.out, 0]], "section");
+  s.line("floor", [[-1950 - wider(), 0], [V.out, 0]], "section");
   const view = s.done();
-  view.materials.push({ id: "floor", rings: [rect(-1950, -110, V.out, 0)], lean: 1, pitch: 1.4 });
+  view.materials.push({ id: "floor", rings: [rect(-1950 - wider(), -110, V.out, 0)], lean: 1, pitch: 1.4 });
   return view;
 }
 function filterPlan(carbon) {
-  const s = sheet(), { radius, pipe: r, out, manifold: x } = V;
+  const s = sheet(), { radius, pipe: r, out, manifold: x, valve: v } = V, leg = 1330 + wider(), hatch = radius / 1600;
   s.circle("shell", 0, 0, radius);
   s.circle("shell", 0, 0, radius - 90, "secondary");
   s.circle("air-valve", 0, 0, 95); s.circle("air-valve", 0, 0, 45, "secondary");
   for (const k of [-1, 1]) s.line("manhole", [[-Math.sqrt(radius ** 2 - 250 ** 2), k * 250], [-radius - 130, k * 250]]);
   s.shape("manhole", rect(-radius - 186, -310, -radius - 130, 310));
-  if (carbon) { s.circle("carbon-in", -820, 620, 150); s.circle("carbon-in", -820, 620, 205); }
-  for (const a of [45, 135, 225, 315]) s.shape("leg", rect(1330 * Math.cos(a * Math.PI / 180) - 65, 1330 * Math.sin(a * Math.PI / 180) - 65, 1330 * Math.cos(a * Math.PI / 180) + 65, 1330 * Math.sin(a * Math.PI / 180) + 65), "hidden");
-  for (const y of [-r, r]) for (const [a, b] of [[Math.sqrt(radius ** 2 - r ** 2), 2294], [2466, out]]) s.line("pipe", [[a, y], [b, y]]);
+  if (carbon) { for (const size of [150, 205]) s.circle("carbon-in", -820 * hatch, 620 * hatch, size); }
+  for (const a of [45, 135, 225, 315]) s.shape("leg", rect(leg * Math.cos(a * Math.PI / 180) - 65, leg * Math.sin(a * Math.PI / 180) - 65, leg * Math.cos(a * Math.PI / 180) + 65, leg * Math.sin(a * Math.PI / 180) + 65), "hidden");
+  for (const y of [-r, r]) for (const [a, b] of [[Math.sqrt(radius ** 2 - r ** 2), v - 86], [v + 86, out]]) s.line("pipe", [[a, y], [b, y]]);
   s.shape("pipe", rect(radius + 194, -r - 55, radius + 220, r + 55));
   s.circle("pipe", x, 0, r, "secondary");
-  for (const a of [-86, 60]) s.shape("valve", rect(2380 + a, -r - 55, 2380 + a + 26, r + 55));
-  s.shape("valve", rect(2320, -r - 30, 2440, r + 30));
-  s.shape("valve", rect(2295, -85, 2465, 85));
+  for (const a of [-86, 60]) s.shape("valve", rect(v + a, -r - 55, v + a + 26, r + 55));
+  s.shape("valve", rect(v - 60, -r - 30, v + 60, r + 30));
+  s.shape("valve", rect(v - 85, -85, v + 85, 85));
   return s.done();
 }
 
@@ -177,15 +185,19 @@ const vesselParts = [["shell", "Vessel", "Steel, with dished ends. It works unde
   ["distributor", "Inlet distributor", "Turned up under a plate, so that the water does not scour the bed. Backwash leaves through it", face], ["manhole", "Manhole", "To place the media and look at it"]];
 const flowing = ["Tinted: the water. The arrows show it while filtering. In a backwash it goes the other way.", "Grains are a texture, not their size or number."];
 /** `low` is the height of the lower pipe. */
-const outside = (low, plan) => ({
-  title: "With its valves, from beside and from above", placements: [["elevation", 0.068, [148, 338]], ["plan", ...plan]],
-  axes: [[0, [0, -130], [0, 4420]], [1, [-1900, 0], [2950, 0]], [1, [0, -1750], [0, 1750]]],
+const outside = (low, [scale, at], d = wider(), k = Math.min(1, 1600 / V.radius)) => ({
+  title: "With its valves, from beside and from above", placements: [["elevation", 0.068 * k, [148, 338]], ["plan", scale * k, at]],
+  axes: [[0, [0, -130], [0, 4420]], [1, [-1900 - d, 0], [2950 + d, 0]], [1, [0, -1750 - d], [0, 1750 + d]]],
   dimensions: [
-    { axis: "x", from: [-1600, 900], to: [1600, 900], position: 384, text: "⌀ 3200" },
-    { axis: "y", from: [-1950, 0], to: [-1600, 3940], position: 22, text: "3940", beside: true },
+    { axis: "x", from: [-V.radius, 900], to: [V.radius, 900], position: 384, text: `⌀ ${2 * V.radius}` },
+    { axis: "y", from: [-1950 - d, 0], to: [-V.radius, V.high + V.dish], position: 154.6 - (1950 + d) * 0.068 * k, text: String(V.high + V.dish), beside: true },
   ],
   labels: [["Feed", V.inlet], ["Waste", V.inlet - 750], ["Backwash", low + 750], ["Filtrate", low]].map(([text, z]) => ({ at: [V.out + 110, z - 50], text, align: "start" })),
 });
+
+const DIAMETER = { key: "diameter", name: "Vessel", unit: "mm", min: 2400, max: 3600, step: 100, value: 3200, on: "section", along: "x" };
+/** The pipes keep their distance from the vessel, and a narrower one has a shallower dish. */
+const vesselOf = (diameter) => { const radius = diameter / 2, d = radius - 1600, dish = Math.min(640, 0.4 * radius); return { radius, dish, top: 3300 + dish + 310, manifold: 2080 + d, valve: 2380 + d, out: 2830 + d }; };
 
 export const SAND_FILTER = {
   about: {
@@ -203,13 +215,18 @@ export const SAND_FILTER = {
   },
   sizes: V,
   views: { section: () => vessel(sheet(), { carbon: false }), elevation: () => filterElevation(false), plan: () => filterPlan(false) },
-  table: [["Vessel", "⌀ 3200 mm", "ME-2003:11-4 gives up to about 3.7 m for an upright one"], ["Height to the top of the dish", "3940 mm"], ["Sand", "800 mm"], ["Gravel", "500 mm", "WS-2024-A:AN8.5"], ["Pipes", "200 mm bore"]],
-  layout: {
-    section: { placements: [["section", 0.086, [280, 396]]], callouts: [["left", [-1593, 3250]], ["right", [60, 4100]], ["right", [700, 3050]], ["left", [-1700, 2700]], ["left", [-1150, 1850]], ["left", [-1250, 1260]],
-      ["right", [1200, 1090]], ["right", [860, 1010]], ["left", [-900, 700]], ["right", [1330, 300]]],
-      arrows: [{ from: [2350, 2950], to: [1900, 2950] }, { from: [600, 2800], to: [600, 2380] }, { from: [-600, 2800], to: [-600, 2380] }, { from: [1900, 1010], to: [2350, 1010] }] },
-    outside: outside(V.outlet, [0.036, [442, 344]]),
+  adjust: {
+    settings: [DIAMETER, { key: "sand", name: "Sand", unit: "mm", min: 500, max: 1000, step: 10, value: 800, on: "section", along: "y" }],
+    resize: ({ diameter, sand }) => ({ ...vesselOf(diameter), sand: 1400 + sand }), put: (sizes) => { V = sizes; },
+    known: () => ({ sand: `${V.sand - 1400} mm here` }),
   },
+  table: () => [["Vessel", `⌀ ${2 * V.radius} mm`, "ME-2003:11-4 gives up to about 3.7 m for an upright one"], ["Height to the top of the dish", `${V.high + V.dish} mm`], ["Sand", `${V.sand - 1400} mm`], ["Gravel", "500 mm", "WS-2024-A:AN8.5"], ["Pipes", "200 mm bore"]],
+  layout: (d = wider()) => ({
+    section: { placements: [["section", 0.086, [280, 396]]], callouts: [["left", [-1593 - d, 3250]], ["right", [60, V.top - 150]], ["right", [700, 3050]], ["left", [-1700 - d, 2700]], ["left", [-1150 - d, 1400 + (V.sand - 1400) * 0.5625]], ["left", [-1250 - d, 1260]],
+      ["right", [1200 + d, 1090]], ["right", [laterals().at(-4), 1010]], ["left", [-900, 700]], ["right", [1330 + d, 300]]],
+      arrows: [{ from: [2350 + d, 2950], to: [1900 + d, 2950] }, { from: [600, 2800], to: [600, V.sand + 180] }, { from: [-600, 2800], to: [-600, V.sand + 180] }, { from: [1900 + d, 1010], to: [2350 + d, 1010] }] },
+    outside: outside(V.outlet, [0.036, [442, 344]]),
+  }),
 };
 
 export const CARBON_FILTER = {
@@ -228,20 +245,24 @@ export const CARBON_FILTER = {
   },
   sizes: V,
   views: { section: () => vessel(sheet(), { carbon: true }), elevation: () => filterElevation(true), plan: () => filterPlan(true) },
-  table: [["Vessel", "⌀ 3200 mm"], ["Height to the top of the dish", "3940 mm"], ["Carbon", "1310 mm"], ["Room above the bed", "950 mm at the side"], ["Pipes", "200 mm bore"]],
-  layout: {
-    section: { placements: [["section", 0.086, [280, 396]]], callouts: [["left", [-1593, 3250]], ["right", [60, 4100]], ["right", [700, 3050]], ["left", [-1700, 2700]], ["left", [-1150, 1850]], ["right", [1200, 1070]],
-      ["right", [1520, 1018]], ["left", [-1700, 1190]], ["right", [900, 150]], ["left", [-1330, 300]]],
-      arrows: [{ from: [2350, 2950], to: [1900, 2950] }, { from: [600, 2800], to: [600, 2480] }, { from: [-600, 2800], to: [-600, 2480] }, { from: [1900, 150], to: [2350, 150] }] },
-    outside: outside(V.drain, [0.033, [450, 236]]),
+  adjust: {
+    settings: [DIAMETER, { key: "carbon", name: "Carbon", unit: "mm", min: 900, max: 1400, step: 10, value: 1310, on: "section", along: "y" }],
+    resize: ({ diameter, carbon }) => ({ ...vesselOf(diameter), carbon: 1040 + carbon }), put: (sizes) => { V = sizes; },
   },
+  table: () => [["Vessel", `⌀ ${2 * V.radius} mm`], ["Height to the top of the dish", `${V.high + V.dish} mm`], ["Carbon", `${V.carbon - 1040} mm`], ["Room above the bed", `${V.high - V.carbon} mm at the side`], ["Pipes", "200 mm bore"]],
+  layout: (d = wider()) => ({
+    section: { placements: [["section", 0.086, [280, 396]]], callouts: [["left", [-1593 - d, 3250]], ["right", [60, V.top - 150]], ["right", [700, 3050]], ["left", [-1700 - d, 2700]], ["left", [-1150 - d, 1850]], ["right", [lastStrainer() - 200, 1070]],
+      ["right", [1520 + d, 1018]], ["left", [-1700 - d, 1190]], ["right", [900, 150]], ["left", [-1330 - d, 300]]],
+      arrows: [{ from: [2350 + d, 2950], to: [1900 + d, 2950] }, { from: [600, 2800], to: [600, V.carbon + 130] }, { from: [-600, 2800], to: [-600, V.carbon + 130] }, { from: [1900 + d, 150], to: [2350 + d, 150] }] },
+    outside: outside(V.drain, [0.033, [450, 236]]),
+  }),
 };
 
 // ---------------------------------------------------------------------------------------------------------------------
 // Hollow fibres in a tube. The water to clean goes up inside the fibres, and clear water comes out through their walls.
 // ME-2003:F11-35 for a module of them, F11-37 for the flow across the membrane.
 
-const U = freeze({ radius: 110, wall: 6, half: 470, resin: 110, cap: 150, port: 30, side: 28, modules: 6, pitch: 340, long: 1800, frame: 2300, wide: 900, high: 2500 });
+let U = freeze({ radius: 110, wall: 6, half: 470, resin: 110, cap: 150, port: 30, side: 28, modules: 6, pitch: 340, long: 1800, frame: 2300, wide: 900, high: 2500 });
 const FIBRES = Array.from({ length: 9 }, (_, i) => (i - 4) * 21);
 
 function moduleSection() {
@@ -286,7 +307,7 @@ function skidElevation() {
   for (const x of [-half, half - 80]) s.shape("frame", rect(x, 100, x + 80, high));
   s.shape("frame", rect(-half, 0, half, 100));
   s.line("frame", [[-half, 14], [half, 14]], "secondary"); s.line("frame", [[-half, 86], [half, 86]], "secondary");
-  for (const z of [900, 1750]) for (const [a, b] of [[-half + 80, at(0) - 118], ...Array.from({ length: 5 }, (_, i) => [at(i) + 118, at(i + 1) - 118]), [at(5) + 118, half - 80]]) s.shape("frame", rect(a, z, b, z + 60), "secondary");
+  for (const z of [z0 + 480, z1 - 470]) for (const [a, b] of [[-half + 80, at(0) - 118], ...Array.from({ length: U.modules - 1 }, (_, i) => [at(i) + 118, at(i + 1) - 118]), [at(U.modules - 1) + 118, half - 80]]) s.shape("frame", rect(a, z, b, z + 60), "secondary");
   for (let i = 0; i < U.modules; i++) {
     const x = at(i);
     s.shape("module", rect(x - 110, z0 + 60, x + 110, z1 - 60));
@@ -294,7 +315,7 @@ function skidElevation() {
       s.shape("clamp", rect(x - 128, Math.min(z, z + k * 60), x + 128, Math.max(z, z + k * 60)));
       s.line("cap", [[x - 110, z + k * 60], [x - 34, z + k * 130], [x - 34, z + k * 190]]); s.line("cap", [[x + 110, z + k * 60], [x + 34, z + k * 130], [x + 34, z + k * 190]]);
     }
-    for (const z of [900, 1750]) s.shape("strap", rect(x - 118, z, x + 118, z + 60), "secondary");
+    for (const z of [z0 + 480, z1 - 470]) s.shape("strap", rect(x - 118, z, x + 118, z + 60), "secondary");
     s.shape("permeate", rect(x - 40, z1 - 330, x + 40, z1 - 250));
   }
   const pipe = (id, z, r, out) => { s.shape(id, rect(-half + 120, z - r, out - 26, z + r)); s.shape(id, rect(out - 26, z - r - 40, out, z + r + 40)); };
@@ -321,8 +342,8 @@ function skidEnd() {
 function skidPlan() {
   const s = sheet(), half = U.frame / 2, wide = U.wide / 2;
   s.shape("frame", rect(-half, -wide, half, wide)); s.shape("frame", rect(-half + 80, -wide + 80, half - 80, wide - 80));
-  const ways = [[-half + 120, at(0) - 128], ...Array.from({ length: 5 }, (_, i) => [at(i) + 128, at(i + 1) - 128])];
-  for (const y of [-80, 80]) { for (const [a, b] of ways) s.line("reject", [[a, y], [b, y]]); s.line("reject", [[at(5) + 128, y], [half + 234, y]]); }
+  const ways = [[-half + 120, at(0) - 128], ...Array.from({ length: U.modules - 1 }, (_, i) => [at(i) + 128, at(i + 1) - 128])];
+  for (const y of [-80, 80]) { for (const [a, b] of ways) s.line("reject", [[a, y], [b, y]]); s.line("reject", [[at(U.modules - 1) + 128, y], [half + 234, y]]); }
   s.line("reject", [[-half + 120, -80], [-half + 120, 80]]); s.shape("reject", rect(half + 234, -120, half + 260, 120));
   for (let i = 0; i < U.modules; i++) { s.circle("module", at(i), 0, 128); s.circle("cap", at(i), 0, 34); s.line("permeate", [[at(i) - 40, 122], [at(i) - 40, 190]]); s.line("permeate", [[at(i) + 40, 122], [at(i) + 40, 190]]); }
   s.shape("header", rect(-half + 120, 190, half + 234, 290)); s.shape("header", rect(half + 234, 150, half + 260, 330));
@@ -350,21 +371,26 @@ export const MEMBRANE_SKID = {
   },
   sizes: U,
   views: { section: moduleSection, detail: fibreSection, elevation: skidElevation, end: skidEnd, plan: skidPlan },
-  table: [["Module", "⌀ 220 × 1800 mm"], ["Modules", "6 at 340 mm"], ["Frame", "2300 × 900 × 2500 mm"], ["Feed and reject headers", "160 mm"], ["Permeate header", "100 mm"]],
-  layout: {
+  adjust: {
+    settings: [{ key: "modules", name: "Modules", unit: "", min: 2, max: 10, step: 1, value: 6, whole: true, on: "outside", along: "x" },
+      { key: "long", name: "Length", unit: "mm", min: 1200, max: 2200, step: 50, value: 1800, on: "outside", along: "y" }],
+    resize: ({ modules, long }) => ({ modules, long, frame: modules * U.pitch + 260, high: long + 700 }), put: (sizes) => { U = sizes; },
+  },
+  table: () => [["Module", `⌀ 220 × ${U.long} mm`], ["Modules", `${U.modules} at 340 mm`], ["Frame", `${U.frame} × 900 × ${U.high} mm`], ["Feed and reject headers", "160 mm"], ["Permeate header", "100 mm"]],
+  layout: (half = U.frame / 2, scale = 0.1 * Math.min(1, 2300 / U.frame, 2500 / U.high)) => ({
     section: { placements: [["section", 0.305, [205, 220]], ["detail", 0.62, [430, 262]]],
       callouts: [["left", [-107, 150]], ["left", [-84, -170]], ["left", [-95, -410]], ["left", [70, 530]], ["left", [-122, 440]], ["left", [-40, -608]], ["right", [189, 243]], ["left", [-40, 608]], ["right", [48, -60], 330, 1]],
       arrows: [{ from: [0, -700], to: [0, -640] }, { from: [0, 640], to: [0, 700] }, { from: [215, 283], to: [285, 283] },
         { on: 1, from: [0, -135], to: [0, -85] }, ...[-90, 0, 90].flatMap((z) => [{ on: 1, from: [40, z], to: [100, z] }, { on: 1, from: [-40, z], to: [-100, z] }])] },
     outside: {
-      title: "The skid from its side, its end and above", placements: [["elevation", 0.1, [170, 286]], ["end", 0.1, [440, 286]], ["plan", 0.1, [170, 372]]],
-      axes: [[1, [0, -90], [0, 2580]], [2, [-1250, 0], [1500, 0]]],
+      title: "The skid from its side, its end and above", placements: [["elevation", scale, [170, 286]], ["end", scale, [440, 286]], ["plan", scale, [170, 372]]],
+      axes: [[1, [0, -90], [0, U.high + 80]], [2, [-half - 100, 0], [half + 350, 0]]],
       dimensions: [
-        { axis: "y", from: [-1350, 0], to: [-1150, 2500], position: 24, text: "2500", beside: true },
+        { axis: "y", from: [-half - 200, 0], to: [-half, U.high], position: 159 - (half + 200) * scale, text: String(U.high), beside: true },
         { on: 1, axis: "x", from: [-450, 0], to: [450, 0], position: 322, text: "900" },
-        { on: 2, axis: "x", from: [-1150, -450], to: [1150, -450], position: 432, text: "2300", beside: false },
+        { on: 2, axis: "x", from: [-half, -450], to: [half, -450], position: 432, text: String(U.frame), beside: false },
       ],
-      labels: [{ at: [1500, 2560], text: "Reject" }, { at: [1540, 2040], text: "Permeate" }, { at: [1500, 330], text: "Feed" }],
+      labels: [{ at: [half + 350, U.high + 60], text: "Reject" }, { at: [half + 390, U.long + 240], text: "Permeate" }, { at: [half + 350, 330], text: "Feed" }],
     },
-  },
+  }),
 };
