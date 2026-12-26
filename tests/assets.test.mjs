@@ -250,3 +250,16 @@ test("a close-up shows its place in the section, stays inside its window, and nu
   const numbers = (settings) => assetSheet("pump-submersible", { settings }).details.at(-1).callouts.map(({ number }) => number);
   assert.ok(numbers().includes(10) && !numbers({ lift: 600 }).includes(10) && numbers({ lift: 600 }).includes(12));
 });
+
+test("a section line that moves in steps draws what one placed there at once does", () => {
+  const all = (model, sheet) => assetDrawings(model, { equipment: true, cutMarks: false, sheet }).map(({ svg }) => svg);
+  const tank = () => createStructureModel("mbbr-reactor", { construction: true });
+  let moved = tank();
+  for (const [id, at] of [["A-A", 1], ["A-A", 2.5], ["B-B", 4], ["A-A", 5], ["B-B", 7.5]]) {
+    moved = moveCut(moved, id, at);
+    const alone = moved.cuts.reduce((made, { id: one, perpendicular }) => moveCut(made, one, perpendicular), tank());
+    const sheet = assetSheet(moved, { equipment: true }), before = JSON.stringify(sheet.figures);
+    assert.deepEqual(all(moved, sheet), all(alone), `${id} at ${at}`);
+    assert.equal(JSON.stringify(sheet.figures), before, "drawing leaves the sheet as it was");
+  }
+});
