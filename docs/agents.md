@@ -77,7 +77,7 @@ So the inline mode is:
 
 | Step | Piece | Notes |
 |---|---|---|
-| 1 | One port vocabulary | Ports are named three ways today: catalogue `portNames` (103 of 149 entries have none, legacy pumps included), Family 07 `interfaces`, and Family 09 structure `port.id`. Scenes need one. |
+| 1 | One port vocabulary | **Done.** `placed.port(name)`, `placed.connections` and `connections` in the catalogue use the same words for every symbol. See `docs/ports.md`. Tanks (Family 09) keep `port.id`, named by what flows through. |
 | 2 | `inline` render profile | **Done.** `profile: "inline"` in `render` and `svgDoc`. Knockout mask IDs are scoped per drawing. See "Plotter alignment". |
 | 3 | `src/scene.mjs`, `schema/scene.schema.json` | `validateScene`, `renderScene`. Pure, with no DOM and no fs. Start with Family 09 structures, which the tank and SBR widgets needed. |
 | 4 | Inline snippet builder and parity tests | Size budget a few KB per drawing. |

@@ -66,16 +66,16 @@ export function symbolOptions(id) {
 
 /**
  * A symbol as a standalone SVG, cropped to its ink. `closed` for the symbols that have states, `scale` for how large it is
- * shown, and `profile` and `theme` as in `svgDoc`. Answers `{ svg, width, height, ports }` with the ports in the SVG's own units.
+ * shown, and `profile` and `theme` as in `svgDoc`. Answers `{ svg, width, height, ports }` with the ports, by name, in the SVG's own units.
  */
 export function symbolSvg(id, { closed, scale = 4, profile, theme, ...options } = {}) {
   const symbol = byId[id], drawn = { ...symbolOptions(id), ...(closed !== undefined && { closed }), ...options };
   if (closed !== undefined && !symbol.states) throw new RangeError(`${id} has no open and closed states`);
   const [left, top, right, bottom] = shapeBounds(placeSymbol(id, { x: 0, y: 0 }, drawn).shapes);
   const x = Math.ceil(PAD - left), y = Math.ceil(PAD - top), width = Math.ceil(x + right + PAD), height = Math.ceil(y + bottom + PAD);
-  const { shapes, ports = [], portNames } = placeSymbol(id, { x, y }, drawn), name = `${symbol.name}${closed === undefined ? "" : `, ${symbol.stateLabels?.[closed ? 1 : 0].toLowerCase() ?? (closed ? "closed" : "open")}`}`;
+  const { shapes, connections } = placeSymbol(id, { x, y }, drawn), name = `${symbol.name}${closed === undefined ? "" : `, ${symbol.stateLabels?.[closed ? 1 : 0].toLowerCase() ?? (closed ? "closed" : "open")}`}`;
   const svg = svgDoc(`${id}${closed ? "-closed" : ""}`, name, `P&ID symbol. Source: ${symbol.src.map(({ std, ref }) => [std, ref].filter(Boolean).join(" ")).join("; ")}.`, render(shapes, { profile }), { profile, theme, width, height });
   return { svg: svg.replace(`width="${width}" height="${height}" role`, `width="${width * scale}" height="${height * scale}" role`), name, width, height,
-    ports: ports.map((point, i) => ({ ...(portNames?.[i] && { name: portNames[i] }), at: Array.isArray(point) ? point : point.point ?? point.at })) };
+    ports: connections.map(({ name, at }) => ({ name, at })) };
 }
 

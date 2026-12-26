@@ -1,5 +1,5 @@
 {
- "about": "P&ID symbols for water and wastewater treatment drafts. Units: Plotter canvas units, symbol local origin (0, 0); use port and flow metadata for direction. Valve variants depict normal state; see docs/family-02.md for valves and docs/family-04.md for gates and weirs. See docs/family-05.md for instrument modes, docs/family-06.md for primary elements and measuring views, and docs/family-07.md for pump variants and equipment views. See docs/family-08.md for provisional screening and grit.",
+ "about": "P&ID symbols for water and wastewater treatment drafts. Units: Plotter canvas units, symbol local origin (0, 0). connections lists the points where lines join by their shared names (docs/ports.md), as placeSymbol(id).port(name) answers them; portNames keeps each family's own names. Use port and flow metadata for direction. Valve variants depict normal state; see docs/family-02.md for valves and docs/family-04.md for gates and weirs. See docs/family-05.md for instrument modes, docs/family-06.md for primary elements and measuring views, and docs/family-07.md for pump variants and equipment views. See docs/family-08.md for provisional screening and grit.",
  "sources": {
   "IS 3232": "IS 3232:1999 Recommendations on graphical symbols for process flow diagrams, piping and instrumentation diagrams (BIS), by symbol number",
   "ISA-5.1": "ANSI/ISA-5.1-2009 Instrumentation symbols and identification",
@@ -401,6 +401,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/line-process.svg",
@@ -459,6 +481,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -526,6 +570,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/line-electric.svg",
@@ -589,6 +655,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -666,6 +754,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/line-pneumatic.svg",
@@ -734,6 +844,32 @@
     "left",
     "right",
     "bottom"
+   ],
+   "connections": [
+    {
+     "name": "left",
+     "at": [
+      -12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      10
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -820,6 +956,40 @@
     "right",
     "top",
     "bottom"
+   ],
+   "connections": [
+    {
+     "name": "left",
+     "at": [
+      -12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -12
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      12
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -920,6 +1090,40 @@
     "top",
     "bottom"
    ],
+   "connections": [
+    {
+     "name": "left",
+     "at": [
+      -12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      12,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -12
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      12
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/crossover.svg",
@@ -998,6 +1202,18 @@
    "portNames": [
     "out"
    ],
+   "connections": [
+    {
+     "name": "out",
+     "at": [
+      18,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/inflow.svg",
@@ -1046,6 +1262,18 @@
    ],
    "portNames": [
     "in"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -18,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1096,6 +1324,18 @@
    "portNames": [
     "in"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/dead-end.svg",
@@ -1138,6 +1378,7 @@
    ],
    "ports": [],
    "portNames": [],
+   "connections": [],
    "files": [
     {
      "file": "svg/water-level.svg",
@@ -1185,6 +1426,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1245,6 +1508,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      -3
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1307,6 +1592,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      3
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/fitting-reducer-eccentric-flat-bottom.svg",
@@ -1368,6 +1675,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/fitting-flanged-joint.svg",
@@ -1428,6 +1757,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -16,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      16,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/fitting-flexible-coupling.svg",
@@ -1487,6 +1838,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1555,6 +1928,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1701,6 +2096,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -1885,6 +2302,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "state": "open",
@@ -2064,6 +2503,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "state": "open",
@@ -2227,6 +2688,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -5,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      5,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -2401,6 +2884,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -4,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      4,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "state": "open",
@@ -2555,6 +3060,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -7,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      7,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-check.svg",
@@ -2676,6 +3203,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -2824,6 +3373,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      0,
+      8
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-angle.svg",
@@ -2938,6 +3509,36 @@
     "in",
     "out",
     "branch"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "branch",
+     "at": [
+      0,
+      8
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -3073,6 +3674,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      0,
+      8
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-relief.svg",
@@ -3173,6 +3796,18 @@
    "portNames": [
     "process"
    ],
+   "connections": [
+    {
+     "name": "process",
+     "at": [
+      0,
+      8
+     ],
+     "also": [
+      "in"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-air.svg",
@@ -3271,6 +3906,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -3434,6 +4091,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "state": "open",
@@ -3566,6 +4245,18 @@
    "portNames": [
     "out"
    ],
+   "connections": [
+    {
+     "name": "out",
+     "at": [
+      0,
+      -16
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-foot.svg",
@@ -3672,6 +4363,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -3938,6 +4651,18 @@
    "portNames": [
     "process"
    ],
+   "connections": [
+    {
+     "name": "process",
+     "at": [
+      0,
+      16
+     ],
+     "also": [
+      "in"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-air-combination.svg",
@@ -4039,6 +4764,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -4212,6 +4959,36 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -17
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/valve-control.svg",
@@ -4230,6 +5007,13 @@
        "at": [
         19,
         20
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        11,
+        3
        ]
       }
      ]
@@ -4274,6 +5058,28 @@
      8,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -4341,6 +5147,36 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -23
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/act-motor.svg",
@@ -4359,6 +5195,13 @@
        "at": [
         19,
         28
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        11,
+        5
        ]
       }
      ]
@@ -4418,6 +5261,36 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -20
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/act-solenoid.svg",
@@ -4436,6 +5309,13 @@
        "at": [
         19,
         26
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        11,
+        6
        ]
       }
      ]
@@ -4491,6 +5371,36 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -17
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/act-diaphragm.svg",
@@ -4509,6 +5419,13 @@
        "at": [
         19,
         20
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        11,
+        3
        ]
       }
      ]
@@ -4544,12 +5461,30 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-hand-t.svg",
      "width": 16,
      "height": 6,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        8,
+        3
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4591,12 +5526,30 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-handwheel.svg",
      "width": 22,
      "height": 12,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        11,
+        6
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4639,12 +5592,30 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-lever.svg",
      "width": 20,
      "height": 16,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        3,
+        13
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4687,12 +5658,30 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-gearbox.svg",
      "width": 24,
      "height": 21,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        15,
+        17
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4749,12 +5738,45 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-motor.svg",
      "width": 20,
      "height": 22,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        10,
+        19
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        10,
+        5
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4814,12 +5836,45 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -12
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-solenoid.svg",
      "width": 18,
      "height": 21,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        9,
+        18
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        9,
+        6
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4875,12 +5930,45 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-diaphragm.svg",
      "width": 20,
      "height": 13,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        10,
+        10
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        10,
+        3
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4922,12 +6010,45 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-pneumatic-cylinder.svg",
      "width": 138,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        69,
+        17
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        69,
+        3
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -4980,12 +6101,45 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "signal",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-hydraulic-cylinder.svg",
      "width": 138,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        69,
+        17
+       ]
+      },
+      {
+       "name": "signal",
+       "at": [
+        69,
+        3
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -5038,12 +6192,30 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/operator-float.svg",
      "width": 28,
      "height": 16,
-     "ports": []
+     "ports": [
+      {
+       "name": "mount",
+       "at": [
+        3,
+        13
+       ]
+      }
+     ]
     }
    ],
    "verification": "Exact geometry not standards-verified",
@@ -5093,6 +6265,7 @@
     }
    ],
    "ports": [],
+   "connections": [],
    "files": [
     {
      "file": "svg/modifier-spring-return.svg",
@@ -5155,6 +6328,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -2.5,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      2.5,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -5291,6 +6486,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -2.5,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      2.5,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "state": "open",
@@ -5401,6 +6618,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -7,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      7,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/gate-flap.svg",
@@ -5482,6 +6721,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -5,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      5,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/gate-weir-adjustable.svg",
@@ -5561,6 +6822,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -10,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      10,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -5652,6 +6935,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -4,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      4,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -5779,6 +7084,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/weir.svg",
@@ -5854,6 +7181,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/weir-rectangular.svg",
@@ -5925,6 +7274,28 @@
     "in",
     "out"
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/weir-trapezoidal.svg",
@@ -5995,6 +7366,28 @@
    "portNames": [
     "in",
     "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -6068,12 +7461,59 @@
      -14
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      14
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-field.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -6238,12 +7678,59 @@
      -16
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      16
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -16
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-panel.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -6442,12 +7929,59 @@
      -14
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      14
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-local.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -6671,12 +8205,59 @@
      -16
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      16
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -16
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-scada.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -6873,12 +8454,59 @@
      -14
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      14
+     ],
+     "also": []
+    },
+    {
+     "name": "top",
+     "at": [
+      0,
+      -14
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-plc.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -7002,12 +8630,59 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "left",
+     "at": [
+      -10,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      10,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-interlock.svg",
      "width": 26,
      "height": 26,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        13,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        23,
+        13
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        13,
+        23
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        13
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -7110,12 +8785,51 @@
      10
     ]
    ],
+   "connections": [
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      10
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-transmitter-is.svg",
      "width": 26,
      "height": 26,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        13,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        23,
+        13
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        13,
+        23
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        13
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -7195,12 +8909,75 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      -14.722431864335457
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      17,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      14.722431864335457
+     ],
+     "also": []
+    },
+    {
+     "name": "left",
+     "at": [
+      -17,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-computer.svg",
      "width": 40,
      "height": 36,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        20,
+        3.277568135664543
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        37,
+        18
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        20,
+        32.722431864335455
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        18
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -7388,12 +9165,75 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      -16
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      16,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      16
+     ],
+     "also": []
+    },
+    {
+     "name": "left",
+     "at": [
+      -16,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-panel-inaccessible.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -7688,12 +9528,75 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      -16
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      16,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      16
+     ],
+     "also": []
+    },
+    {
+     "name": "left",
+     "at": [
+      -16,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-local-inaccessible.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -8091,12 +9994,75 @@
     }
    ],
    "ports": [],
+   "connections": [
+    {
+     "name": "top",
+     "at": [
+      0,
+      -16
+     ],
+     "also": []
+    },
+    {
+     "name": "right",
+     "at": [
+      16,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "bottom",
+     "at": [
+      0,
+      16
+     ],
+     "also": []
+    },
+    {
+     "name": "left",
+     "at": [
+      -16,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/inst-shared-field.svg",
      "width": 38,
      "height": 38,
-     "ports": []
+     "ports": [
+      {
+       "name": "top",
+       "at": [
+        19,
+        3
+       ]
+      },
+      {
+       "name": "right",
+       "at": [
+        35,
+        19
+       ]
+      },
+      {
+       "name": "bottom",
+       "at": [
+        19,
+        35
+       ]
+      },
+      {
+       "name": "left",
+       "at": [
+        3,
+        19
+       ]
+      }
+     ]
     }
    ],
    "instrument": {
@@ -8305,6 +10271,36 @@
      -7
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-mag.svg",
@@ -8473,6 +10469,16 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -8
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-ultrasonic.svg",
@@ -8577,6 +10583,16 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -10
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-float.svg",
@@ -8680,6 +10696,16 @@
      -12
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -12
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-hydrostatic.svg",
@@ -8782,6 +10808,28 @@
      14,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -8911,6 +10959,28 @@
      12,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -9046,6 +11116,36 @@
      -7
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-flow-ultrasonic.svg",
@@ -9171,6 +11271,36 @@
      0,
      -7
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -9315,6 +11445,36 @@
      0,
      -7
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -9476,6 +11636,36 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -8
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-flow-coriolis.svg",
@@ -9598,6 +11788,28 @@
      -18
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      0,
+      18
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      0,
+      -18
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-flow-variable-area.svg",
@@ -9705,6 +11917,28 @@
      20,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -9922,6 +12156,16 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -8
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-level-ultrasonic.svg",
@@ -10013,6 +12257,16 @@
      0,
      -8
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -8
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -10106,6 +12360,16 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -10
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-level-guided-radar.svg",
@@ -10198,6 +12462,16 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -10
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-level-conductivity.svg",
@@ -10281,6 +12555,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -10369,6 +12653,24 @@
      0,
      -7
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    },
+    {
+     "name": "mount",
+     "at": [
+      0,
+      -7
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -10477,6 +12779,36 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -18,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      18,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -10598,6 +12930,38 @@
      -11
     ]
    ],
+   "connections": [
+    {
+     "name": "sample-in",
+     "at": [
+      -18,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet"
+     ]
+    },
+    {
+     "name": "sample-out",
+     "at": [
+      18,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -11
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-cabinet.svg",
@@ -10713,6 +13077,28 @@
      0,
      -12
     ]
+   ],
+   "connections": [
+    {
+     "name": "process",
+     "at": [
+      0,
+      0
+     ],
+     "also": [
+      "in"
+     ]
+    },
+    {
+     "name": "impulse",
+     "at": [
+      0,
+      -12
+     ],
+     "also": [
+      "instrument"
+     ]
+    }
    ],
    "files": [
     {
@@ -10832,6 +13218,26 @@
      -20
     ]
    ],
+   "connections": [
+    {
+     "name": "process",
+     "at": [
+      0,
+      0
+     ],
+     "also": [
+      "in"
+     ]
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -20
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-diaphragm-seal.svg",
@@ -10932,6 +13338,24 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "mount",
+     "at": [
+      0,
+      0
+     ],
+     "also": []
+    },
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -11043,6 +13467,29 @@
      0,
      -19
     ]
+   ],
+   "connections": [
+    {
+     "name": "process",
+     "at": [
+      0,
+      0
+     ],
+     "also": [
+      "in"
+     ]
+    },
+    {
+     "name": "sample-out",
+     "at": [
+      0,
+      -19
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -11190,6 +13637,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -11392,6 +13849,16 @@
      -15
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-ph.svg",
@@ -11592,6 +14059,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -11802,6 +14279,16 @@
      -15
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-conductivity.svg",
@@ -12002,6 +14489,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -12220,6 +14717,16 @@
      -15
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-turbidity.svg",
@@ -12428,6 +14935,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -12638,6 +15155,16 @@
      -15
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-ammonium.svg",
@@ -12847,6 +15374,16 @@
      -15
     ]
    ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/fe-analysis-nitrate.svg",
@@ -13055,6 +15592,16 @@
      0,
      -15
     ]
+   ],
+   "connections": [
+    {
+     "name": "instrument",
+     "at": [
+      0,
+      -15
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -13273,6 +15820,31 @@
      -9
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -9,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      14,
+      -9
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-centrifugal.svg",
@@ -13280,12 +15852,14 @@
      "height": 24,
      "ports": [
       {
+       "name": "suction",
        "at": [
         3,
         12
        ]
       },
       {
+       "name": "discharge",
        "at": [
         26,
         3
@@ -13399,6 +15973,19 @@
      12,
      -16
     ]
+   ],
+   "connections": [
+    {
+     "name": "discharge",
+     "at": [
+      12,
+      -16
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -13531,6 +16118,31 @@
      14,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -13683,6 +16295,31 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-dosing.svg",
@@ -13690,12 +16327,14 @@
      "height": 33,
      "ports": [
       {
+       "name": "suction",
        "at": [
         3,
         8
        ]
       },
       {
+       "name": "discharge",
        "at": [
         27,
         8
@@ -13848,6 +16487,31 @@
      16,
      0
     ]
+   ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -16,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      16,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
    ],
    "files": [
     {
@@ -14079,6 +16743,31 @@
      -9
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -9,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      14,
+      -9
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/blower-centrifugal.svg",
@@ -14250,6 +16939,31 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      0,
+      20
+     ],
+     "also": [
+      "intake",
+      "in",
+      "inlet"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      16,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-vertical-turbine.svg",
@@ -14257,7 +16971,7 @@
      "height": 45,
      "ports": [
       {
-       "name": "intake",
+       "name": "suction",
        "at": [
         10,
         42
@@ -14368,6 +17082,41 @@
      -14
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -23,
+      0
+     ],
+     "also": [
+      "inlet",
+      "in",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      23,
+      0
+     ],
+     "also": [
+      "outlet",
+      "out"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -14
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-inline.svg",
@@ -14375,14 +17124,14 @@
      "height": 30,
      "ports": [
       {
-       "name": "inlet",
+       "name": "suction",
        "at": [
         3,
         17
        ]
       },
       {
-       "name": "outlet",
+       "name": "discharge",
        "at": [
         49,
         17
@@ -14499,6 +17248,41 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -8
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-diaphragm.svg",
@@ -14520,7 +17304,7 @@
        ]
       },
       {
-       "name": "drive",
+       "name": "shaft",
        "at": [
         27,
         3
@@ -14622,6 +17406,41 @@
      -12
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      5
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      5
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -12
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-peristaltic.svg",
@@ -14643,7 +17462,7 @@
        ]
       },
       {
-       "name": "drive",
+       "name": "shaft",
        "at": [
         27,
         3
@@ -14789,6 +17608,41 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -10
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-rotary-lobe.svg",
@@ -14918,6 +17772,41 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -10
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-gear.svg",
@@ -14939,7 +17828,7 @@
        ]
       },
       {
-       "name": "drive",
+       "name": "shaft",
        "at": [
         27,
         3
@@ -15087,6 +17976,31 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-piston.svg",
@@ -15199,6 +18113,33 @@
      -12
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -18,
+      12
+     ],
+     "also": [
+      "lower-intake",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      18,
+      -12
+     ],
+     "also": [
+      "upper-discharge",
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-archimedes.svg",
@@ -15206,14 +18147,14 @@
      "height": 36,
      "ports": [
       {
-       "name": "lower_intake",
+       "name": "suction",
        "at": [
         3,
         29
        ]
       },
       {
-       "name": "upper_discharge",
+       "name": "discharge",
        "at": [
         39,
         5
@@ -15309,6 +18250,43 @@
      -22
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      0,
+      23
+     ],
+     "also": [
+      "liquid-intake",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "air",
+     "at": [
+      -15,
+      -5
+     ],
+     "also": [
+      "air-injection"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      0,
+      -22
+     ],
+     "also": [
+      "mixed-discharge",
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-airlift.svg",
@@ -15316,21 +18294,21 @@
      "height": 51,
      "ports": [
       {
-       "name": "liquid_intake",
+       "name": "suction",
        "at": [
         18,
         48
        ]
       },
       {
-       "name": "air_injection",
+       "name": "air",
        "at": [
         3,
         20
        ]
       },
       {
-       "name": "mixed_discharge",
+       "name": "discharge",
        "at": [
         18,
         3
@@ -15486,6 +18464,40 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "motive",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "motive-fluid"
+     ]
+    },
+    {
+     "name": "suction",
+     "at": [
+      0,
+      17
+     ],
+     "also": [
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "mixed-discharge",
+      "out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-eductor.svg",
@@ -15493,7 +18505,7 @@
      "height": 31,
      "ports": [
       {
-       "name": "motive_fluid",
+       "name": "motive",
        "at": [
         3,
         11
@@ -15507,7 +18519,7 @@
        ]
       },
       {
-       "name": "mixed_discharge",
+       "name": "discharge",
        "at": [
         51,
         11
@@ -15609,6 +18621,43 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -23,
+      0
+     ],
+     "also": [
+      "air-inlet",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      23,
+      0
+     ],
+     "also": [
+      "air-outlet",
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -10
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/blower-screw.svg",
@@ -15616,14 +18665,14 @@
      "height": 26,
      "ports": [
       {
-       "name": "air_inlet",
+       "name": "suction",
        "at": [
         3,
         13
        ]
       },
       {
-       "name": "air_outlet",
+       "name": "discharge",
        "at": [
         49,
         13
@@ -15732,6 +18781,43 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "air-inlet",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "air-outlet",
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -8
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/blower-multistage.svg",
@@ -15739,14 +18825,14 @@
      "height": 22,
      "ports": [
       {
-       "name": "air_inlet",
+       "name": "suction",
        "at": [
         3,
         11
        ]
       },
       {
-       "name": "air_outlet",
+       "name": "discharge",
        "at": [
         51,
         11
@@ -15891,6 +18977,43 @@
      -10
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "air-inlet",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "air-outlet",
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "shaft",
+     "at": [
+      0,
+      -10
+     ],
+     "also": [
+      "drive"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/compressor-piston.svg",
@@ -15898,14 +19021,14 @@
      "height": 26,
      "ports": [
       {
-       "name": "air_inlet",
+       "name": "suction",
        "at": [
         3,
         13
        ]
       },
       {
-       "name": "air_outlet",
+       "name": "discharge",
        "at": [
         51,
         13
@@ -16028,6 +19151,41 @@
      11
     ]
    ],
+   "connections": [
+    {
+     "name": "suction",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "gas-inlet",
+      "in",
+      "inlet",
+      "intake"
+     ]
+    },
+    {
+     "name": "discharge",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "gas-outlet",
+      "out",
+      "outlet"
+     ]
+    },
+    {
+     "name": "seal-liquid",
+     "at": [
+      0,
+      11
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/pump-liquid-ring.svg",
@@ -16035,21 +19193,21 @@
      "height": 28,
      "ports": [
       {
-       "name": "gas_inlet",
+       "name": "suction",
        "at": [
         3,
         14
        ]
       },
       {
-       "name": "gas_outlet",
+       "name": "discharge",
        "at": [
         51,
         14
        ]
       },
       {
-       "name": "seal_liquid",
+       "name": "seal-liquid",
        "at": [
         27,
         25
@@ -16177,6 +19335,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "shaft",
+     "at": [
+      8,
+      0
+     ],
+     "also": [
+      "drive"
+     ]
+    },
+    {
+     "name": "power",
+     "at": [
+      -8,
+      0
+     ],
+     "also": [
+      "electric-supply"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-electric-motor.svg",
@@ -16191,7 +19371,7 @@
        ]
       },
       {
-       "name": "electric_supply",
+       "name": "power",
        "at": [
         3,
         13
@@ -16309,6 +19489,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "shaft-in",
+     "at": [
+      -10,
+      0
+     ],
+     "also": [
+      "input-shaft"
+     ]
+    },
+    {
+     "name": "shaft-out",
+     "at": [
+      10,
+      0
+     ],
+     "also": [
+      "output-shaft"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-gearbox.svg",
@@ -16316,14 +19518,14 @@
      "height": 24,
      "ports": [
       {
-       "name": "input_shaft",
+       "name": "shaft-in",
        "at": [
         3,
         12
        ]
       },
       {
-       "name": "output_shaft",
+       "name": "shaft-out",
        "at": [
         23,
         12
@@ -16441,6 +19643,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "shaft-in",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "shaft-a"
+     ]
+    },
+    {
+     "name": "shaft-out",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "shaft-b"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-coupling.svg",
@@ -16448,14 +19672,14 @@
      "height": 18,
      "ports": [
       {
-       "name": "shaft_a",
+       "name": "shaft-in",
        "at": [
         3,
         9
        ]
       },
       {
-       "name": "shaft_b",
+       "name": "shaft-out",
        "at": [
         51,
         9
@@ -16547,6 +19771,36 @@
      -11
     ]
    ],
+   "connections": [
+    {
+     "name": "power-in",
+     "at": [
+      -14,
+      0
+     ],
+     "also": [
+      "electric-in"
+     ]
+    },
+    {
+     "name": "power-out",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "electric-out"
+     ]
+    },
+    {
+     "name": "control",
+     "at": [
+      0,
+      -11
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-vfd.svg",
@@ -16554,14 +19808,14 @@
      "height": 28,
      "ports": [
       {
-       "name": "electric_in",
+       "name": "power-in",
        "at": [
         3,
         14
        ]
       },
       {
-       "name": "electric_out",
+       "name": "power-out",
        "at": [
         31,
         14
@@ -16720,6 +19974,26 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "shaft",
+     "at": [
+      14,
+      0
+     ],
+     "also": [
+      "drive"
+     ]
+    },
+    {
+     "name": "fuel",
+     "at": [
+      -14,
+      0
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-diesel.svg",
@@ -16858,6 +20132,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "power",
+     "at": [
+      0,
+      -14
+     ],
+     "also": [
+      "electric-supply"
+     ]
+    },
+    {
+     "name": "mount",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "integral-mount"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/drive-integral-motor.svg",
@@ -16865,14 +20161,14 @@
      "height": 30,
      "ports": [
       {
-       "name": "electric_supply",
+       "name": "power",
        "at": [
         15,
         3
        ]
       },
       {
-       "name": "integral_mount",
+       "name": "mount",
        "at": [
         27,
         17
@@ -16996,6 +20292,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/accessory-suction-strainer.svg",
@@ -17003,14 +20321,14 @@
      "height": 20,
      "ports": [
       {
-       "name": "inlet",
+       "name": "in",
        "at": [
         3,
         10
        ]
       },
       {
-       "name": "outlet",
+       "name": "out",
        "at": [
         51,
         10
@@ -17094,6 +20412,16 @@
      0,
      12
     ]
+   ],
+   "connections": [
+    {
+     "name": "branch",
+     "at": [
+      0,
+      12
+     ],
+     "also": []
+    }
    ],
    "files": [
     {
@@ -17181,6 +20509,30 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "ambient-inlet",
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "filtered-air-out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/accessory-air-filter.svg",
@@ -17188,14 +20540,14 @@
      "height": 24,
      "ports": [
       {
-       "name": "ambient_inlet",
+       "name": "in",
        "at": [
         3,
         12
        ]
       },
       {
-       "name": "filtered_air_out",
+       "name": "out",
        "at": [
         51,
         12
@@ -17284,6 +20636,30 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "gas-in",
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "gas-out",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/accessory-silencer.svg",
@@ -17291,14 +20667,14 @@
      "height": 20,
      "ports": [
       {
-       "name": "gas_in",
+       "name": "in",
        "at": [
         3,
         10
        ]
       },
       {
-       "name": "gas_out",
+       "name": "out",
        "at": [
         51,
         10
@@ -17387,6 +20763,30 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -24,
+      0
+     ],
+     "also": [
+      "end-a",
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      24,
+      0
+     ],
+     "also": [
+      "end-b",
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/accessory-expansion-bellows.svg",
@@ -17394,14 +20794,14 @@
      "height": 20,
      "ports": [
       {
-       "name": "end_a",
+       "name": "in",
        "at": [
         3,
         10
        ]
       },
       {
-       "name": "end_b",
+       "name": "out",
        "at": [
         51,
         10
@@ -17491,6 +20891,7 @@
     }
    ],
    "ports": [],
+   "connections": [],
    "files": [
     {
      "file": "svg/screen-bar.svg",
@@ -17533,6 +20934,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      12,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/screen-fine.svg",
@@ -17540,12 +20963,14 @@
      "height": 20,
      "ports": [
       {
+       "name": "in",
        "at": [
         3,
         10
        ]
       },
       {
+       "name": "out",
        "at": [
         27,
         10
@@ -17591,6 +21016,28 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -15,
+      8
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      15,
+      -8
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/conveyor-screw.svg",
@@ -17598,12 +21045,14 @@
      "height": 26,
      "ports": [
       {
+       "name": "in",
        "at": [
         4,
         21
        ]
       },
       {
+       "name": "out",
        "at": [
         34,
         5
@@ -17642,6 +21091,28 @@
      -8
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -12,
+      -2
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      15,
+      -8
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/grit-classifier.svg",
@@ -17649,12 +21120,14 @@
      "height": 26,
      "ports": [
       {
+       "name": "in",
        "at": [
         7,
         11
        ]
       },
       {
+       "name": "out",
        "at": [
         34,
         5
@@ -17696,6 +21169,36 @@
      -12
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -14,
+      -8
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "grit",
+     "at": [
+      0,
+      12
+     ],
+     "also": []
+    },
+    {
+     "name": "out",
+     "at": [
+      0,
+      -12
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/grit-separator.svg",
@@ -17703,18 +21206,21 @@
      "height": 30,
      "ports": [
       {
+       "name": "in",
        "at": [
         3,
         7
        ]
       },
       {
+       "name": "grit",
        "at": [
         17,
         27
        ]
       },
       {
+       "name": "out",
        "at": [
         17,
         3
@@ -17748,6 +21254,18 @@
      -6
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      0,
+      -6
+     ],
+     "also": [
+      "inlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/container.svg",
@@ -17755,6 +21273,7 @@
      "height": 18,
      "ports": [
       {
+       "name": "in",
        "at": [
         15,
         3
@@ -17784,6 +21303,7 @@
     }
    ],
    "ports": [],
+   "connections": [],
    "files": [
     {
      "file": "svg/mixer.svg",
@@ -17838,6 +21358,28 @@
      0
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -16,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      16,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/mixer-static.svg",
@@ -17845,12 +21387,14 @@
      "height": 16,
      "ports": [
       {
+       "name": "in",
        "at": [
         3,
         8
        ]
       },
       {
+       "name": "out",
        "at": [
         35,
         8
@@ -17896,6 +21440,28 @@
      -6
     ]
    ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -16,
+      -6
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      16,
+      -6
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/tank-open.svg",
@@ -17903,12 +21469,14 @@
      "height": 27,
      "ports": [
       {
+       "name": "in",
        "at": [
         3,
         8
        ]
       },
       {
+       "name": "out",
        "at": [
         35,
         8
@@ -17947,6 +21515,16 @@
      -12
     ]
    ],
+   "connections": [
+    {
+     "name": "air",
+     "at": [
+      -16,
+      -12
+     ],
+     "also": []
+    }
+   ],
    "files": [
     {
      "file": "svg/diffuser-grid.svg",
@@ -17954,6 +21532,7 @@
      "height": 24,
      "ports": [
       {
+       "name": "air",
        "at": [
         3,
         3
@@ -18005,6 +21584,18 @@
      10
     ]
    ],
+   "connections": [
+    {
+     "name": "out",
+     "at": [
+      10,
+      10
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
    "files": [
     {
      "file": "svg/decanter.svg",
@@ -18012,6 +21603,7 @@
      "height": 26,
      "ports": [
       {
+       "name": "out",
        "at": [
         23,
         21

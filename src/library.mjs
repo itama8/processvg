@@ -13,6 +13,7 @@
 //
 // Conventions agreed with the user: a valve or gate drawn filled is normally closed.
 
+import { connectionsOf, findPort } from "./ports.mjs";
 import { place, placePoint, round } from "./geometry.mjs";
 import { assembleValve, VALVES } from "./valves.mjs";
 import { GATES, GATE_ALIASES, composeEquipment } from "./gates.mjs";
@@ -372,8 +373,21 @@ export function migrateScreeningVariant(instance, variant) {
   return screeningMigration(byId, instance, variant);
 }
 
-/** Place a library symbol and its ports in the same drawing coordinate system. */
+/**
+ * Place a library symbol and its ports in the same drawing coordinate system. `placed.port("discharge")` answers the point of
+ * one port by name, and `placed.connections` lists them all. Neither shows up when a placed symbol is copied, compared or saved.
+ */
 export function placeSymbol(id, at = {}, options = {}) {
+  const placed = placeBare(id, at, options);
+  let connections;
+  const all = () => connections ??= connectionsOf(id, placed, at, byId);
+  return Object.defineProperties(placed, {
+    connections: { get: () => all().map((one) => ({ ...one, at: [...one.at], also: [...one.also] })) },
+    port: { value: (name) => findPort(id, all(), name) },
+  });
+}
+
+function placeBare(id, at, options) {
   if (Object.hasOwn(SCREENING_CANDIDATES, id)) {
     const archived = SCREENING_ARCHIVE_IDS.includes(id);
     if (options.variant === "candidate") return placeScreeningCandidate(id, at, options);

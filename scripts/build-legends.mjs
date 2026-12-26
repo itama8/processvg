@@ -94,7 +94,7 @@ const saved = Object.fromEntries(SYMBOLS.map(({ id, states }) => [id, (states ? 
 
 // Catalogue: geometry at scale 1, for other tools to place and connect.
 const catalogue = {
-  about: "P&ID symbols for water and wastewater treatment drafts. Units: Plotter canvas units, symbol local origin (0, 0); use port and flow metadata for direction. Valve variants depict normal state; see docs/family-02.md for valves and docs/family-04.md for gates and weirs. See docs/family-05.md for instrument modes, docs/family-06.md for primary elements and measuring views, and docs/family-07.md for pump variants and equipment views. See docs/family-08.md for provisional screening and grit.",
+  about: "P&ID symbols for water and wastewater treatment drafts. Units: Plotter canvas units, symbol local origin (0, 0). connections lists the points where lines join by their shared names (docs/ports.md), as placeSymbol(id).port(name) answers them; portNames keeps each family's own names. Use port and flow metadata for direction. Valve variants depict normal state; see docs/family-02.md for valves and docs/family-04.md for gates and weirs. See docs/family-05.md for instrument modes, docs/family-06.md for primary elements and measuring views, and docs/family-07.md for pump variants and equipment views. See docs/family-08.md for provisional screening and grit.",
   sources: {
     "IS 3232": "IS 3232:1999 Recommendations on graphical symbols for process flow diagrams, piping and instrumentation diagrams (BIS), by symbol number",
     "ISA-5.1": "ANSI/ISA-5.1-2009 Instrumentation symbols and identification",
@@ -112,6 +112,7 @@ const catalogue = {
     id: s.id, name: s.name, category: s.cat, sources: s.src, states: s.states ? ["open", "closed"] : undefined, tagged: s.tag || undefined,
     ports: s.ports,
     portNames: s.portNames,
+    connections: placeSymbol(s.id).connections,
     files: saved[s.id],
     connectivity: s.connectivity,
     verification: s.verification,

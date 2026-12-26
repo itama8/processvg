@@ -65,7 +65,7 @@ const { svg } = symbolSvg("valve-gate", { closed: true });
 
 ### Compose a P&ID from symbols and ports
 
-Place symbols on the 560 × 440 canvas and connect their returned ports with `routeLine`:
+Place symbols on the 560 × 440 canvas and join their ports by name with `routeLine`. The names are the same across the library ([`docs/ports.md`](docs/ports.md)):
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/compose-dark.gif">
@@ -77,9 +77,9 @@ Place symbols on the 560 × 440 canvas and connect their returned ports with `ro
 import { placeSymbol, routeLine, render, svgDoc } from "processvg";
 
 const pump = placeSymbol("pump-centrifugal", { x: 200, y: 220 });
-const [, discharge] = pump.ports;
+const discharge = pump.port("discharge");
 const valve = placeSymbol("valve-gate", { x: 300, y: discharge[1] }, { closed: false });
-const pipe = routeLine("line-flow", [discharge, valve.ports[0]]);
+const pipe = routeLine("line-flow", [discharge, valve.port("in")]);
 
 const body = render([
   ...pump.shapes,

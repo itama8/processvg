@@ -147,17 +147,17 @@ async function sectionLine(theme) {
 /** The README's first drawing, put together line by line beside the code that does it. */
 async function compose(theme) {
   const [ink, paper] = INK[theme], page = await open(theme, 1000, 330);
-  const pump = placeSymbol("pump-centrifugal", { x: 200, y: 220 }), [, discharge] = pump.ports, valve = placeSymbol("valve-gate", { x: 300, y: discharge[1] }, { closed: false });
-  const pipe = (part) => routeLine("line-flow", [discharge, [discharge[0] + (valve.ports[0][0] - discharge[0]) * part, discharge[1]]]).shapes;
+  const pump = placeSymbol("pump-centrifugal", { x: 200, y: 220 }), discharge = pump.port("discharge"), valve = placeSymbol("valve-gate", { x: 300, y: discharge[1] }, { closed: false });
+  const pipe = (part) => routeLine("line-flow", [discharge, [discharge[0] + (valve.port("in")[0] - discharge[0]) * part, discharge[1]]]).shapes;
   const steps = [
-    ['const pump = placeSymbol("pump-centrifugal",', "  { x: 200, y: 220 });", "const [, discharge] = pump.ports;"],
+    ['const pump = placeSymbol("pump-centrifugal",', "  { x: 200, y: 220 });", 'const discharge = pump.port("discharge");'],
     ['const valve = placeSymbol("valve-gate",', "  { x: 300, y: discharge[1] }, { closed: false });"],
-    ['const pipe = routeLine("line-flow",', "  [discharge, valve.ports[0]]);"],
+    ['const pipe = routeLine("line-flow",', "  [discharge, valve.port(\"in\")]);"],
     ['const label = { t: [200, 250, "P-101"] };'],
   ];
   const show = async (step, part, times) => {
     const shapes = [...pump.shapes, ...(step > 0 ? valve.shapes : []), ...(step > 1 ? pipe(part) : []), ...(step > 2 ? [{ t: [200, 250, "P-101"] }] : [])];
-    const open = step === 0 ? [discharge] : step === 1 ? [discharge, valve.ports[0]] : [];
+    const open = step === 0 ? [discharge] : step === 1 ? [discharge, valve.port("in")] : [];
     const drawing = step < 0 ? "" : inset(svgDoc("p", "", "", render(shapes)).replace("</svg>", `${open.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="2.4" fill="${paper}" />`).join("")}</svg>`), [540, 15, 450, 300], "165 172 165 110");
     let row = 0;
     const code = steps.map((lines, i) => lines.map((line) => `<text xml:space="preserve" x="24" y="${66 + 24 * row++ + i * 14}" font-family="ui-monospace, 'SF Mono', Menlo, Consolas, monospace" font-size="15" fill="${ink}" opacity="${i > step ? 0 : i === step ? 1 : 0.5}">${esc(line)}</text>`).join("")).join("");

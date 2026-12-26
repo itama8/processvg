@@ -12,18 +12,19 @@ Compose from the library. Never hand-write symbol geometry or invent a symbol ID
 import { placeSymbol, routeLine, render, svgDoc } from "processvg"; // or ./src/index.mjs
 
 const pump = placeSymbol("pump-centrifugal", { x: 200, y: 220 });
-const [, outlet] = pump.ports;                  // [suction, discharge]; discharge sits high
+const outlet = pump.port("discharge");          // by name; it sits high on this pump
 const valve = placeSymbol("valve-gate", { x: 300, y: outlet[1] }, { closed: false });
-const pipe = routeLine("line-flow", [outlet, valve.ports[0]]);
+const pipe = routeLine("line-flow", [outlet, valve.port("in")]);
 const body = render([...pump.shapes, ...pipe.shapes, ...valve.shapes,
   { t: [200, 250, "P-101"] }]);
 const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an open gate valve.", body);
 ```
 
 - Canvas is 560 × 440. `placeSymbol(id, { x, y, s, q })` scales by `s` and turns `q`
-  clockwise quarter turns; its `ports` and `portNames` are in drawing space, so join lines
-  to ports, not to guessed coordinates.
-- IDs, names, ports and sources for every symbol: `drawings/symbols/catalogue.json`.
+  clockwise quarter turns. Join lines to ports by name, never to guessed coordinates:
+  `placed.port("discharge")` answers a point in drawing space, and `placed.connections` lists them
+  all. The names are shared by every symbol: `docs/ports.md`. A wrong name throws and lists the right ones.
+- IDs, names, ports (`connections`) and sources for every symbol: `drawings/symbols/catalogue.json`.
 - Shapes are `{ d, role?, fill?, dash? }`, `{ c: [x, y, r] }` or `{ t: [x, y, text], value? }`.
   Roles: `primary` (default), `secondary`, `signal`, `dot`, and every Plotter role
   (`dimension`, `leader`, `hidden`, `centerline`, `guide`, `hatch`, `proposed`, …) with ink and

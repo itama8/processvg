@@ -154,9 +154,17 @@ function symbolPage(id) {
   page(symbol.name, proposed ? "Proposed: agree on it with your firm before you use it." : `A symbol for P&IDs. ${symbol.cat}.`, figure("symbol", "Symbol", "symbol"), `${symbol.states ? `<section><h2>Normal state</h2><div class="row" role="group" aria-label="Normal state"><button type="button" data-state="">${open}</button><button type="button" data-state="1">${shut}</button></div></section>` : ""}
     <section><h2>About</h2>${symbolSvg(id).ports.length ? `<label class="check"><input type="checkbox" id="ports">Show where lines join</label>` : ""}<dl class="facts"><dt>ID</dt><dd>${id}</dd><dt>Source</dt><dd>${symbol.src.map(({ std, ref }) => esc([std, ref].filter(Boolean).join(" "))).join("<br>")}</dd><dt>File</dt><dd><a id="file"></a></dd></dl></section>${codeBlock}`);
   const update = () => {
-    const { svg, ports } = symbolSvg(id, { closed }), file = `drawings/symbols/svg/${id}${closed ? "-closed" : ""}.svg`, art = $(".art", main);
+    const { svg, ports, width, height } = symbolSvg(id, { closed }), file = `drawings/symbols/svg/${id}${closed ? "-closed" : ""}.svg`, art = $(".art", main);
     art.innerHTML = here(svg);
-    if ($("#ports")?.checked) $("svg", art).insertAdjacentHTML("beforeend", ports.map(({ name = "", at: [x, y] }) => `<circle class="port" cx="${x}" cy="${y}" r=".9"><title>${esc(name)}</title></circle>`).join(""));
+    if ($("#ports")?.checked) {
+      // Names are set outside the symbol, on the side their port is on, and in the page's own size whatever the symbol's.
+      const drawn = $("svg", art), px = 1 / drawn.getScreenCTM().a;
+      drawn.insertAdjacentHTML("beforeend", ports.map(({ name, at: [x, y] }) => {
+        const dx = x - width / 2, dy = y - height / 2, flat = Math.abs(dx) / width >= Math.abs(dy) / height, away = 12 * px;
+        const [tx, ty, anchor] = flat ? [x + Math.sign(dx) * away, y + 4 * px, dx < 0 ? "end" : "start"] : [x, y + (dy < 0 ? -away : away + 10 * px), "middle"];
+        return `<circle class="port" cx="${x}" cy="${y}" r="${4 * px}" /><text class="portname" x="${tx}" y="${ty}" text-anchor="${anchor}" font-size="${14 * px}">${esc(name)}</text>`;
+      }).join(""));
+    }
     for (const button of main.querySelectorAll("[data-state]")) button.setAttribute("aria-pressed", Boolean(button.dataset.state) === Boolean(closed));
     Object.assign($("#file"), { href: REPO + file, textContent: `${id}${closed ? "-closed" : ""}.svg` });
     const options = { ...symbolOptions(id), ...(closed !== undefined && { closed }) };
@@ -166,8 +174,9 @@ function symbolPage(id) {
 // By itself, as an SVG file
 const { svg } = symbolSvg("${id}"${closed ? ", { closed: true }" : ""});
 
-// In a drawing, with the points where lines join
-const { shapes, ports } = placeSymbol("${id}", { x: 100, y: 100 }${Object.keys(options).length ? `, ${literal(options)}` : ""});`);
+// In a drawing${ports.length ? ", with the points where lines join" : ""}
+const placed = placeSymbol("${id}", { x: 100, y: 100 }${Object.keys(options).length ? `, ${literal(options)}` : ""});
+const { shapes } = placed;${ports.map(({ name }) => `\nplaced.port("${name}");`).join("")}`);
     tools("symbol", `${id}${closed ? "-closed" : ""}`, (options) => symbolSvg(id, { closed, ...options }).svg);
   };
   for (const button of main.querySelectorAll("[data-state]")) button.onclick = () => { closed = Boolean(button.dataset.state); update(); };

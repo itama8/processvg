@@ -74,7 +74,9 @@ g:has(> [data-processvg-fluid]) { fill-opacity: 1; }
 .drag.held .art { cursor: grabbing; }
 .cutline { stroke-width: 1.5; stroke-dasharray: 14 3 3 3; }
 .drag:is(:hover, .held) .cutline { stroke-width: 2.5; }
+.symbol .art svg { overflow: visible; }
 .port { fill: var(--paper); }
+.portname { fill: var(--quiet); stroke: none; }
 aside { display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px; position: sticky; top: 84px; max-height: calc(100vh - 100px); overflow: auto; padding: 4px; }
 .below { grid-column: 1; display: grid; gap: 28px; margin-top: 16px; }
 .detail:has(.below) aside { grid-row: 1 / span 2; grid-column: 2; }
