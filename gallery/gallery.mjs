@@ -65,7 +65,7 @@ function matches(query) {
   const wanted = plain(query).split(" ").filter(Boolean);
   return items.filter(({ name, id, words, group, sub = "" }) => { const all = plain(`${name} ${id} ${words} ${group} ${sub}`); return wanted.every((word) => all.includes(word)); });
 }
-const card = (item) => `<li><a href="#/${item.id}"><div class="art" data-item="${item.id}"></div>${esc(item.name)}</a></li>`;
+const card = (item) => `<li><a href="#/${item.id}"><span>${esc(item.name)}</span><div class="art" data-item="${item.id}"></div></a></li>`;
 
 // A card is drawn when it comes near the screen, so the page opens at once.
 const near = new IntersectionObserver((entries) => {
@@ -92,7 +92,7 @@ function list() {
     const all = found.filter((item) => item.group === group);
     if (!all.length) return "";
     const subs = group === "Symbols" ? [...new Set(all.map(({ sub }) => sub))] : [undefined];
-    return `<section class="group" id="${group}"><header><h2>${group}</h2><p class="quiet">${all.length}</p>${query ? "" : `<p class="quiet">${GROUPS[group]}</p>`}</header>${subs.map((sub) =>
+    return `<section class="group" id="${group}"><header><h2>${group}</h2><p class="quiet">${all.length}</p>${query ? "" : `<p class="quiet what">${GROUPS[group]}</p>`}</header>${subs.map((sub) =>
       `${sub ? `<h3 class="sub">${esc(sub)}</h3>` : ""}<ul class="cards${group === "Symbols" ? " small" : ""}">${all.filter((item) => item.sub === sub).map(card).join("")}</ul>`).join("")}</section>`;
   }).join("");
   main.innerHTML = intro + (groups || `<p class="none">Nothing here is called “${esc(query)}”. Try a shorter word, such as “pump” or “level”.</p>`);
@@ -555,7 +555,7 @@ addEventListener("hashchange", go);
 $(".mark").onclick = () => { search.value = ""; listAt = 0; if (onList) { list(); scrollTo(0, 0); } };
 addEventListener("keydown", (event) => { if (event.key === "/" && !/INPUT|TEXTAREA/.test(document.activeElement.tagName)) { event.preventDefault(); search.focus(); } });
 
-const theme = $("#theme"), dark = () => (document.documentElement.dataset.theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark";
+const theme = $("#theme"), system = matchMedia("(prefers-color-scheme: dark)"), dark = () => (document.documentElement.dataset.theme ?? (system.matches ? "dark" : "light")) === "dark";
 const SUN = '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>', MOON = '<path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>';
 // The icon is the theme that a press gives.
 const nameTheme = () => {
@@ -564,5 +564,6 @@ const nameTheme = () => {
   theme.setAttribute("aria-label", name); theme.title = name;
 };
 theme.onclick = () => { const to = dark() ? "light" : "dark"; document.documentElement.dataset.theme = to; try { localStorage.setItem("processvg-theme", to); } catch { /* It lasts until the page closes. */ } nameTheme(); };
+system.addEventListener("change", nameTheme);
 nameTheme();
 go();
