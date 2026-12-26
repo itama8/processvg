@@ -164,6 +164,12 @@ function framer() {
   };
 }
 
+/** Does the slow part of a change, such as the lists and the code under a drawing, once the reader stops moving things. */
+function afterwards(work) {
+  let timer;
+  return { now() { clearTimeout(timer); work(); }, soon() { clearTimeout(timer); timer = setTimeout(work, 150); } };
+}
+
 /** Keeps what was changed in the address, so that the page can be sent to someone or come back to. */
 const asked = () => new URLSearchParams(location.hash.split("?")[1] ?? "");
 let later;
@@ -256,16 +262,21 @@ function machinePage(id) {
     link = remember({ ...settings(), ...(detail && { view: detail }), ...(part && { part: number }) });
   };
   const look = (to) => { detail = to || undefined; frames = framer(); update(); };
-  const update = () => {
+  const bench = $(".bench"), placeOf = (one) => one.includes("-detail-") ? "outside" : view(one);
+  let sheet, drawings;
+  const update = (moving = false) => {
     waiting = false;
-    const changed = settings(), close = detail && { detail }, { parts, sizes, notes, details } = assetSheet(id, { settings: changed }), note = details.find((one) => one.id === `${id}-detail-${detail}`)?.note;
-    for (const { id: one, title, svg } of assetDrawings(id, { annotated, settings: changed, parts: true, ...close })) {
-      const place = one.includes("-detail-") ? "outside" : view(one), root = $(`[data-figure="${place}"]`);
+    if (!bench.isConnected) return;
+    const changed = settings(), close = detail && { detail };
+    sheet = assetSheet(id, { settings: changed });
+    drawings = assetDrawings(id, { annotated, settings: changed, parts: true, sheet, ...close });
+    for (const { id: one, title, svg } of drawings) {
+      const place = placeOf(one), root = $(`[data-figure="${place}"]`);
       $("h2", root).textContent = title;
       $(".art", root).innerHTML = `<div class="ink">${here(svg)}</div>`;
-      frames(place, $("svg", $(".art", root)));
-      tools(place, one, (options) => assetDrawings(id, { annotated, settings: changed, ...close, ...options }).find((drawing) => drawing.id === one).svg);
     }
+    // Every view is written before the first is measured, so the page is laid out once.
+    for (const { id: one } of drawings) { const place = placeOf(one); frames(place, $(`[data-figure="${place}"] .art svg`)); }
     for (const input of main.querySelectorAll("[data-slide]")) {
       const key = input.dataset.slide, value = given[key] ?? original[key];
       input.value = value;
@@ -274,8 +285,14 @@ function machinePage(id) {
     }
     $(".bench").classList.toggle("close", Boolean(detail));
     for (const button of main.querySelectorAll("[data-detail]")) button.setAttribute("aria-pressed", button.dataset.detail === (detail ?? ""));
-    shownParts = parts;
+    shownParts = sheet.parts;
     pick();
+    if (moving) rest.soon(); else rest.now();
+  };
+  const rest = afterwards(() => {
+    if (!bench.isConnected) return;
+    const changed = settings(), close = detail && { detail }, { parts, sizes, notes, details } = sheet, note = details.find((one) => one.id === `${id}-detail-${detail}`)?.note;
+    for (const { id: one } of drawings) tools(placeOf(one), one, (options) => assetDrawings(id, { annotated, settings: changed, ...close, ...options }).find((drawing) => drawing.id === one).svg);
     $("#parts").innerHTML = partList(parts);
     $("#sizes").innerHTML = sizes.map(([what, size]) => `<dt>${esc(what)}</dt><dd>${esc(size)}</dd>`).join("");
     $("#about").textContent = `${notes.join(" ")}${note ? ` In the close-up: ${note[0].toLowerCase()}${note.slice(1)}` : ""} Illustrative, and not for construction. Sizes are assumed where no source is given.`;
@@ -285,10 +302,10 @@ function machinePage(id) {
 const drawings = assetDrawings("${id}"${Object.keys(options).length ? `, ${literal(options)}` : ""});
 // ${detail ? `${own[0].id}, ${id}-detail-${detail}` : own.map((one) => one.id).join(", ")}
 const { svg } = drawings[0];`);
-  };
+  });
   main.querySelectorAll("[data-slide]").forEach((input) => { input.oninput = () => {
     given[input.dataset.slide] = Number(input.value);
-    if (!waiting) { waiting = true; requestAnimationFrame(() => { if (input.isConnected) update(); }); }
+    if (!waiting) { waiting = true; requestAnimationFrame(() => { if (input.isConnected) update(true); }); }
   }; });
   $("#notes").onchange = (event) => { annotated = event.target.checked; update(); };
   $("#reset").onclick = () => { for (const key of Object.keys(given)) delete given[key]; picked = 0; detail = undefined; frames = framer(); update(); };
@@ -366,8 +383,12 @@ function structurePage(kind) {
     return out;
   };
   const createdSize = createStructureModel(kind, { construction: true }).geometry;
+  // The tank is made again only when its size changes. Moving a section line keeps it, and with it the section that did not move.
+  let tank, tankOf;
   const build = () => {
-    let made = createStructureModel(kind, options());
+    const given = options(), as = JSON.stringify(given);
+    if (as !== tankOf) { tank = createStructureModel(kind, given); tankOf = as; }
+    let made = tank;
     for (const id of CUTS) if (cuts[id] !== undefined) {
       const across = made.geometry[id === "A-A" ? "widthM" : "lengthM"];
       cuts[id] = Math.min(cuts[id], Math.floor((across - 0.05) * 20 + 1e-6) / 20);
@@ -375,10 +396,12 @@ function structurePage(kind) {
     }
     return made;
   };
-  const update = () => {
+  let sheet, titles = [], last = {};
+  const update = (moving = false) => {
     waiting = false;
-    let figures, sheet;
-    try { now = build(); sheet = assetSheet(now, shown); figures = assetDrawings(now, { ...shown, cutMarks: false }); $(".problem", main).textContent = ""; } catch (error) {
+    if (!art.isConnected) return;
+    let figures;
+    try { const made = build(), next = assetSheet(made, shown); figures = assetDrawings(made, { ...shown, cutMarks: false, sheet: next }); now = made; sheet = next; $(".problem", main).textContent = ""; } catch (error) {
       $(".problem", main).textContent = `That size does not work: ${error.message}. The last one is still shown.`;
     }
     for (const input of main.querySelectorAll("[data-slide]")) {
@@ -388,24 +411,35 @@ function structurePage(kind) {
       $(`[data-out="${key}"]`).textContent = metres(size[key]);
     }
     if (!figures) return;
+    // A view that is as it was stays in the page. The plan is always framed again, for the lines over it.
+    const changed = new Set(["plan"]);
     for (const { id, title, svg } of figures) {
-      const view = id.split("-").at(-1), root = $(`[data-figure="${view}"]`), ink = $(".ink", root);
+      const view = id.split("-").at(-1), root = $(`[data-figure="${view}"]`);
+      if (last[view] === svg) continue;
       $("h2", root).textContent = title;
-      ink.innerHTML = here(svg);
-      tools(view, id, (more) => assetDrawings(now, { ...shown, ...more }).find((one) => one.id === id).svg);
+      $(".ink", root).innerHTML = here(svg);
+      changed.add(view);
+      last[view] = svg;
     }
+    titles = figures.map(({ id, title }) => ({ id, title }));
     place = sheet.figures[1].placements[0];
     // The lines a reader drags are drawn over the plan in full ink. They are for this page only, and are not in the SVG it gives.
     const { scale, at: [x0, y0] } = place, { lengthM: L, widthM: W } = now.geometry, { wallM, pipe } = now.construction, over = wallM + pipe.projectionM + 2 / scale;
     ends = {};
+    for (const line of art.querySelectorAll(".cutline")) line.remove();
     $("svg", art).insertAdjacentHTML("beforeend", now.cuts.filter(({ id }) => CUTS.includes(id)).map(({ id, axis, points }) => {
       const line = (axis === 0 ? [[-over, points[0][1]], ...points.slice(1, -1), [L + over, points.at(-1)[1]]] : [[points[0][0], -over], [points[0][0], W + over]]).map(([x, y]) => [x0 + x * scale, y0 - y * scale]);
       const out = (at, sign) => at.map((v, k) => v + (k === axis ? sign * (axis ? -HANDLE : HANDLE) : 0));
       ends[id] = [out(line[0], -1), out(line.at(-1), 1)];
       return `<path class="cutline" data-line="${id}" d="M${line.map((at) => at.join(" ")).join("L")}" />`;
     }).join(""));
-    for (const view of VIEWS) frame(view);
+    for (const view of changed) frame(view);
     settle();
+    if (moving) rest.soon(); else rest.now();
+  };
+  const rest = afterwards(() => {
+    if (!art.isConnected) return;
+    for (const { id } of titles) tools(id.split("-").at(-1), id, (more) => assetDrawings(now, { ...shown, ...more }).find((one) => one.id === id).svg);
     $("#parts").innerHTML = partList(sheet.parts);
     link = remember({ ...Object.fromEntries(DIMENSIONS.filter(([key]) => size[key] !== original[key]).map(([key]) => [key, size[key]])), ...Object.fromEntries(CUTS.filter((id) => cuts[id] !== undefined).map((id) => [id, Number(cuts[id].toFixed(2))])),
       ...Object.fromEntries(Object.entries(shown).filter(([, on]) => !on).map(([key]) => [key, 0])) });
@@ -414,10 +448,10 @@ function structurePage(kind) {
 
 ${moved.length ? "let" : "const"} tank = createStructureModel("${kind}", ${literal(given)});
 ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))});\n`).join("")}const drawings = assetDrawings(tank, ${literal({ equipment: shown.equipment, ...(!shown.annotated && { annotated: false }) })});
-// ${figures.map(({ title }) => title).join("; ")}`);
-  };
-  const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(update); } };
-  const cutTo = (id, at) => { const across = now.geometry[id === "A-A" ? "widthM" : "lengthM"]; cuts[id] = Math.min(across - 0.05, Math.max(0.05, Math.round(at * 20) / 20)); soon(); };
+// ${titles.map(({ title }) => title).join("; ")}`);
+  });
+  const soon = () => { if (!waiting) { waiting = true; requestAnimationFrame(() => update(true)); } };
+  const cutTo = (id, at) => { const across = now.geometry[id === "A-A" ? "widthM" : "lengthM"]; const to = Math.min(across - 0.05, Math.max(0.05, Math.round(at * 20) / 20)); if (to !== cuts[id]) { cuts[id] = to; soon(); } };
 
   main.querySelectorAll("[data-slide]").forEach((input) => { input.oninput = () => {
     const key = input.dataset.slide, value = Number(input.value);
@@ -426,8 +460,8 @@ ${moved.map((id) => `tank = moveCut(tank, "${id}", ${Number(cuts[id].toFixed(2))
     soon();
   }; });
   main.querySelectorAll("[data-show]").forEach((input) => { input.onchange = () => { shown[input.dataset.show] = input.checked; update(); }; });
-  $("#link").onclick = () => copy(link, "Link");
-  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; crop = framer(); update(); };
+  $("#link").onclick = () => { rest.now(); copy(link, "Link"); };
+  $("#reset").onclick = () => { Object.assign(size, original); for (const id of CUTS) delete cuts[id]; crop = framer(); last = {}; update(); };
 
   let held = null;
   const point = ({ clientX, clientY }) => { const p = new DOMPoint(clientX, clientY).matrixTransform($("svg", art).getScreenCTM().inverse()), { scale, at: [x, y] } = place; return [(p.x - x) / scale, (y - p.y) / scale]; };

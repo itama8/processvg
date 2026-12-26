@@ -36,11 +36,19 @@ function crossings([ax, ay], [bx, by], ring) {
   return out.filter((t) => t > 0 && t < 1);
 }
 
+/** The least and the greatest of an outline, on each axis. An outline is asked for many times, so its box is kept. */
+const boxes = new WeakMap();
+function boxOf(ring) {
+  if (!boxes.has(ring)) boxes.set(ring, [0, 1].map((k) => [Math.min(...ring.map((p) => p[k])), Math.max(...ring.map((p) => p[k]))]));
+  return boxes.get(ring);
+}
+/** Whether a point is in the box of an outline. Most are not, and need no look at its edges. */
+const inBox = ([[x0, x1], [y0, y1]], [x, y]) => x >= x0 - near && x <= x1 + near && y >= y0 - near && y <= y1 + near;
+
 /** The pieces of a shape that no ring covers. A shape that is all there stays as it is. */
 export function uncovered(shape, rings) {
   const points = outlineOf(shape), closed = shape.type === "circle" || shape.closed;
-  const box = (ring) => [0, 1].map((k) => [Math.min(...ring.map((p) => p[k])), Math.max(...ring.map((p) => p[k]))]);
-  const own = box(points), over = rings.filter((ring) => box(ring).every(([low, high], k) => low <= own[k][1] + near && high >= own[k][0] - near));
+  const own = boxOf(points), over = rings.filter((ring) => boxOf(ring).every(([low, high], k) => low <= own[k][1] + near && high >= own[k][0] - near));
   const ends = closed ? [...points, points[0]] : points, runs = [];
   let whole = true, open = null;
   for (let i = 1; i < ends.length; i++) {
@@ -49,7 +57,7 @@ export function uncovered(shape, rings) {
     for (let k = 1; k < stops.length; k++) {
       if (stops[k] - stops[k - 1] < 1e-9) continue;
       const middle = at((stops[k] + stops[k - 1]) / 2);
-      if (over.some((ring) => covers(ring, middle))) { whole = false; open = null; continue; }
+      if (over.some((ring) => inBox(boxOf(ring), middle) && covers(ring, middle))) { whole = false; open = null; continue; }
       if (!open) runs.push(open = [at(stops[k - 1])]);
       open.push(at(stops[k]));
     }

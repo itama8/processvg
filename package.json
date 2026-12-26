@@ -12,6 +12,8 @@
     "build:inline": "node scripts/build-inline.mjs",
     "check:embed": "node scripts/check-embed.mjs",
     "gallery": "python3 -m http.server 8000 --bind 127.0.0.1",
+    "bench": "node scripts/bench-gallery.mjs",
+    "bench:serve": "node scripts/bench-gallery.mjs --serve",
     "build:gifs": "node scripts/build-readme-gifs.mjs",
     "review": "node scripts/build-review.mjs",
     "check": "python3 scripts/check.py && node --test tests/*.test.mjs",

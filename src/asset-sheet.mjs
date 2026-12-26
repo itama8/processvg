@@ -167,12 +167,23 @@ function atHome({ cuts, construction, geometry: { lengthM: L, widthM: W } }, id)
   return Math.abs(cut.perpendicular - (own?.perpendicular ?? (cut.axis ? L : W) / 2)) < 1e-6 && !cut.step === !own?.step;
 }
 
+/** The last view of each section of a tank. Moving one section line leaves the other section as it is, and that takes as long to work out as the one that moves. */
+const lastSections = new WeakMap();
+function sectionView(model, id, equipment) {
+  if (!lastSections.has(model.civil)) lastSections.set(model.civil, new Map());
+  const kept = lastSections.get(model.civil), last = kept.get(id), { perpendicular, step } = model.cuts.find((one) => one.id === id);
+  if (last && last.equipment === equipment && last.perpendicular === perpendicular && last.step === step && Object.keys(model).every((key) => key === "cuts" || model[key] === last.model[key])) return last.view;
+  const view = structureView(model, { view: "section", cut: id, equipment, beyond: true });
+  kept.set(id, { model, equipment, perpendicular, step, view });
+  return view;
+}
+
 function structureSheet(model, { equipment = false } = {}) {
   const { kind, name, construction: c, geometry: { lengthM: L, widthM: W, depthM: D, floorRL: F, wallTopRL: T, shape }, ports, water } = model;
   if (!c) throw new RangeError("A structure's sheet needs a construction");
   const round = shape === "circular", WL = water.wlRL ?? water.currentRL, known = { ...SOURCES[kind], ...ownWords(c) }, { launders } = c;
   const cut = model.cuts.find(({ id }) => id === "A-A"), home = atHome(model, "A-A"), Y = cut.perpendicular;
-  const section = structureView(model, { view: "section", equipment, beyond: true }), plan = structureView(model, { view: "plan", equipment });
+  const section = sectionView(model, "A-A", equipment), plan = structureView(model, { view: "plan", equipment });
   const over = equipment ? c.overheadM : 0, out = c.wallM + c.pipe.projectionM;
   const scale = Math.min(396 / (L + 2 * out), 235 / (D + c.slabM + 0.2 + over)), left = 300 - L * scale / 2;
   const planScale = Math.min(396 / (L + 2 * out), 300 / (W + 2 * out)), planLeft = 300 - L * planScale / 2;
@@ -326,7 +337,7 @@ function clarifierSizes({ hopper: h, levels, launders, launder }) {
 /** The section across, seen towards the outlet, with what stands past the cut in quieter lines. */
 function crossSection(model, title, equipment) {
   const { kind, construction: c, water, geometry: { widthM: W, depthM: D, floorRL: F, wallTopRL: T } } = model;
-  const view = structureView(model, { view: "section", cut: "B-B", equipment, beyond: true }), out = c.wallM, over = equipment ? c.overheadM : 0;
+  const view = sectionView(model, "B-B", equipment), out = c.wallM, over = equipment ? c.overheadM : 0;
   const scale = Math.min(380 / (W + 2 * out), 290 / (D + c.slabM + 0.2 + over)), left = 290 - W * scale / 2, low = F - c.slabM, WL = water.wlRL ?? water.currentRL;
   const plane = model.cuts.find(({ id }) => id === "B-B").perpendicular, bed = Math.min(...view.floor.map(([, z]) => z)), home = atHome(model, "B-B");
   const mark = markAt({ ...view, levels: view.levels.map((one) => ({ ...one, segments: one.segments.map(([a, b]) => [W - b, W - a]) })) }, [0.2, 0.1, 0.4]);
@@ -364,9 +375,10 @@ export function assetSheet(asset, { settings, ...options } = {}) {
  * `parts: true` marks the shapes of a piece of equipment also with `data-part-number`, for a page that picks parts by number. `data-part`, the ID, is always there.
  * `detail: "seals"` gives a close-up in place of the view from outside, and rings its place in the section. `EQUIPMENT_DETAILS` lists them.
  * `details: true` adds every close-up after the other drawings.
+ * `sheet` is what `assetSheet` answered for the same asset, equipment and settings, for a page that needs both and draws often.
  */
-export function assetDrawings(asset, { detail, details = false, parts = false, annotated = true, cutMarks = true, equipment, settings, ...options } = {}) {
-  const sheet = assetSheet(asset, { equipment, settings }), { details: close = [] } = sheet;
+export function assetDrawings(asset, { detail, details = false, parts = false, annotated = true, cutMarks = true, equipment, settings, sheet = assetSheet(asset, { equipment, settings }), ...options } = {}) {
+  const { details: close = [] } = sheet;
   let { figures } = sheet;
   if (detail !== undefined) {
     const one = close.find(({ id }) => id === `${sheet.id}-detail-${detail}`);
@@ -375,7 +387,7 @@ export function assetDrawings(asset, { detail, details = false, parts = false, a
   } else if (details) figures = [...figures, ...close];
   return figures.map((figure) => {
     const { id, title, description, placements, identify, fluid, ring } = figure, marks = [...figure.marks ?? [], ...ring ? [ring] : []];
-    if (ring) figure = { ...figure, marks };
+    figure = { ...figure, ...(ring && { marks }) };
     if (!cutMarks) for (const key of ["marks", "arrows", "labels"]) if (figure[key]) figure[key] = figure[key].filter(({ cut }) => !cut);
     const drawn = annotated ? figure : { id, title, description, placements, identify, fluid, ...(ring && { marks: [ring] }) };
     if (parts && typeof asset === "string") {
