@@ -1,6 +1,7 @@
 import { floorProfile } from "./structure-geometry.mjs";
 import { constructionCut, floorPipes, isBuilt, isCut, isInnerWall, partRole, soffitAt, wallPorts, wallsAt } from "./structure-construction.mjs";
-import { seenBeyond } from "./structure-beyond.mjs";
+import { seenBeyond, uncovered } from "./structure-beyond.mjs";
+import { lipTop } from "./structure-clarifier.mjs";
 import { solveStructureDecanter } from "./structure-decanters.mjs";
 
 const eps = 1e-8;
@@ -58,7 +59,9 @@ function projectPrimitive(entry, view, axis, at, parameters) {
       rect(y0,x-radius,y1,x+radius)];
     else result = [path(points.map(([u,v]) => [u,v]), type === "panel")];
   } else if (type === "box") {
-    result = at === null || inRange(at,min[orth],max[orth]) ? [rect(min[axis],min[2],max[axis],max[2])] : [];
+    // One that falls along the tank is cut at its own level there.
+    const down = entry.fall && axis === 1 && at !== null ? [entry.fall * (at-min[0]),entry.fall * (max[0]-at)] : [0,0];
+    result = at === null || inRange(at,min[orth],max[orth]) ? [rect(min[axis],min[2]+down[0],max[axis],max[2]-down[1])] : [];
   } else if (type === "cylinder") {
     const centre = [x,y];
     const offset = at === null ? 0 : at - centre[orth];
@@ -183,14 +186,16 @@ function levelSegments(u0, u1, levelRL, profile, occupied, floorAtU) {
  * outlet, north is on the left, so such a section is drawn with its horizontal axis reversed.
  */
 function partsBeyond(model, { axis, planeAt, equipment, built, met, floor }) {
-  const { civil, construction: { launder, bores, wallM, slabM, pipe, benched }, water, geometry: { lengthM: L, widthM: W, wallTopRL: T, floorRL: F, shape } } = model;
+  const { civil, construction: { launder, launders, levels, bores, wallM, slabM, pipe, benched }, water, geometry: { lengthM: L, widthM: W, wallTopRL: T, floorRL: F, shape } } = model;
   const orth = 1 - axis, far = [L, W][orth], extent = [L, W][axis], WL = launder?.lipRL ?? water.wlRL ?? water.currentRL, parts = [], ports = wallPorts(model);
   const round = shape === "circular", R = L / 2, off = planeAt(0) - R, walls = wallsAt(model, axis, planeAt(0)), { lo, hi, outLo, outHi } = walls;
   const start = ({ min, reach, points, y0, radius, type, axialAxis = 1, ...entry }) => min ? min[orth] : reach ? reach[0] : points ? Math.min(...points.map((p) => p[orth]))
     : type === "drum" ? (orth === axialAxis ? y0 : entry.x - radius) : [entry.x, entry.y][orth] - radius;
   const put = (id, depth, shapes, hides) => parts.push({ depth, hides, shapes: shapes.map((shape) => ({ ...shape, id })) });
+  // Flights on a floor that falls stand one above the other from the end. Only the first of each run is drawn, or they read as a ladder.
+  const hidden = ({ run, min }) => run && axis === 1 && civil.primitives.some((other) => other.run === run && other.min[0] < min[0] && other.min[0] > planeAt(0) + eps);
   for (const entry of civil.primitives) {
-    if (entry.planOnly || entry.type === "dot" || entry.only !== undefined && entry.only !== axis || !equipment && !isInnerWall(entry)) continue;
+    if (hidden(entry) || entry.planOnly || entry.type === "dot" || entry.only !== undefined && entry.only !== axis || !equipment && !isInnerWall(entry) && entry.id !== "outlet-launder") continue;
     const depth = start(entry) - planeAt(middle(entry, axis));
     if (entry.hollow) {
       // The far half of a feed well that is cut, or all of one that stands past the cut.
@@ -200,7 +205,12 @@ function partsBeyond(model, { axis, planeAt, equipment, built, met, floor }) {
       else put(entry.id, entry.radius - off, [entry.z0, entry.z1].map((z) => line(R - half, z, R + half, z)), [whole.points]);
     } else if (depth > eps) parts.push({ depth, shapes: projectPrimitive(entry, "section", axis, null, model.parameters) });
   }
-  if (launder && !round && axis === 1 && planeAt(0) < L - launder.widthM) put("launder", L - launder.widthM - planeAt(0), [rect(0, WL - launder.depthM, W, WL)]);
+  if (launder && !round && axis === 1 && planeAt(0) < L - launder.widthM) put("launder", L - launder.widthM - planeAt(0), [launders ? path([[0, WL - launder.depthM], [W, WL - launder.depthM], ...lipTop(model.construction, WL, [0, W]).reverse()], true) : rect(0, WL - launder.depthM, W, WL)]);
+  if (launders && axis === 0) for (const { id: partId, min, max } of launders.parts) {
+    // Inside a launder that is cut, its far wall shows.
+    const face = max[1] - launders.thicknessM - planeAt(0);
+    if (planeAt(0) > min[1] + launders.thicknessM && face > eps) parts.push({ depth: face, shapes: [{ ...rect(launders.upstreamX + launders.thicknessM, launders.invertRL, L - launder.widthM + launder.thicknessM, WL), id: "outlet-launder", partId }] });
+  }
   if (launder && round) {
     const lip = R - launder.widthM, back = lip + launder.thicknessM, inside = (r) => Math.min(hi - R, off > 0 ? Math.sqrt(Math.max(0, r * r - off * off)) : r);
     const band = (half) => [rect(R - half, WL - launder.depthM, R + half, WL)];
@@ -214,6 +224,8 @@ function partsBeyond(model, { axis, planeAt, equipment, built, met, floor }) {
   const highest = (u) => Math.max(...Array.from({ length: 41 }, (_, i) => at(u, planeAt(u) + (far - planeAt(u)) * i / 40)));
   const us = [...new Set([lo, ...floor.map(([u]) => u), hi])].sort((a, b) => a - b), ridge = us.map((u) => [u, shape === "circular" ? Math.max(...floor.map(([, z]) => z)) : highest(u)]);
   if (ridge.some(([u, z]) => z > at(u, planeAt(u)) + 1e-6)) put("floor-beyond", far - 1e-3, [path(ridge)], [[...ridge, [hi, F], [lo, F]]]);
+  // A floor that falls to a hopper goes on rising past its lip, which then shows as an edge of its own.
+  if (levels?.floorSlope && axis === 1 && planeAt(0) < civil.pit.rim[2]) put("floor-beyond", civil.pit.rim[2] - planeAt(0), [line(civil.pit.rim[1], levels.hopperLipRL, civil.pit.rim[3], levels.hopperLipRL)]);
   // Outside, a deeper hopper or the wider middle of a round tank shows past the cut, and so do the pipes there.
   const beside = Array.from({ length: 41 }, (_, i) => planeAt(0) + (far - planeAt(0)) * i / 40).concat(civil.pit ? (civil.pit.bounds[orth] + civil.pit.bounds[orth + 2]) / 2 : []).filter((v) => v >= planeAt(0) && v < far);
   const places = Array.from({ length: 81 }, (_, i) => extent * i / 80), depthOf = (v) => places.reduce((sum, u) => sum + at(u, v), 0), deepest = round ? R : beside.reduce((best, v) => depthOf(v) < depthOf(best) - 1e-6 ? v : best, planeAt(0));
@@ -295,7 +307,8 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
     for (const [name, rl] of levelTable) {
       const occupied = (equipment ? civil.primitives : civil.primitives.filter(isInnerWall)).filter(({ id,type,min,max }) => type === "box" &&
         ["contact-baffle","inlet-baffle"].includes(id) && inRange(rl,min[2],max[2]) &&
-        (at === null || inRange(at,min[1-axis],max[1-axis]))).map(({ min,max }) => [min[axis],max[axis]]).concat(built?.dry ?? []);
+        (at === null || inRange(at,min[1-axis],max[1-axis]))).map(({ min,max }) => [min[axis],max[axis]]).concat(built?.dry ?? [])
+        .concat(equipment ? civil.primitives.filter(({ id,x,radius }) => id === "scum-pipe" && (axis === 0 || inRange(at,x-radius,x+radius))).map(({ x,y0,y1,radius }) => axis === 0 ? [x-radius,x+radius] : [y0,y1]) : []);
       const segments = levelSegments(left,right,rl,floor,occupied,floorAt);
       if (built?.levelFrom !== undefined && segments.length) segments[0][0] = built.levelFrom;
       levels.push({ name, rl, segments });
@@ -326,7 +339,10 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
       }
     }
   }
-  const met = built && primitives.filter((part) => part.type !== "point" && !isCut(part) && (equipment || isBuilt(part)));
+  let met = built && primitives.filter((part) => part.type !== "point" && !isCut(part) && (equipment || isBuilt(part)));
+  // From above, launders cover the scraper under them.
+  const covers = plan && model.construction?.launders?.parts.map(({ min,max }) => rect(min[0],min[1],max[0],max[1]).points);
+  if (covers) met = met.flatMap((part) => /^(scraper|chain|sprocket)/.test(part.id) ? uncovered(part,covers).map((piece) => ({ ...part,...piece })) : [part]);
   const past = beyond ? partsBeyond(model,{ axis,planeAt,equipment,built,met,floor }) : [];
   const parts = built ? [...built.primitives,...[...met,...past].map((part) => ({ ...part,role:partRole(part) }))].map((part) => ({ ...part,secondary:part.role !== "section" && part.role !== "primary" })) : primitives;
   const ports = portProjection(model,project,view,axis,planeAt,face,span);

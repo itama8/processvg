@@ -2,6 +2,7 @@
 // that the model itself checks against. And a check that answers what is wrong, in place of an exception.
 import { closest } from "./closest.mjs";
 import { CONSTRUCTION_DEFAULTS, DERIVED_PARAMETERS } from "./structure-construction.mjs";
+import { STEEPEST_FLOOR } from "./structure-clarifier.mjs";
 import { COUNT_LIMITS, DECANTER_IDS, PARAMETER_INPUTS, PARAMETER_RANGES, STRUCTURE_RECORDS, createStructureModel, moveCut, solveStructureDecanter } from "./structures.mjs";
 
 /** Every code the library reports, how serious it is, and what to do about it. */
@@ -38,6 +39,19 @@ const known = (kind) => {
   throw new RangeError(`Unknown structure ${kind}.${like ? ` Did you mean "${like}"?` : ""}`);
 };
 
+/** What only the rectangular clarifier's construction takes. A default follows from the rest, so give only what is to change. */
+function clarifierInputs(add, metres, construction) {
+  const { hopper, levels, launders } = construction ?? {}, note = "Of opening, bottom and angle, give two at most: the third follows.";
+  metres("construction.hopper.depthM", hopper?.depthM ?? null, { exclusiveMinimum: 0 });
+  metres("construction.hopper.widthM", hopper?.widthM ?? null, { exclusiveMinimum: 0, note: `Its opening across the tank, or "full". ${note}` });
+  metres("construction.hopper.lengthM", hopper?.lengthM ?? null, { exclusiveMinimum: 0, note: `Its opening along the tank. ${note}` });
+  for (const key of ["bottomWidthM", "bottomLengthM"]) metres(`construction.hopper.${key}`, hopper?.[key] ?? null, { exclusiveMinimum: 0 });
+  for (const key of ["sideAngleDeg", "inletAngleDeg", "outletAngleDeg"]) add(`construction.hopper.${key}`, "number", { unit: "deg", default: hopper ? Number(hopper[key].toFixed(6)) : null, exclusiveMinimum: 0, maximum: 90 });
+  add("construction.floorSlope", "number", { unit: "m/m", default: levels?.floorSlope ?? 0, minimum: 0, maximum: STEEPEST_FLOOR, note: "The fall to the hopper: 0.01 is 1 in 100." });
+  add("construction.launders.count", "integer", { default: launders?.count ?? null, minimum: 1, note: "Launders upstream from the outlet channel. None unless count, lengthM, widthM and depthM are all given." });
+  for (const key of ["lengthM", "widthM", "depthM", "thicknessM"]) metres(`construction.launders.${key}`, launders?.[key] ?? null, { exclusiveMinimum: 0 });
+}
+
 /**
  * The inputs of a structure. The defaults and limits are those of a model made with `options`, so ask again when its size changes.
  * A limit is what the library can draw. It is not a design criterion: there are none, and `engineeringCriteria` is always empty.
@@ -51,6 +65,7 @@ export function structureSchema(kind, options = buildable(kind) ? { construction
   if (buildable(kind)) {
     add("construction", "boolean", { default: Boolean(construction), note: "true draws walls, slab, pipes and equipment as built. compactView and assetDrawings need it." });
     for (const [key, value] of Object.entries(CONSTRUCTION_DEFAULTS[kind])) metres(`construction.${key}`, construction?.[key] ?? value, { exclusiveMinimum: 0, note: "Give construction as an object to set it." });
+    if (kind === "primary-clarifier") clarifierInputs(add, metres, construction);
   }
   const round = ["circular", "pressure"].includes(geometry.shape);
   metres("lengthM", geometry.lengthM, { exclusiveMinimum: 0, ...(round && { note: "The diameter. Give widthM the same value." }) });
@@ -110,6 +125,9 @@ const described = ({ code, severity, detail, ports }, path) => {
 };
 /** The input that a message from the model is about, when it names one. */
 function pathIn(message, options) {
+  // These name levels and sizes of other things on the way, so they are told apart by how they begin.
+  if (/^Launders/.test(message)) return "construction.launders";
+  if (/^The hopper lip is at/.test(message)) return options.construction?.floorSlope ? "construction.floorSlope" : "construction.hopper";
   const fields = ["water", "parameters", "decanter", "construction", "cuts", "portAnchors", "components"].flatMap((group) => options[group] && typeof options[group] === "object"
     ? Object.keys(options[group]).map((key) => [key, `${group}.${key}`]) : []);
   const words = message.split(/[^\w-]+/), hit = [...fields, ...OPTIONS.map((key) => [key, key])].find(([key]) => words.includes(key));

@@ -10,6 +10,7 @@ import { DIFFUSER_ENVELOPE, PUMP_ENVELOPE, PUMP_OUTLINE } from "./equipment.mjs"
 import { brokenOff } from "./equipment-draft.mjs";
 import { DECANTER_ENVELOPE as DECANT } from "./equipment-decanter.mjs";
 import { MIXER_ENVELOPE, MIXER_SHAPES } from "./equipment-mixer.mjs";
+import { CLARIFIER_OPTIONS, clarifierLayout, clarifierSoffit, launderPlan, launderSection, lipTop, scumParts } from "./structure-clarifier.mjs";
 import { INLET_SIZES, inletLayouts, inletParts } from "./structure-inlet.mjs";
 import { ARM, FLIGHT_ENVELOPE as FLIGHT, scraperArm } from "./equipment-scrapers.mjs";
 
@@ -94,18 +95,9 @@ const flat = {
       ports: { "sewage-in": [0, W / 2, T - 1.2], "pumped-out": [L, row.cutY, T - 0.25], overflow: [free / 2, W, T - 0.3] },
     };
   },
-  "primary-clarifier"({ L, W, F, WL, D }) {
-    // The hopper is under the inlet, and the flights bring the sludge back to it. Its sides are steeper than 1.7 to 1
-    // and its bottom is 0.6 m wide (SEW-2013-A:5.7.4.2.6.3).
-    const rise = Math.min(1, D * 0.3), run = rise / Math.tan(Math.PI / 3), mid = W / 2;
-    const launder = launderAt(WL, F + rise);
-    return {
-      launder, across: run + 0.3, scumBaffleX: L - 1.1, chain: [run * 2 + 1, L - 1.2, F + rise + FLIGHT.axleM],
-      pit: { bounds: [run, mid - 0.3, run + 0.6, mid + 0.3], rim: [0, mid - 0.3 - run, 2 * run + 0.6, mid + 0.3 + run], rise },
-      ports: { "sewage-in": [0, mid, Math.max(WL - 0.35, F + rise + 0.2)], "clarified-out": [L, mid, launder.outletRL],
-        "sludge-out": [run + 0.3, mid, F], "scum-out": [L - 1.6, W, WL] },
-    };
-  },
+  // The hopper is under the inlet, and the flights bring the sludge back to it. Its own sides are steeper than 1.7 to 1
+  // and its bottom is 0.6 m wide (SEW-2013-A:5.7.4.2.6.3), unless the caller gives others.
+  "primary-clarifier": clarifierLayout({ launderAt, channel: LAUNDER, flight: FLIGHT }),
   "asp-aeration-tank"({ L, W, F, T, WL }) {
     const launder = launderAt(WL, F);
     return { launder, air: true, across: nearest(diffusersAlong(L), L / 2), ports: { "sewage-in": [0, W / 2, WL - 0.6], "mixed-liquor-out": [L, W / 2, launder.outletRL],
@@ -173,6 +165,9 @@ export const CONSTRUCTION_DEFAULTS = Object.freeze(Object.fromEntries(Object.key
 /** Sizes a construction starts from, where the outline's own would be wrong for one. */
 export const CONSTRUCTION_SIZES = INLET_SIZES;
 
+/** What can be set about one structure's construction beside its walls and slab. */
+const OPTIONS = Object.freeze({ "primary-clarifier": CLARIFIER_OPTIONS });
+
 /** Counts that follow from the size here, and so cannot also be given. */
 export const DERIVED_PARAMETERS = ["diffuserRows", "diffusersPerRow", "carrierRows", "carrierColumns", "tubeRows", "flightMarkers", "baffleCount",
   "baffleEndOpeningFraction", "picketCount", "feedwellDiameterFraction", "tubeInclinationDeg", "scraperArms", "screenBars", "discCount"];
@@ -184,14 +179,14 @@ export function createConstruction(kind, options, { geometry, water, parameters,
   if (!defaults) throw new RangeError(`No construction layout for ${kind}`);
   const supplied = options === true ? {} : options;
   if (typeof supplied !== "object") throw new TypeError("Construction must be true or an object");
-  for (const key of Object.keys(supplied)) if (!Object.hasOwn(defaults, key)) throw new RangeError(`Unknown construction field ${key}`);
+  for (const key of Object.keys(supplied)) if (!Object.hasOwn(defaults, key) && !OPTIONS[kind]?.includes(key)) throw new RangeError(`Unknown construction field ${key}`);
   const { wallM, slabM } = { ...defaults, ...supplied };
   for (const [key, value] of Object.entries({ wallM, slabM })) {
     if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${key} must be positive`);
   }
   for (const key of DERIVED_PARAMETERS) if (key in given) throw new RangeError(`${key} follows from the size in a construction`);
   const { lengthM: L, widthM: W, depthM: D, floorRL: F, wallTopRL: T } = geometry;
-  const { ports, ...layout } = layouts[kind]({ L, W, D, F, T, WL: water.wlRL, water, parameters });
+  const { ports, ...layout } = layouts[kind]({ L, W, D, F, T, WL: water.wlRL, water, parameters, built: supplied });
   const cuts = layout.row?.cuts ?? (layout.across && { "B-B": { perpendicular: layout.across, points: [[layout.across, 0], [layout.across, W]] } });
   if (layout.row && F + PUMP.standM + PUMP.heightM >= T - 0.35) throw new RangeError("Structure is too shallow for its pumps and pipes");
   for (const [id, [,, z]] of Object.entries(ports)) if (z < F - eps || z > T) throw new RangeError(`Structure is too shallow for ${id}`);
@@ -321,26 +316,30 @@ export function constructionParts(model, floorAt, { box, cylinder, line, slope, 
     box("decanter-stand", [hx + 0.4, y - 0.04, F], [hx + 0.46, y + 0.04, hz - pipeM]);
   }
   if (c.chain) {
-    const [x0, x1, z] = c.chain, r = FLIGHT.sprocketM, { lowM, highM, thickM, wallGapM: gap, chainFromWallM } = FLIGHT, sides = [chainFromWallM, W - chainFromWallM];
+    // The chain runs along the floor, and so falls with it.
+    const [x0, x1, z0, fall] = c.chain, level = (x) => z0 + fall * (x - x0), r = FLIGHT.sprocketM, { lowM, highM, thickM, wallGapM: gap, chainFromWallM } = FLIGHT, sides = [chainFromWallM, W - chainFromWallM];
     for (const x of [x0, x1]) {
+      const z = level(x);
       add({ id: "sprocket", type: "drum", x, z, y0: gap, y1: W - gap, radius: r, sectionOnly: true, only: 0 });
       add({ id: "sprocket-shaft", type: "drum", x, z, y0: 0, y1: W, radius: FLIGHT.shaftM });
       for (const y of sides) add({ id: "sprocket", type: "drum", x, z, y0: y - 0.03, y1: y + 0.03, radius: r, only: 1 });
     }
     for (const dz of [-r, r]) {
-      line("chain-flight", [[x0, mid, z + dz], [x1, mid, z + dz]], { sectionOnly: true, only: 0, reach: [gap, W - gap] });
-      for (const y of sides) box("chain-flight", [x0, y - 0.03, z + dz - 0.02], [x1, y + 0.03, z + dz + 0.02], false, undefined, { sectionOnly: true, only: 1 });
+      line("chain-flight", [[x0, mid, z0 + dz], [x1, mid, level(x1) + dz]], { sectionOnly: true, only: 0, reach: [gap, W - gap] });
+      for (const y of sides) box("chain-flight", [x0, y - 0.03, z0 + dz - 0.02], [x1, y + 0.03, level(x1) + dz + 0.02], false, undefined, { sectionOnly: true, only: 1, ...(fall && { fall }) });
     }
-    for (const y of sides) line("chain-flight", [[x0, y, z], [x1, y, z]], { planOnly: true });
+    for (const y of sides) line("chain-flight", [[x0, y, z0], [x1, y, level(x1)]], { planOnly: true });
     // The flights hang outside the chains: under them on the way to the hopper, and over them on the way back.
-    const floor = z - FLIGHT.axleM, put = (x, low, high) => box("scraper-flight", [x, gap, low], [x + thickM, W - gap, high]);
+    const put = (x, low, high, run) => box("scraper-flight", [x, gap, low], [x + thickM, W - gap, high], false, undefined, fall ? { run } : {});
     for (const x of every(FLIGHT.pitchM, x0 + 0.5, x1 - 0.3)) {
-      put(x, floor + lowM, floor + highM);
-      if (x + FLIGHT.pitchM / 2 < x1 - 0.1) put(x + FLIGHT.pitchM / 2, 2 * z - floor - highM, 2 * z - floor - lowM);
+      const floor = level(x + thickM) - FLIGHT.axleM, back = x + FLIGHT.pitchM / 2, over = level(back) + FLIGHT.axleM;
+      put(x, floor + lowM, floor + highM, "out");
+      if (back < x1 - 0.1) put(back, over - highM, over - lowM, "back");
     }
     // Scum passes over the inlet baffle, and the one at the outlet holds it back (SEW-2013-A:5.7.4.2.7).
     box("inlet-baffle", [0.7, 0, WL - 0.625], [0.78, W, WL - 0.025]);
-    box("scum-baffle", [c.scumBaffleX, 0, WL - 0.25], [c.scumBaffleX + 0.05, W, Math.min(T, WL + 0.1)]);
+    scumParts(model, { box, add });
+    for (const { id: partId, min, max } of c.launders?.parts ?? []) box("outlet-launder", min, max, false, partId);
   }
   if (c.tubes) {
     const { top, heightM } = c.tubes, run = heightM / Math.tan(Math.PI / 3);
@@ -410,7 +409,7 @@ export function constructionParts(model, floorAt, { box, cylinder, line, slope, 
 }
 
 const primary = new Set(["submersible-pump", "pump-motor", "mixer-impeller", "central-drive", "access-bridge", "feedwell", "carrier-screen",
-  "inlet-baffle", "scum-baffle", "tube-pack-end", "float", "draw-tube", "decanter-arm", "swing-intake", "sprocket",
+  "inlet-baffle", "scum-baffle", "scum-pipe", "tube-pack-end", "float", "draw-tube", "decanter-arm", "swing-intake", "sprocket",
   "weir-plate", "stilling-baffle", "gate-leaf", "screen-frame", "screen-rack", "screen-drive", "screenings-chute", "screenings-conveyor", "rake-arm", "filter-disc", "filtrate-header", "wall-baffle", "fill-pipe"]);
 const roles = { "decanter-low": "hidden", "serpentine-route": "transfer" };
 /** The Plotter role of a part that is not cut. */
@@ -471,6 +470,7 @@ export function soffitAt({ construction: c, civil, geometry: { lengthM: L, floor
   }
   if (axis === 1 && c.floor?.points) return flat(between(underside(c.floor.points, s, t), at, L + t)[0][1]);
   const { pit } = civil;
+  if (c.hopper?.custom || c.levels?.floorSlope) return corners(clarifierSoffit({ construction: c, civil, geometry: { floorRL: F } }, { axis, at, walls: { lo, hi, outLo, outHi } }));
   if (!pit) return underside(surface, s, t);
   // Each side of a hopper is moved out by the slab's thickness, and so are its bottom and the floor round it.
   const orth = 1 - axis, side = (v, k) => [[pit.bounds[k] - v, pit.bounds[k] - pit.rim[k]], [v - pit.bounds[k + 2], pit.rim[k + 2] - pit.bounds[k + 2]]]
@@ -519,7 +519,7 @@ export const isInnerWall = ({ id }) => id === "contact-baffle" || id === "cross-
 export const wallPorts = ({ construction: c, ports }) => ports.filter(({ id, surface }) => !c.open?.includes(surface) && !c.over?.[id]);
 
 /** Parts that a cut face stands for, so that they are not drawn a second time. */
-export const isCut = ({ id }) => ["section-shell", "footprint", "contact-baffle", "cross-wall", "decanter-intake"].includes(id);
+export const isCut = ({ id }) => ["section-shell", "footprint", "contact-baffle", "cross-wall", "decanter-intake", "outlet-launder"].includes(id);
 
 /** The part of a ring on one side of a straight line: where `off` of a point is not negative. */
 function clipped(ring, off) {
@@ -561,7 +561,10 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
       primitives.push(...isRound ? [circle("wall-outside", "section", [R, R], R + t), circle("footprint", "section", [R, R], R)]
         : [path("wall-outside", "section", outer, true), path("footprint", "section", inner, true)]);
     }
-    if (launder) for (const u of [lip, lip + launder.thicknessM]) primitives.push(isRound ? circle("launder", "secondary", [R, R], u - R)
+    if (c.launders) {
+      const drawn = launderPlan(c, [lip, lip + launder.thicknessM], W);
+      primitives.push(...drawn.channel.map(({ points }) => path("launder", "secondary", points)), ...drawn.launders.map(({ partId, points }) => ({ ...path("outlet-launder", "primary", points), partId })));
+    } else if (launder) for (const u of [lip, lip + launder.thicknessM]) primitives.push(isRound ? circle("launder", "secondary", [R, R], u - R)
       : path("launder", "secondary", [[u, 0], [u, W]]));
     for (const { id, min, max } of baffles) {
       const ring = [[min[0], min[1]], [max[0], min[1]], [max[0], max[1]], [min[0], max[1]]];
@@ -649,7 +652,12 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
     // How far the cut is from the lip's two faces, as half a chord in a round tank. Nothing where it is past them, in the channel.
     const chord = (r) => r > Math.abs(at - R) ? Math.sqrt(r * r - (at - R) ** 2) : null;
     const [inner, outer] = isRound ? [chord(R - w), chord(R - w + h)] : axis === 0 ? [L - w - R, L - w + h - R] : [at < L - w ? 0 : null, at < L - w + h ? W / 2 : null];
-    if (inner !== null && (isRound || axis === 0)) for (const [wall, sign] of isRound ? [[lo, 1], [hi, -1]] : [[hi, -1]]) {
+    const reach = c.launders && launderSection(model, { axis, at });
+    if (reach) {
+      materials.push(...reach.rings.map((ring) => ({ id: "structure", rings: [ring] })));
+      primitives.push(...reach.lines.map(({ partId, points, closed }) => partId ? { ...path("outlet-launder", "section", points, closed), partId } : path("internal-concrete", "section", points)));
+      if (axis === 0) { dry.push(reach.dry); wet.splice(-1, 1, ...reach.water); } else { dry.push(...reach.dry); wet.push(...reach.water); }
+    } else if (inner !== null && (isRound || axis === 0)) for (const [wall, sign] of isRound ? [[lo, 1], [hi, -1]] : [[hi, -1]]) {
       const lip = R - sign * inner, back = R - sign * outer;
       solid([[wall, under], [lip, under], [lip, WL], [back, WL], [back, under + h], [wall, under + h]], false);
       dry.push([wall, lip].sort((a, b) => a - b));
@@ -659,7 +667,7 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
     } else if (inner === null) {
       // The cut runs along the channel: its floor from wall to wall, and the lip where the cut still goes through it.
       const middle = (lo + hi) / 2, up = outer === null ? [] : [[middle + outer, under + h], [middle + outer, WL], [middle - outer, WL], [middle - outer, under + h]];
-      const top = up.length && middle + outer > hi - eps ? up.slice(1, 3) : [[hi, under + h], ...up, [lo, under + h]];
+      const top = up.length && middle + outer > hi - eps ? lipTop(c, WL, [lo, hi]).reverse() : [[hi, under + h], ...up, [lo, under + h]];
       materials.push({ id: "structure", rings: [[[lo, under], [hi, under], ...top]] });
       primitives.push(path("internal-concrete", "section", [[lo, under], [hi, under]]), path("internal-concrete", "section", top));
       dry.push([lo, hi]);

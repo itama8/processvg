@@ -128,6 +128,7 @@ const EQUIPPED = [
   [["decanter-arm"], "Decanter arm", "Swings on a hinge as the water falls"],
   [["inlet-baffle"], "Inlet baffle", "Spreads the flow"],
   [["scum-baffle"], "Scum baffle", "Holds the scum back from the launder"],
+  [["scum-pipe"], "Scum pipe", "Takes the scum that the baffle holds back"],
   [["scraper-flight"], "Chain and flights", "Bring the sludge to the hopper"],
   [["tube-pack-end", "tube-tops"], "Tube pack", "Inclined at 60°"],
   [["stilling-baffle"], "Baffle", "Breaks the jet from the inlet and spreads it"],
@@ -159,7 +160,7 @@ function atHome({ cuts, construction, geometry: { lengthM: L, widthM: W } }, id)
 function structureSheet(model, { equipment = false } = {}) {
   const { kind, name, construction: c, geometry: { lengthM: L, widthM: W, depthM: D, floorRL: F, wallTopRL: T, shape }, ports, water } = model;
   if (!c) throw new RangeError("A structure's sheet needs a construction");
-  const round = shape === "circular", WL = water.wlRL ?? water.currentRL, known = SOURCES[kind] ?? {};
+  const round = shape === "circular", WL = water.wlRL ?? water.currentRL, known = { ...SOURCES[kind], ...ownWords(c) }, { launders } = c;
   const cut = model.cuts.find(({ id }) => id === "A-A"), home = atHome(model, "A-A"), Y = cut.perpendicular;
   const section = structureView(model, { view: "section", equipment, beyond: true }), plan = structureView(model, { view: "plan", equipment });
   const over = equipment ? c.overheadM : 0, out = c.wallM + c.pipe.projectionM;
@@ -181,7 +182,12 @@ function structureSheet(model, { equipment = false } = {}) {
 
   part("Wall", `${mm(c.wallM)} thick`, undefined, ...c.open ? [1, "top", [L * 0.2, W + c.wallM / 2]] : [0, "top", [(lo + outLo) / 2, T - 0.15]]);
   if (c.crossWall) part(...[0, 1, 2].map((i) => known.crossWall[i]), 0, "top", [(c.crossWall.x0 + c.crossWall.x1) / 2, c.crossWall.topRL - 0.3]);
-  if (c.launder) part("Launder", `${mm(c.launder.widthM)} wide, ${mm(c.launder.thicknessM)} thick${known.launder ? `. ${known.launder[0]}` : "; its lip holds the water level"}`, known.launder?.[1], 0, "top",
+  if (launders) {
+    const { upstreamX: x0, thicknessM: t, undersideRL: low, count } = launders, x = x0 + launders.lengthM * 0.45, seen = section.primitives.filter(({ id }) => id === "outlet-launder"), cutHere = seen.some(({ role }) => role === "section");
+    part("Outlet launders", `${count}, each ${m(launders.lengthM)} long, ${m(launders.widthM)} wide and ${m(launders.depthM)} deep outside. The water goes over both sides`, undefined,
+      ...seen.length ? [0, "top", [x, low + (cutHere ? t / 2 : launders.depthM / 2)]] : [1, "top", [x, launders.parts.at(-1).max[1] - t / 2]]);
+    part("Outlet channel", `${mm(c.launder.widthM)} wide, ${mm(c.launder.thicknessM)} thick. Takes the water from the launders`, undefined, 0, "top", [L - c.launder.widthM * 0.35, WL - c.launder.depthM + c.launder.thicknessM / 2]);
+  } else if (c.launder) part("Launder", `${mm(c.launder.widthM)} wide, ${mm(c.launder.thicknessM)} thick${known.launder ? `. ${known.launder[0]}` : "; its lip holds the water level"}`, known.launder?.[1], 0, "top",
     lip > L / 2 + 0.01 ? [lip, (c.launder.lipRL ?? WL) - 0.08] : [at(0.8), WL - c.launder.depthM + 0.06]);
   // The baffles stop short of one side wall in turn, so near a wall the cut misses every other one.
   const wanted = c.baffles?.[Math.floor(c.baffles.length / 3)], met = model.civil.primitives.filter(({ id, min, max }) => id === "contact-baffle" && min[1] <= Y && max[1] >= Y);
@@ -223,13 +229,15 @@ function structureSheet(model, { equipment = false } = {}) {
     if (!one) continue;
     // The middle of a closed part, the end of a bridge so that its drive is clear of it, and a point on a line.
     const reach = (k, part) => { const all = one.points.map((point) => point[k]), low = Math.min(...all); return low + (Math.max(...all) - low) * part; };
-    const at = one.centre ?? (one.closed || ids[0] === "access-bridge" ? [reach(0, ids[0] === "access-bridge" ? 0.12 : 0.5), reach(1, ids[0] === "fill-pipe" ? 0.9 : 0.5)] : [0, 1].map((k) => (one.points[0][k] + one.points[1][k]) / 2));
+    const at = one.id === "scum-pipe" ? [one.centre[0], one.centre[1] + one.radius] : one.centre ?? (one.closed || ids[0] === "access-bridge" ? [reach(0, ids[0] === "access-bridge" ? 0.12 : 0.5), reach(1, ids[0] === "fill-pipe" ? 0.9 : 0.5)] : [0, 1].map((k) => (one.points[0][k] + one.points[1][k]) / 2));
     part(title, text, source, ...drawn.length ? [0, at[1] > F + D * 0.45 ? "top" : "bottom", at] : [1, "top", at]);
   }
   const X = (x) => left + x * scale, PX = (x) => planLeft + x * planScale, py = 212 + W * planScale / 2, across = `${round ? "⌀ " : ""}${m(L)}`;
   const sizes = [[round ? "Inside diameter" : "Inside length", m(L)], ...round ? [] : [["Inside width", m(W)]], [`Inside depth${deepest}`, m(D)],
     [`${water.wlRL === undefined ? "Water now" : "Water depth"}${deepest}`, m(WL - F)], ["Freeboard", m(T - (water.twlRL ?? WL))]];
   const ends = cut.points.map(([x, y]) => [x, y]);
+  if (setByCaller(c)) sizes.push(...clarifierSizes(c));
+  const fall = c.levels?.floorSlope, under = L * 0.82, below = floorAt(under, Y) - c.slabM * 1.2;
   const cutLine = [[-out - 0.1, ends[0][1]], ...ends.slice(1, -1), [L + out + 0.1, ends.at(-1)[1]]];
   const cross = !round && model.cuts.find(({ id }) => id === "B-B").perpendicular;
   // Letters stand at the tail of the arrows, which point the way each section is seen.
@@ -239,13 +247,18 @@ function structureSheet(model, { equipment = false } = {}) {
   const bottom = Math.max(y0 - low * scale, y0 - (F - c.slabM) * scale) + 0;
   const mark = markAt(section, [round || c.mixer ? 0.7 : 0.5, 0.3, 0.15]), length = round ? home ? across : m(hi - lo) : across;
   const title = `${name}${equipment ? "" : ", structure only"}`;
+  // Launders, and the baffle and pipe before them, can be found in the drawing by their part's ID.
+  const names = launders && { identify: ({ partId: part }) => part && { part } };
   return {
     id: `${kind}${equipment ? "" : "-structure"}`, name: title, sizes,
     summary: equipment ? "The structure with the equipment in it." : "The concrete, its openings and the water it holds, with the equipment left out.",
     parts, notes: ["Tinted: the water.", ...round ? ["A round tank looks the same from every side, so it has one section."] : ["Section B–B is seen towards the outlet. What stands past the cut is in lighter lines."],
       "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there.",
       ...home && atHome(model, "B-B") ? [] : [...equipment ? ["A machine that the cut goes through is shown whole, by its outline."] : [], "The section line has been moved. A part that it leaves behind is numbered in the plan."],
-      ...cut.step ? [equipment ? "Section A–A goes through the inlet and steps over to a pump. The other pumps are in the plan and in section B–B." : "Section A–A goes through the inlet and steps over to the pumps’ outlet."] : []],
+      ...cut.step ? [equipment ? "Section A–A goes through the inlet and steps over to a pump. The other pumps are in the plan and in section B–B." : "Section A–A goes through the inlet and steps over to the pumps’ outlet."] : [],
+      ...setByCaller(c) ? ["The hopper, floor and launders are as they were given. Nothing here works out or checks a design."] : [],
+      ...c.hopper?.custom && c.hopper.bottomWidthM > 0.6 + 1e-6 ? ["How the sludge gets across the hopper’s bottom to its outlet is a separate decision, and is not shown."] : [],
+      ...fall && equipment ? ["The floor and the scraper fall to the hopper, so section B–B shows only the nearest flight of each run past the cut."] : []],
     figures: [
       { id: `${kind}-${equipment ? "full" : "structure"}-section`, title: `Section A–A${home ? "" : Math.abs(Y - W / 2) < 0.005 ? ", through the middle" : `, ${m(Math.abs(Y - W / 2))} off the middle`}`, description: `${title}, cut lengthwise.`,
         placements: [{ view: section, scale, at: [left, y0] }], callouts: callouts[0],
@@ -256,7 +269,8 @@ function structureSheet(model, { equipment = false } = {}) {
           { axis: "y", from: [outLo, bed], to: [outLo, WL], position: X(-out) - 8, text: m(WL - bed) },
           { axis: "x", from: [lo, low], to: [hi, low], position: Math.min(400, bottom + 34) + 27, text: length },
         ],
-        labels: [...section.levels.filter(({ name }) => name === "TWL" || name === "BWL").map(({ name, rl }) => ({ at: [at(0.3), rl + (name === "TWL" ? 4 : -11) / scale], text: name })),
+        ...(fall && { arrows: [{ from: [under + 22 / scale, below - 9 / scale + fall * 22 / scale], to: [under - 22 / scale, below - 9 / scale - fall * 22 / scale] }] }),
+        labels: [...fall ? [{ at: [under, below - 22 / scale], text: oneIn(fall) }] : [], ...section.levels.filter(({ name }) => name === "TWL" || name === "BWL").map(({ name, rl }) => ({ at: [at(0.3), rl + (name === "TWL" ? 4 : -11) / scale], text: name })),
           ...(section.pumps ?? []).map(({ number, count, at }) => ({ at: [at[0] - 0.3, F + 0.62], text: `Pump ${number} of ${count}`, align: "end" }))] },
       { id: `${kind}-${equipment ? "full" : "structure"}-plan`, title: "Plan", description: `${title}, from above.`,
         placements: [{ view: plan, scale: planScale, at: [planLeft, py] }], callouts: callouts[1], columns: { top: Math.max(22, py - (W + out) * planScale - 26) },
@@ -271,7 +285,7 @@ function structureSheet(model, { equipment = false } = {}) {
           ...[cutLine[0], cutLine.at(-1)].map((at, i) => ({ at: [at[0] + (i ? 8 : -8) / planScale, at[1] - 9 / planScale], text: "A", value: false, cut: true })),
           ...(plan.pumps ?? []).map(({ number, at }) => ({ at: [at[0], at[1] + 0.26 + 5 / planScale], text: String(number), value: false }))] },
       ...round ? [] : [crossSection(model, title, equipment)],
-    ],
+    ].map((figure) => ({ ...figure, ...names })),
   };
 }
 
@@ -282,6 +296,23 @@ function markAt({ levels, span: [lo, hi] }, wanted) {
   return wanted.map((part) => lo + (hi - lo) * part).find((u) => wide.some(([a, b]) => u > a + 0.1 && u < b - 0.1)) ?? (wide[0] ? (wide[0][0] + wide[0][1]) / 2 : null);
 }
 
+/** Whether a clarifier's hopper, floor or launders are the caller's own, and what a sheet then says about them. */
+const setByCaller = ({ hopper, levels, launders }) => Boolean(hopper?.custom || levels?.floorSlope || launders);
+const oneIn = (fall) => `1 in ${Number((1 / fall).toFixed(1))}`;
+function ownWords(c) {
+  if (!setByCaller(c)) return {};
+  const { hopper: { custom, inletAngleDeg, outletAngleDeg, sideAngleDeg, fullWidth }, levels: { floorSlope } } = c, deg = (value) => `${Math.round(value)}°`;
+  return { ...(floorSlope && { floor: [`Falls ${oneIn(floorSlope)} to the hopper`] }),
+    ...(custom && { hopper: [`At the inlet end${fullWidth ? ", across the whole tank" : ""}. Sides at ${deg(inletAngleDeg)} to the inlet, ${deg(outletAngleDeg)} to the floor and ${deg(sideAngleDeg)} across`] }) };
+}
+function clarifierSizes({ hopper: h, levels, launders, launder }) {
+  const rl = (value) => `RL ${value.toFixed(2)} m`, by = (...sides) => `${sides.map((one) => Number(one.toFixed(2))).join(" × ")} m`;
+  return [["Hopper at its lip, along × across", by(h.lengthM, h.widthM)], ["Hopper at its bottom", by(h.bottomLengthM, h.bottomWidthM)], ["Hopper depth", m(h.depthM)], ["Hopper volume to its lip", `${h.volumeM3.toFixed(2)} m³`],
+    ...levels.floorSlope ? [["Floor fall to the hopper", oneIn(levels.floorSlope)]] : [],
+    ["Hopper bottom", rl(levels.hopperBottomRL)], ["Hopper lip", rl(levels.hopperLipRL)], ["Floor at the outlet", rl(levels.outletFloorRL)], ["Water", rl(levels.waterRL)],
+    ...launders ? [["Launders, length × width × depth", `${launders.count} of ${by(launders.lengthM, launders.widthM, launders.depthM)}`], ["Launder floor", rl(launders.invertRL)], ["Outlet channel depth", m(launder.depthM)]] : []];
+}
+
 /** The section across, seen towards the outlet, with what stands past the cut in quieter lines. */
 function crossSection(model, title, equipment) {
   const { kind, construction: c, water, geometry: { widthM: W, depthM: D, floorRL: F, wallTopRL: T } } = model;
@@ -290,12 +321,17 @@ function crossSection(model, title, equipment) {
   const plane = model.cuts.find(({ id }) => id === "B-B").perpendicular, bed = Math.min(...view.floor.map(([, z]) => z)), home = atHome(model, "B-B");
   const mark = markAt({ ...view, levels: view.levels.map((one) => ({ ...one, segments: one.segments.map(([a, b]) => [W - b, W - a]) })) }, [0.2, 0.1, 0.4]);
   const y0 = 205 + ((T + over + low) / 2) * scale, stops = view.pumps?.length ? [0, ...view.pumps.map(({ at }) => at[0]).sort((a, b) => a - b), W] : [0, W];
+  // The hopper's own sizes, where the cut goes through its bottom. The view is mirrored, and so are they.
+  const { pit } = c, own = c.hopper?.custom && plane > pit.bounds[0] - 1e-6 && plane < pit.bounds[2] + 1e-6, foot = y0 - low * scale;
+  const wide = own ? [[pit.bounds[1], pit.bounds[3]], [pit.rim[1], pit.rim[3]]].filter(([a, b], i, all) => b - a < W - 1e-6 && (!i || b - a > all[0][1] - all[0][0] + 1e-6)) : [];
   return { id: `${kind}-${equipment ? "full" : "structure"}-across`, title: `Section B–B, ${home ? view.pumps ? "along the pumps" : ACROSS[kind] ?? "across" : `${m(plane)} from the inlet wall`}`,
     description: `${title}, cut across and seen towards the outlet.`,
     placements: [{ view, scale, at: [left, y0] }],
     marks: mark === null ? [] : [{ d: surfaceMark(left + mark * scale, y0 - WL * scale), role: "secondary" }],
-    dimensions: [...stops.slice(1).map((y, i) => ({ axis: "x", from: [stops[i], low], to: [y, low], position: y0 - low * scale + 30, text: m(y - stops[i]) })),
-      { axis: "y", from: [-out, bed], to: [-out, T], position: left - out * scale - 24, text: m(T - bed) }],
+    dimensions: [...stops.slice(1).map((y, i) => ({ axis: "x", from: [stops[i], low], to: [y, low], position: foot + 30 + 22 * wide.length, text: m(y - stops[i]) })),
+      { axis: "y", from: [-out, bed], to: [-out, T], position: left - out * scale - 24, text: m(T - bed) },
+      ...wide.map(([a, b], i) => ({ axis: "x", from: [W - b, low], to: [W - a, low], position: foot + 30 + 22 * i, text: m(b - a) })),
+      ...own ? [{ axis: "y", from: [W + out, F], to: [W + out, F + pit.rise], position: left + (W + out) * scale + 24, text: m(pit.rise), after: true }] : []],
     labels: (view.pumps ?? []).map(({ number, at }, i, all) => {
       const side = at[0] < W / 2 || all.length === 1 ? -1 : 1;
       return { at: [at[0] + side * 0.32, F + 0.55], text: `Pump ${number}`, align: side < 0 ? "end" : "start" };
