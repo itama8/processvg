@@ -174,7 +174,7 @@ export const CONSTRUCTION_DEFAULTS = Object.freeze(Object.fromEntries(Object.key
 export const CONSTRUCTION_SIZES = INLET_SIZES;
 
 /** Counts that follow from the size here, and so cannot also be given. */
-const derived = ["diffuserRows", "diffusersPerRow", "carrierRows", "carrierColumns", "tubeRows", "flightMarkers", "baffleCount",
+export const DERIVED_PARAMETERS = ["diffuserRows", "diffusersPerRow", "carrierRows", "carrierColumns", "tubeRows", "flightMarkers", "baffleCount",
   "baffleEndOpeningFraction", "picketCount", "feedwellDiameterFraction", "tubeInclinationDeg", "scraperArms", "screenBars", "discCount"];
 
 /** Resolves the layout for a structure's sizes and water, or null when none was asked for. */
@@ -189,7 +189,7 @@ export function createConstruction(kind, options, { geometry, water, parameters,
   for (const [key, value] of Object.entries({ wallM, slabM })) {
     if (!Number.isFinite(value) || value <= 0) throw new RangeError(`${key} must be positive`);
   }
-  for (const key of derived) if (key in given) throw new RangeError(`${key} follows from the size in a construction`);
+  for (const key of DERIVED_PARAMETERS) if (key in given) throw new RangeError(`${key} follows from the size in a construction`);
   const { lengthM: L, widthM: W, depthM: D, floorRL: F, wallTopRL: T } = geometry;
   const { ports, ...layout } = layouts[kind]({ L, W, D, F, T, WL: water.wlRL, water, parameters });
   const cuts = layout.row?.cuts ?? (layout.across && { "B-B": { perpendicular: layout.across, points: [[layout.across, 0], [layout.across, W]] } });

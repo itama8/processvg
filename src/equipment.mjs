@@ -391,6 +391,14 @@ const BELONGS = {
   "ultrafiltration-skid": { ring: "clamp", skin: "membrane", module: "shell", header: "permeate" }, "dewatering-centrifuge": { mount: "base", guard: "sheave" },
   "filter-press": { pip: "drainage", weave: "cloth" }, "belt-press": { tension: "tension-arm" },
 };
+/** What is tinted in the views of each. */
+const FLUIDS = { "pump-submersible": "sewage", "diffuser-disc": "air", "decanter-floating": "water", "scraper-rotary": "water", "pressure-sand-filter": "water",
+  "activated-carbon-filter": "water", "ultrafiltration-skid": "feed", "dewatering-centrifuge": "process-liquid", "filter-press": "sludge", "belt-press": "sludge" };
+/** How the marks of an asset are named in its SVG: every one with its own ID as `data-feature`, and those of a numbered part also with `data-part`. */
+export function equipmentMarks(id) {
+  const parts = new Set(EQUIPMENT[id].parts.map(([part]) => part)), belongs = BELONGS[id] ?? {};
+  return { fluid: FLUIDS[id], identify: ({ id: feature }) => ({ feature, part: parts.has(feature) ? feature : belongs[feature] }) };
+}
 /** The part number of every primitive ID of an asset that belongs to a part. */
 export function partNumbers(id) {
   const numbers = Object.fromEntries(EQUIPMENT[id].parts.map(([part], i) => [part, i + 1]));

@@ -47,7 +47,7 @@ Every screen SVG adapts to the reader’s light or dark theme automatically thro
 
 ## Compose drawings in code
 
-processvg requires Node 20 or later and has no runtime dependencies. It is not published on npm; install it from GitHub or clone the repository:
+processvg requires Node 20 or later and has no runtime dependencies. (Making `dist/` again needs esbuild, a development dependency: `npm ci`.) It is not published on npm; install it from GitHub or clone the repository:
 
 ```sh
 npm install github:itama8/processvg
@@ -168,9 +168,13 @@ const drawings = assetDrawings("filter-press", { settings: { plates: 30, open: 4
 console.log(EQUIPMENT_SETTINGS["filter-press"]); // chamber, plates, open
 ```
 
-`{ settings: { apart: 100 } }` draws the submersible pump or the disc diffuser in parts. `{ parts: true }` marks every shape with `data-part`, the number of its part, for a page that lets a reader pick one.
+`{ settings: { apart: 100 } }` draws the submersible pump or the disc diffuser in parts. Every shape of a numbered part has its ID as `data-part`, and `{ parts: true }` adds the number as `data-part-number`, for a page that lets a reader pick one.
 
 Pass `{ profile: "print" }` to `svgDoc` or `assetDrawings` for black ink on white paper, or `{ profile: "inline" }` for hosts that do not allow `<style>` elements.
+
+### Put live drawings in one HTML page
+
+[`dist/`](dist/) has the same library as one script with no imports, network calls or fonts, for chat widgets and other places that cannot load modules. [`docs/embed.md`](docs/embed.md) shows how, and [`dist/explorer.html`](dist/explorer.html) is a wet well, an SBR and four machines in one offline file ([open it](https://itama8.github.io/processvg/dist/explorer.html)).
 
 ## Before you use a drawing
 
@@ -180,6 +184,7 @@ processvg is a library of drawings, not a design tool. Nothing here is for const
 
 Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verification steps. Never hand-write symbol geometry or invent symbol IDs; look up IDs, ports and sources in:
 
+- [`docs/embed.md`](docs/embed.md) — how to put live drawings in ChatGPT or any other HTML host, with [`dist/manifest.json`](dist/manifest.json) and [`dist/structures.json`](dist/structures.json) as data
 - [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 151 P&ID symbols and 24 structure records
 - [`docs/scenes.md`](docs/scenes.md) — how to describe a P&ID as JSON, which is the easiest way for an agent to draw one
 - [Engineering references](docs/scene-references.md) — why the examples use these arrangements and what they leave out
@@ -194,6 +199,7 @@ See [`docs/agents.md`](docs/agents.md) for the inline render profile, Plotter ro
 | [`src/index.mjs`](src/index.mjs) | Public JavaScript API |
 | [`drawings/symbols/`](drawings/symbols/) | Standalone symbol SVGs (`svg/`), legend sheets and [`catalogue.json`](drawings/symbols/catalogue.json) |
 | [`drawings/assets/`](drawings/assets/) | Machine and structure SVGs, HTML sheets, [`index.html`](drawings/assets/index.html) and [`catalogue.json`](drawings/assets/catalogue.json) |
+| [`dist/`](dist/) | The library as one browser script, made by `npm run build:inline` |
 | [`examples/`](examples/) | Complete example drawings built from the library |
 | [`docs/`](docs/) | Standards ([`sources.md`](docs/sources.md)), structure specs ([`structures.md`](docs/structures.md)), family notes ([`family-01.md`](docs/family-01.md)–[`family-09.md`](docs/family-09.md)) and agent guide ([`agents.md`](docs/agents.md)) |
 | [`vendor/plotter/`](vendor/plotter/) | Unmodified upstream Plotter package |

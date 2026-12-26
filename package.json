@@ -6,9 +6,11 @@
   "type": "module",
   "description": "SVG library for process engineers: P&ID symbols, machines and treatment structures, ready to use or to compose into drawings.",
   "scripts": {
-    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs && npm run build:assets && npm run build:scenes && node scripts/build-readme-images.mjs",
+    "build": "python3 examples/drawings.py && node scripts/build-legends.mjs && node examples/inlet-works-pid.mjs && node scripts/build-family-01.mjs && node scripts/build-family-02.mjs && node scripts/build-family-03.mjs && node scripts/build-family-04.mjs && node scripts/build-family-05.mjs && node scripts/build-family-06.mjs && node scripts/build-family-07.mjs && node scripts/build-family-08.mjs && node scripts/build-family-09.mjs && npm run build:assets && npm run build:scenes && node scripts/build-readme-images.mjs && npm run build:inline",
     "build:assets": "node scripts/build-assets.mjs",
     "build:scenes": "node scripts/build-scenes.mjs",
+    "build:inline": "node scripts/build-inline.mjs",
+    "check:embed": "node scripts/check-embed.mjs",
     "gallery": "python3 -m http.server 8000 --bind 127.0.0.1",
     "build:gifs": "node scripts/build-readme-gifs.mjs",
     "review": "node scripts/build-review.mjs",
@@ -28,10 +30,14 @@
     ".": "./src/index.mjs",
     "./catalogue.json": "./drawings/symbols/catalogue.json",
     "./assets.json": "./drawings/assets/catalogue.json",
+    "./browser": "./dist/processvg.browser.js",
+    "./browser/units": "./dist/processvg.units.browser.js",
+    "./structures.json": "./dist/structures.json",
     "./package.json": "./package.json"
   },
   "files": [
     "src",
+    "dist",
     "drawings/symbols/catalogue.json",
     "drawings/symbols/svg",
     "drawings/assets",
@@ -45,5 +51,8 @@
   ],
   "engines": {
     "node": ">=20"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
   }
 }

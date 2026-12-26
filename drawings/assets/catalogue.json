@@ -19,69 +19,81 @@
    "parts": [
     {
      "number": 1,
+     "id": "handle",
      "name": "Lifting handle",
      "known": "Takes the lifting chain"
     },
     {
      "number": 2,
+     "id": "gland",
      "name": "Cable gland",
      "known": "Watertight",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 3,
+     "id": "bearing",
      "name": "Bearings",
      "known": "Greased for life",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 4,
+     "id": "motor",
      "name": "Motor housing",
      "known": "Watertight; the sewage round its fins cools it",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 5,
+     "id": "stator",
      "name": "Stator",
      "known": "Windings set in resin, class F",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 6,
+     "id": "seal",
      "name": "Shaft seals",
      "known": "Silicon carbide faces; two, in an oil chamber",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 7,
+     "id": "impeller",
      "name": "Impeller",
      "known": "Non-clog, passes solids up to 75 mm",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 8,
+     "id": "casing",
      "name": "Volute casing",
      "known": "Suction from below, outlet to the side"
     },
     {
      "number": 9,
+     "id": "rail",
      "name": "Guide rails",
      "known": "Two, up to the cover of the well"
     },
     {
      "number": 10,
+     "id": "claw",
      "name": "Coupling claw",
      "known": "Hangs the pump on the foot, with no bolts to undo",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 11,
+     "id": "ring",
      "name": "Rubber ring",
      "known": "Pressed tight by the weight of the pump",
      "source": "SEW-2013-A:5.12.3.18"
     },
     {
      "number": 12,
+     "id": "foot",
      "name": "Coupling foot",
      "known": "Fixed to the floor, turns the flow up",
      "source": "WS-2024-A:F5.9"
@@ -132,52 +144,61 @@
    "parts": [
     {
      "number": 1,
+     "id": "membrane",
      "name": "Membrane",
      "known": "Punched slits that open with the air",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 2,
+     "id": "clamp",
      "name": "Clamping ring",
      "known": "Stainless steel",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 3,
+     "id": "thread",
      "name": "Threaded connection",
      "known": "Screws the disc into the saddle",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 4,
+     "id": "saddle",
      "name": "Saddle",
      "known": "Sits over one hole in the pipe"
     },
     {
      "number": 5,
+     "id": "wedge",
      "name": "Strap and wedge",
      "known": "Holds the saddle to the pipe",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 6,
+     "id": "limiter",
      "name": "Lift limiter and backflow valve",
      "known": "Stainless steel",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 7,
+     "id": "disc",
      "name": "Support disc",
      "known": "Polypropylene",
      "source": "ME-2003:F5-56"
     },
     {
      "number": 8,
+     "id": "pipe",
      "name": "Air pipe",
      "known": "Carries a row of discs"
     },
     {
      "number": 9,
+     "id": "stand",
      "name": "Pipe stand",
      "known": "Holds the pipe off the floor"
     }
@@ -225,41 +246,49 @@
    "parts": [
     {
      "number": 1,
+     "id": "motor",
      "name": "Motor",
      "known": "Lies along the bridge, out of the way of the walkway"
     },
     {
      "number": 2,
+     "id": "gear",
      "name": "Bevel gears",
      "known": "Turn the drive through a corner and slow it down"
     },
     {
      "number": 3,
+     "id": "bearing",
      "name": "Bearings",
      "known": "Two; they carry the weight and the pull of the impeller"
     },
     {
      "number": 4,
+     "id": "base",
      "name": "Base",
      "known": "Bolted to the deck of the bridge"
     },
     {
      "number": 5,
+     "id": "coupling",
      "name": "Flange coupling",
      "known": "The shaft comes away below it, and the drive stays"
     },
     {
      "number": 6,
+     "id": "shaft",
      "name": "Shaft",
      "known": "As long as the tank needs; no bearing under water"
     },
     {
      "number": 7,
+     "id": "hub",
      "name": "Hub",
      "known": "Held up by the cap at the end of the shaft"
     },
     {
      "number": 8,
+     "id": "blade",
      "name": "Pitched blades",
      "known": "Four, set at 45°. They push along the shaft",
      "source": "ME-2003:F5-15"
@@ -311,43 +340,51 @@
    "parts": [
     {
      "number": 1,
+     "id": "sprocket",
      "name": "Sprocket",
      "known": "Two on each shaft, one for each chain"
     },
     {
      "number": 2,
+     "id": "shaft",
      "name": "Shaft",
      "known": "Across the tank, in bearings on the walls"
     },
     {
      "number": 3,
+     "id": "chain",
      "name": "Chain",
      "known": "A pair, of alloy steel, cast iron or plastic",
      "source": "ME-2003:5-7/1"
     },
     {
      "number": 4,
+     "id": "rail",
      "name": "Return rail",
      "known": "Carries the flights on their way back"
     },
     {
      "number": 5,
+     "id": "flight",
      "name": "Flight",
      "known": "Wood or fibreglass, the full width of the tank",
      "source": "ME-2003:5-7/1"
     },
     {
      "number": 6,
+     "id": "attachment",
      "name": "Attachment link",
      "known": "Bolts the flight to the chain"
     },
     {
      "number": 7,
+     "id": "shoe",
      "name": "Wearing shoe",
      "known": "Slides, and is changed when it is worn"
     },
     {
      "number": 8,
+     "id": "strip",
      "name": "Floor strip",
      "known": "Flat bar set in the floor for the shoes"
     }
@@ -392,46 +429,54 @@
    "parts": [
     {
      "number": 1,
+     "id": "drive",
      "name": "Drive",
      "known": "On the bridge, still at the middle of the tank",
      "source": "SEW-2013-A:5.7.4.2.6.3"
     },
     {
      "number": 2,
+     "id": "bridge",
      "name": "Bridge",
      "known": "Spans the whole tank, up to 9 m across",
      "source": "SEW-2013-A:5.7.4.2.6.3"
     },
     {
      "number": 3,
+     "id": "feedwell",
      "name": "Feed well",
      "known": "15 to 20% of the tank across. Hangs from the bridge",
      "source": "ME-2003:5-7/1"
     },
     {
      "number": 4,
+     "id": "shaft",
      "name": "Shaft",
      "known": "Hangs from the drive and turns the arms"
     },
     {
      "number": 5,
+     "id": "tie",
      "name": "Tie",
      "known": "Holds up the arm"
     },
     {
      "number": 6,
+     "id": "arm",
      "name": "Truss arm",
      "known": "Two, opposite each other. It follows the fall of the floor",
      "source": "ME-2003:F5-42"
     },
     {
      "number": 7,
+     "id": "plough",
      "name": "Plough",
      "known": "Set at an angle, just above the floor",
      "source": "SEW-2013-A:5.7.4.2.6.3"
     },
     {
      "number": 8,
+     "id": "stirrer",
      "name": "Hopper blades",
      "known": "Keep the sludge in the hopper from setting"
     }
@@ -485,47 +530,55 @@
    "parts": [
     {
      "number": 1,
+     "id": "float",
      "name": "Float",
      "known": "Fibreglass filled with foam, as long as the tube",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 2,
+     "id": "tube",
      "name": "Draw tube",
      "known": "Below the scum, above the sludge",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 3,
+     "id": "plug",
      "name": "Solids-excluding valve",
      "known": "A spring shuts it while the tank is aerated",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 4,
+     "id": "arm",
      "name": "Discharge pipe",
      "known": "Swings with the water",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 5,
+     "id": "brace",
      "name": "Hinged brace",
      "known": "Carries the pipe, and lets it move one way only",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 6,
+     "id": "hose",
      "name": "Flexible connector",
      "known": "Rubber with steel in it. It bends at the hinge",
      "source": "SEW-2013-A:F5.78"
     },
     {
      "number": 7,
+     "id": "stand",
      "name": "Stand",
      "known": "Carries the outlet pipe and the hinge"
     },
     {
      "number": 8,
+     "id": "valve",
      "name": "Decant valve",
      "known": "Outside the tank. How far it opens sets the rate",
      "source": "SEW-2013-A:F5.78"
@@ -577,59 +630,69 @@
    "parts": [
     {
      "number": 1,
+     "id": "shell",
      "name": "Vessel",
      "known": "Steel, with dished ends. It works under pressure",
      "source": "WS-2024-A:8.7.7"
     },
     {
      "number": 2,
+     "id": "air-valve",
      "name": "Air release valve",
      "known": "Lets air out while the vessel fills",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 3,
+     "id": "distributor",
      "name": "Inlet distributor",
      "known": "Turned up under a plate, so that the water does not scour the bed. Backwash leaves through it",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 4,
+     "id": "manhole",
      "name": "Manhole",
      "known": "To place the media and look at it"
     },
     {
      "number": 5,
+     "id": "sand",
      "name": "Sand",
      "known": "800 mm here",
      "source": "WS-2024-B:F5.11"
     },
     {
      "number": 6,
+     "id": "gravel",
      "name": "Supporting gravel",
      "known": "Graded, the coarsest at the bottom. 450 to 600 mm is usual under sand",
      "source": "WS-2024-A:AN8.5"
     },
     {
      "number": 7,
+     "id": "header",
      "name": "Underdrain header",
      "known": "Takes the filtrate out, and brings the backwash in",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 8,
+     "id": "lateral",
      "name": "Laterals",
      "known": "Pipes with holes, to both sides of the header",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 9,
+     "id": "fill",
      "name": "Concrete fill",
      "known": "Leaves no dead space under the drains",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 10,
+     "id": "leg",
      "name": "Legs",
      "known": "Four"
     }
@@ -681,55 +744,65 @@
    "parts": [
     {
      "number": 1,
+     "id": "shell",
      "name": "Vessel",
      "known": "Steel, with dished ends. It works under pressure",
      "source": "WS-2024-A:8.7.7"
     },
     {
      "number": 2,
+     "id": "air-valve",
      "name": "Air release valve",
      "known": "Lets air out while the vessel fills",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 3,
+     "id": "distributor",
      "name": "Inlet distributor",
      "known": "Turned up under a plate, so that the water does not scour the bed. Backwash leaves through it",
      "source": "ME-2003:F11-21"
     },
     {
      "number": 4,
+     "id": "manhole",
      "name": "Manhole",
      "known": "To place the media and look at it"
     },
     {
      "number": 5,
+     "id": "carbon",
      "name": "Granular carbon",
      "known": "Deeper than a sand bed: the water needs time in it",
      "source": "ME-2003:11-7/5"
     },
     {
      "number": 6,
+     "id": "strainer",
      "name": "Strainers",
      "known": "Slots finer than the carbon. They spread the backwash too"
     },
     {
      "number": 7,
+     "id": "plate",
      "name": "Strainer plate",
      "known": "Carries the bed, with clear water under it"
     },
     {
      "number": 8,
+     "id": "carbon-out",
      "name": "Carbon outlet",
      "known": "Just above the plate. New carbon goes in at the top"
     },
     {
      "number": 9,
+     "id": "outlet",
      "name": "Outlet",
      "known": "At the lowest point, so that the vessel drains"
     },
     {
      "number": 10,
+     "id": "leg",
      "name": "Legs",
      "known": "Four"
     }
@@ -780,51 +853,60 @@
    "parts": [
     {
      "number": 1,
+     "id": "shell",
      "name": "Module tube",
      "known": "Holds the clear water round the fibres",
      "source": "ME-2003:F11-35"
     },
     {
      "number": 2,
+     "id": "fibre",
      "name": "Hollow fibres",
      "known": "Hundreds to thousands, open at both ends",
      "source": "ME-2003:F11-35"
     },
     {
      "number": 3,
+     "id": "resin",
      "name": "Resin",
      "known": "Holds the fibres and keeps feed and clear water apart"
     },
     {
      "number": 4,
+     "id": "cap",
      "name": "End cap",
      "known": "Spreads the feed over the open ends"
     },
     {
      "number": 5,
+     "id": "clamp",
      "name": "Clamp and ring seal",
      "known": "Undone to take a module out"
     },
     {
      "number": 6,
+     "id": "feed",
      "name": "Feed",
      "known": "Into the lower cap",
      "source": "ME-2003:F11-37"
     },
     {
      "number": 7,
+     "id": "permeate",
      "name": "Permeate",
      "known": "The clear water, from the side of the tube",
      "source": "ME-2003:F11-37"
     },
     {
      "number": 8,
+     "id": "reject",
      "name": "Reject",
      "known": "The rest, with the solids. Part of it can go round again",
      "source": "ME-2003:F11-37"
     },
     {
      "number": 9,
+     "id": "membrane",
      "name": "Wall of a fibre",
      "known": "A thin skin that does the work, on a coarse layer that carries it",
      "source": "ME-2003:F11-32"
@@ -876,59 +958,69 @@
    "parts": [
     {
      "number": 1,
+     "id": "bowl",
      "name": "Bowl",
      "known": "A cylinder with a cone at one end, turned at high speed",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 2,
+     "id": "scroll",
      "name": "Scroll",
      "known": "Moves the cake along the wall",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 3,
+     "id": "hub",
      "name": "Scroll hub",
      "known": "Hollow. The feed leaves it where the cone begins",
      "source": "ME-2003:14-13/1"
     },
     {
      "number": 4,
+     "id": "feed",
      "name": "Feed pipe",
      "known": "Stands still inside the turning parts",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 5,
+     "id": "weir",
      "name": "Weir plates",
      "known": "Changed or turned to set how deep the liquid stands",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 6,
+     "id": "gearbox",
      "name": "Gearbox",
      "known": "Makes the small difference in speed between bowl and scroll",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 7,
+     "id": "sheave",
      "name": "Drive sheave",
      "known": "The motor's belts turn the bowl here",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 8,
+     "id": "bearing",
      "name": "Main bearings",
      "known": "One at each end of the bowl"
     },
     {
      "number": 9,
+     "id": "cover",
      "name": "Cover",
      "known": "Still. It keeps cake and centrate apart",
      "source": "ME-2003:F14-40"
     },
     {
      "number": 10,
+     "id": "base",
      "name": "Base on mounts",
      "known": "Rubber mounts keep the shaking out of the floor"
     }
@@ -979,42 +1071,49 @@
    "parts": [
     {
      "number": 1,
+     "id": "plate",
      "name": "Recessed plate",
      "known": "Hollowed on both faces, with a rim that seals",
      "source": "ME-2003:14-13/3"
     },
     {
      "number": 2,
+     "id": "cloth",
      "name": "Filter cloth",
      "known": "Over both faces of every plate",
      "source": "SEW-2013-A:6.7.8"
     },
     {
      "number": 3,
+     "id": "eye",
      "name": "Feed eye",
      "known": "Joins all the chambers in one line",
      "source": "ME-2003:14-13/3"
     },
     {
      "number": 4,
+     "id": "cake",
      "name": "Chamber",
      "known": "Two recesses face to face. The cake is as thick as they are deep",
      "source": "SEW-2013-A:6.7.8"
     },
     {
      "number": 5,
+     "id": "drainage",
      "name": "Drainage face",
      "known": "Water runs down behind the cloth",
      "source": "ME-2003:14-13/3"
     },
     {
      "number": 6,
+     "id": "port",
      "name": "Filtrate port",
      "known": "In the corners. Together they make a pipe through the stack",
      "source": "ME-2003:14-13/3"
     },
     {
      "number": 7,
+     "id": "handle",
      "name": "Handles",
      "known": "Hang the plate on the two side beams",
      "source": "ME-2003:14-13/3"
@@ -1071,66 +1170,77 @@
    "parts": [
     {
      "number": 1,
+     "id": "floc",
      "name": "Conditioning tank",
      "known": "A slow mixer brings polymer and sludge together",
      "source": "ME-2003:F14-41"
     },
     {
      "number": 2,
+     "id": "plough",
      "name": "Gravity zone",
      "known": "Water drains through the belt while ploughs turn the sludge over",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 3,
+     "id": "lower-belt",
      "name": "Lower belt",
      "known": "Porous cloth, in one loop",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 4,
+     "id": "upper-belt",
      "name": "Upper belt",
      "known": "Closes down in a wedge, and presses lightly at first",
      "source": "SEW-2013-A:F6.17"
     },
     {
      "number": 5,
+     "id": "press",
      "name": "Press rollers",
      "known": "Each smaller than the last, so the pressure grows",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 6,
+     "id": "drive",
      "name": "Drive rollers",
      "known": "Pull the belts at the same speed",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 7,
+     "id": "blade",
      "name": "Blades",
      "known": "Scrape the cake off both belts",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 8,
+     "id": "wash",
      "name": "Belt wash",
      "known": "A spray for each belt on its way back",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 9,
+     "id": "tension-arm",
      "name": "Tension rollers",
      "known": "Pushed out to keep the belts tight",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 10,
+     "id": "steer",
      "name": "Steering rollers",
      "known": "Tilt a little to keep the belts in line",
      "source": "SEW-2013-A:6.7.7"
     },
     {
      "number": 11,
+     "id": "tray",
      "name": "Trays",
      "known": "Catch the filtrate and take it to the drain",
      "source": "ME-2003:F14-41"

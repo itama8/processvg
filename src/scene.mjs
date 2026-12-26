@@ -1,6 +1,7 @@
 // A scene is a short description of a drawing: what is in it, what is next to what, and what joins what. The library checks
 // it, finds the places, the routes and the room for labels, and draws it. Format and examples: docs/scenes.md.
 import { assetDrawings } from "./asset-sheet.mjs";
+import { closest } from "./closest.mjs";
 import { CONSTRUCTION_DEFAULTS, SYMBOLS, byId, createStructureModel, moveCut, placeSymbol } from "./library.mjs";
 import { offSheet, routeLine } from "./lines.mjs";
 import { esc, render, svgDoc } from "./render.mjs";
@@ -32,21 +33,6 @@ const grow = ([left, top, right, bottom], by) => [left - by, top - by, right + b
 const meet = (a, b) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
 const isBubble = (item) => item?.spec.id?.startsWith("inst-");
 
-/** The known word most like the one that was written, if any is like it. */
-function closest(word, known) {
-  const distance = (a, b) => {
-    let row = Array.from({ length: b.length + 1 }, (_, j) => j);
-    for (const [i, one] of [...a].entries()) {
-      const next = [i + 1];
-      for (let j = 0; j < b.length; j++) next.push(Math.min(next[j] + 1, row[j + 1] + 1, row[j] + (one === b[j] ? 0 : 1)));
-      row = next;
-    }
-    return row.at(-1);
-  };
-  const parts = (text) => new Set(text.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean)), asked = parts(word);
-  const scored = known.map((one) => [distance(word.toLowerCase(), one.toLowerCase()) - 3 * [...parts(one)].filter((part) => asked.has(part)).length, one]).sort((a, b) => a[0] - b[0]);
-  return scored.length && scored[0][0] <= Math.max(2, word.length / 3) ? scored[0][1] : undefined;
-}
 const hint = (word, known) => { const like = closest(String(word), known); return like ? ` Did you mean "${like}"?` : ""; };
 
 // ---- Items: a symbol, a unit or a joint, drawn round (0, 0) and then put in its place
