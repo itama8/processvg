@@ -217,4 +217,4 @@ npm run gallery  # serve the gallery at http://127.0.0.1:8000
 
 ## Licence
 
-processvg is licensed under the [MIT License](LICENSE). Vendored Plotter is under its [MIT License](vendor/plotter/LICENSE), and the Cal Sans font is under the [SIL Open Font License 1.1](vendor/plotter/assets/fonts/OFL.txt).
+processvg is licensed under the [MIT License](LICENSE). Vendored Plotter is under its [MIT License](vendor/plotter/LICENSE), and the Cal Sans font is under the [SIL Open Font License 1.1](vendor/plotter/assets/fonts/OFL.txt). The gallery is set in Newsreader and IBM Plex, under the same licence ([Newsreader](gallery/fonts/newsreader-OFL.txt), [Plex](gallery/fonts/IBM-Plex-OFL.txt)).
