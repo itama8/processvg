@@ -99,6 +99,8 @@ const catalogue = {
     "IS 3232": "IS 3232:1999 Recommendations on graphical symbols for process flow diagrams, piping and instrumentation diagrams (BIS), by symbol number",
     "ISA-5.1": "ANSI/ISA-5.1-2009 Instrumentation symbols and identification",
     "B&C": "Brown and Caldwell, Pahala WWTP design-build documents, sheets C-001, P-002, P-003, P-101 (County of Hawaii, 2021; published by US EPA)",
+    "Morro Bay": "Morro Bay Water Reclamation Facility, IFC drawings, P&ID legend sheet 00-I-001 (City of Morro Bay, 2020)",
+    Sandpoint: "City of Sandpoint lift station replacements, P&ID legend sheet EI-002 (Keller Associates)",
     Proposed: "Drafted here; agree with the firm before use",
     "processvg design": "User-approved library geometry; exact standards verification pending",
   },

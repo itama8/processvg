@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 46 14" width="184" height="56" role="img" aria-labelledby="line-hydraulic-title" aria-describedby="line-hydraulic-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="line-hydraulic-title">Hydraulic signal</title>
+<desc id="line-hydraulic-desc">P&amp;ID symbol. Source: Morro Bay 00-I-001.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M3 7 L43 7" />
+<path d="M13 3 L13 11 L16 11 M33 3 L33 11 L36 11" />
+</g>
+</svg>

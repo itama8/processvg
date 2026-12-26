@@ -22,7 +22,7 @@ Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) (
 
 You do not need to write code to use these drawings. Download an SVG from the [gallery](https://itama8.github.io/processvg/) or take it straight from the repository:
 
-- **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 149 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (162 files in total).
+- **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 151 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (164 files in total).
 - **Machines and built structures** in [`drawings/assets/`](drawings/assets/) — 12 machines and 18 water and wastewater treatment structures (each with and without equipment), as standalone SVGs and HTML sheets.
 
 Every screen SVG adapts to the reader’s light or dark theme automatically through `prefers-color-scheme`.
@@ -180,7 +180,7 @@ processvg is a library of drawings, not a design tool. Nothing here is for const
 
 Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verification steps. Never hand-write symbol geometry or invent symbol IDs; look up IDs, ports and sources in:
 
-- [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 149 P&ID symbols and 24 structure records
+- [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 151 P&ID symbols and 24 structure records
 - [`docs/scenes.md`](docs/scenes.md) — how to describe a P&ID as JSON, which is the easiest way for an agent to draw one
 - [Engineering references](docs/scene-references.md) — why the examples use these arrangements and what they leave out
 - [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 12 machines and 18 built structures, with parts, sizes and file paths

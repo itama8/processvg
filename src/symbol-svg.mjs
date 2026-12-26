@@ -59,7 +59,7 @@ export function symbolOptions(id) {
   if (!symbol) throw new RangeError(`Unknown symbol: ${id}`);
   if (Object.hasOwn(INSTRUMENT_PRESETS, id)) return { mode: "candidate" };
   if (symbol.cat === "Primary elements") return { mode: "current" };
-  // At this size a closed valve can be drawn filled, and needs no NC beside it.
+  // At this size a closed valve can be drawn filled, and needs no NC beside it. A butterfly valve always has it.
   if (symbol.states && (symbol.valve || symbol.gate)) return { renderScale: 4 };
   return symbol.pump ? { variant: symbol.pump.defaultVariant } : {};
 }

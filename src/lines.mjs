@@ -7,14 +7,14 @@ const twoPorts = { portNames: ["in", "out"], connectivity: [[0, 1]] };
 
 /** Route a Family 01 line through drawing-space vertices ordered downstream. */
 export function routeLine(id, points) {
-  if (!["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic"].includes(id)) {
+  if (!["line-process", "line-flow", "line-electric", "line-data", "line-pneumatic", "line-hydraulic"].includes(id)) {
     throw new RangeError(`Unsupported route: ${id}`);
   }
   if (!Array.isArray(points) || !points.every(finitePoint)) throw new TypeError("Expected finite route vertices");
   const vertices = points.filter(([x, y], i) => i === 0 || x !== points[i - 1][0] || y !== points[i - 1][1]);
   if (vertices.length < 2) throw new RangeError("A route needs two distinct consecutive vertices");
 
-  const role = { "line-electric": "signal", "line-data": "secondary", "line-pneumatic": "secondary" }[id] ?? "primary";
+  const role = { "line-electric": "signal", "line-data": "secondary", "line-pneumatic": "secondary", "line-hydraulic": "secondary" }[id] ?? "primary";
   const shapes = [];
   if (id !== "line-data") shapes.push({ d: path(...vertices), role });
   if (id !== "line-process" && id !== "line-electric") {
@@ -25,12 +25,14 @@ export function routeLine(id, points) {
       if (!Number.isFinite(length) || !Number.isFinite(travelled + length)) throw new RangeError("Route length is too large");
       const ux = (x - sx) / length, uy = (y - sy) / length;
       const at = (along, across = 0) => [sx + ux * along - uy * across, sy + uy * along + ux * across];
-      const segment = { at, length, start: travelled, marks: [] };
+      // An L reads upright on a level run, and from the right on an upright one, whichever way the line goes.
+      const upright = ux < -1e-9 || Math.abs(ux) <= 1e-9 && uy > 0 ? -1 : 1;
+      const segment = { at, length, upright, start: travelled, marks: [] };
       travelled += length;
       return segment;
     });
     const inset = id === "line-flow" ? 10 : 8;
-    const pitch = id === "line-flow" ? 64 : 16;
+    const pitch = id === "line-flow" ? 64 : id === "line-hydraulic" ? 20 : 16;
     for (const segment of segments) {
       const { start, length, marks } = segment;
       const first = Math.ceil((start + inset - pitch / 2) / pitch);
@@ -41,11 +43,14 @@ export function routeLine(id, points) {
       if (longest.length >= inset * 2) longest.marks.push(longest.length / 2);
     }
     const dataRuns = [[vertices[0]]];
-    for (const { at, length, marks } of segments) {
+    for (const { at, length, upright, marks } of segments) {
       for (const mark of marks) {
         if (id === "line-flow") shapes.push({ d: path(at(mark - 6, -4), at(mark), at(mark - 6, 4)), role });
         if (id === "line-pneumatic") {
           shapes.push({ d: path(at(mark - 4, 4), at(mark, -4)) + " " + path(at(mark, 4), at(mark + 4, -4)), role });
+        }
+        if (id === "line-hydraulic") {
+          shapes.push({ d: path(at(mark, -4 * upright), at(mark, 4 * upright), at(mark + 3 * upright, 4 * upright)), role });
         }
         if (id === "line-data") {
           dataRuns.at(-1).push(at(mark - 2));
@@ -85,7 +90,7 @@ export function offSheet({
     return { width: 2 * Math.max(left, right), ascent, descent };
   };
   const labels = [streamId];
-  if (detail === "full") labels.push(`${direction === "in" ? "FROM" : "TO"} ${sheetRef}`);
+  if (detail === "full") labels.push(`${direction === "in" ? "From" : "To"} ${sheetRef}`);
   const metrics = labels.map(measure);
   const textWidth = Math.max(...metrics.map(({ width }) => width));
   const lineGap = 4;

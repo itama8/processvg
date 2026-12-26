@@ -28,6 +28,20 @@ Each blower has its own relief branch upstream of its check valve. The check val
 
 The example assumes a pump suitable for starting with the discharge path open. Check the starting sequence against the pump characteristic under §4.7.1, which describes closed-valve starting for radial-flow pumps. Verify peak-flow standby capacity, surge protection and the full-pipe meter installation separately.
 
+## Sludge pumping
+
+[Scene](../examples/scenes/sludge-pumping.json) · [Drawing](../drawings/scenes/sludge-pumping.svg)
+
+**Basis** This sheet and the next show how a line crosses from one drawing to another. The Pāhala P-001 legend, PDF p. 6, asks for the line and the other drawing's number at both ends, and a description of where the line goes ([drawing set](https://www.epa.gov/system/files/documents/2021-08/pahala-wwtp-design-build-drawings-2021-07-23.pdf#page=6)). The equipment is illustrative and was not taken from a manual.
+
+**In this example** A progressing cavity pump keeps pushing against a closed valve, so PSH-1 stops it on high discharge pressure. The switch sits on a diaphragm seal, ahead of the check valve, to keep sludge out of it. The specification break marks where the pipe changes from ductile iron to stainless steel. Dry-running protection, a relief valve, flushing connections and the pump's starter are omitted. Check overpressure protection with the pump supplier.
+
+## Sludge thickening
+
+[Scene](../examples/scenes/sludge-thickening.json) · [Drawing](../drawings/scenes/sludge-thickening.svg)
+
+**In this example** Line 100-WAS-301 arrives from sheet P-301. SV-1 sends instrument air to the cylinder on XV-1. When its signal stops, or the air fails, SV-1 exhausts or the pressure drops, and the spring closes the valve. Centrate returns to the inlet works. Polymer dosing, flushing water, the centrifuge's drives and position switches are omitted. Closing XV-1 against a running P-301 raises the pressure that PSH-1 watches, so agree on the order of stopping with the control narrative.
+
 ## Inlet works
 
 [Scene](../examples/scenes/inlet-works.json) · [Drawing](../drawings/scenes/inlet-works.svg)

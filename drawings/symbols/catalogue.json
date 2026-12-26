@@ -4,6 +4,8 @@
   "IS 3232": "IS 3232:1999 Recommendations on graphical symbols for process flow diagrams, piping and instrumentation diagrams (BIS), by symbol number",
   "ISA-5.1": "ANSI/ISA-5.1-2009 Instrumentation symbols and identification",
   "B&C": "Brown and Caldwell, Pahala WWTP design-build documents, sheets C-001, P-002, P-003, P-101 (County of Hawaii, 2021; published by US EPA)",
+  "Morro Bay": "Morro Bay Water Reclamation Facility, IFC drawings, P&ID legend sheet 00-I-001 (City of Morro Bay, 2020)",
+  "Sandpoint": "City of Sandpoint lift station replacements, P&ID legend sheet EI-002 (Keller Associates)",
   "Proposed": "Drafted here; agree with the firm before use",
   "processvg design": "User-approved library geometry; exact standards verification pending"
  },
@@ -1898,6 +1900,177 @@
    ]
   },
   {
+   "id": "line-hydraulic",
+   "name": "Hydraulic signal",
+   "category": "Lines",
+   "sources": [
+    {
+     "std": "Morro Bay",
+     "ref": "00-I-001"
+    }
+   ],
+   "ports": [
+    [
+     -20,
+     0
+    ],
+    [
+     20,
+     0
+    ]
+   ],
+   "portNames": [
+    "in",
+    "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -20,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      20,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
+   "files": [
+    {
+     "file": "svg/line-hydraulic.svg",
+     "width": 46,
+     "height": 14,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        7
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        43,
+        7
+       ]
+      }
+     ]
+    }
+   ],
+   "connectivity": [
+    [
+     0,
+     1
+    ]
+   ],
+   "shapes": [
+    {
+     "d": "M-20 0 L20 0",
+     "role": "secondary"
+    },
+    {
+     "d": "M-10 -4 L-10 4 L-7 4 M10 -4 L10 4 L13 4",
+     "role": "secondary"
+    }
+   ]
+  },
+  {
+   "id": "spec-break",
+   "name": "Specification break",
+   "category": "Lines",
+   "sources": [
+    {
+     "std": "Sandpoint",
+     "ref": "EI-002"
+    }
+   ],
+   "ports": [
+    [
+     -16,
+     0
+    ],
+    [
+     16,
+     0
+    ]
+   ],
+   "portNames": [
+    "in",
+    "out"
+   ],
+   "connections": [
+    {
+     "name": "in",
+     "at": [
+      -16,
+      0
+     ],
+     "also": [
+      "inlet"
+     ]
+    },
+    {
+     "name": "out",
+     "at": [
+      16,
+      0
+     ],
+     "also": [
+      "outlet"
+     ]
+    }
+   ],
+   "files": [
+    {
+     "file": "svg/spec-break.svg",
+     "width": 38,
+     "height": 20,
+     "ports": [
+      {
+       "name": "in",
+       "at": [
+        3,
+        8
+       ]
+      },
+      {
+       "name": "out",
+       "at": [
+        35,
+        8
+       ]
+      }
+     ]
+    }
+   ],
+   "connectivity": [
+    [
+     0,
+     1
+    ]
+   ],
+   "shapes": [
+    {
+     "d": "M-16 0 L16 0 M0 -5 L0 9"
+    },
+    {
+     "d": "M-1 0 L-8 -1.6 L-8 1.6 Z M1 0 L8 -1.6 L8 1.6 Z",
+     "fill": "solid"
+    }
+   ]
+  },
+  {
    "id": "valve-gate",
    "name": "Gate valve",
    "category": "Valves",
@@ -2737,20 +2910,20 @@
     {
      "state": "closed",
      "file": "svg/valve-butterfly-closed.svg",
-     "width": 16,
-     "height": 20,
+     "width": 18,
+     "height": 39,
      "ports": [
       {
        "name": "in",
        "at": [
-        3,
+        4,
         10
        ]
       },
       {
        "name": "out",
        "at": [
-        13,
+        14,
         10
        ]
       }
@@ -2792,7 +2965,7 @@
       0
      ]
     ],
-    "minFillScale": 1.5,
+    "closedLabel": true,
     "terminals": [
      {
       "id": "in",
@@ -2850,8 +3023,14 @@
        0,
        0,
        2
-      ],
-      "fill": "solid"
+      ]
+     },
+     {
+      "t": [
+       0,
+       -10,
+       "NC"
+      ]
      }
     ]
    }
@@ -4069,8 +4248,8 @@
    "category": "Valves",
    "sources": [
     {
-     "std": "Proposed",
-     "ref": "Family 02"
+     "std": "B&C",
+     "ref": "P-002"
     }
    ],
    "states": [
@@ -4118,20 +4297,20 @@
      "state": "open",
      "file": "svg/valve-pinch.svg",
      "width": 22,
-     "height": 30,
+     "height": 16,
      "ports": [
       {
        "name": "in",
        "at": [
         3,
-        15
+        8
        ]
       },
       {
        "name": "out",
        "at": [
         19,
-        15
+        8
        ]
       }
      ]
@@ -4140,20 +4319,20 @@
      "state": "closed",
      "file": "svg/valve-pinch-closed.svg",
      "width": 22,
-     "height": 30,
+     "height": 16,
      "ports": [
       {
        "name": "in",
        "at": [
         3,
-        15
+        8
        ]
       },
       {
        "name": "out",
        "at": [
         19,
-        15
+        8
        ]
       }
      ]
@@ -4166,16 +4345,24 @@
     ]
    ],
    "verification": "Exact geometry not standards-verified",
-   "designApproval": "User-approved Family 02 design",
    "valve": {
     "mode": "isolation",
     "bounds": [
      -8,
-     -12,
+     -5,
      8,
-     12
+     5
     ],
-    "mount": null,
+    "mount": {
+     "point": [
+      0,
+      -5
+     ],
+     "normal": [
+      0,
+      -1
+     ]
+    },
     "minFillScale": 1.25,
     "terminals": [
      {
@@ -4209,19 +4396,28 @@
    "shapes": {
     "open": [
      {
-      "d": "M-8 -6 L-2 -2 L2 -2 L8 -6 L8 6 L2 2 L-2 2 L-8 6 Z"
+      "d": "M-8 -5 L8 -5 L8 5 L-8 5 Z"
      },
      {
-      "d": "M0 -12 L0 -3 M0 3 L0 12"
+      "d": "M-8 -5 Q0 4 8 -5 M-8 5 Q0 -4 8 5"
      }
     ],
     "closed": [
      {
-      "d": "M-8 -6 L-2 -2 L2 -2 L8 -6 L8 6 L2 2 L-2 2 L-8 6 Z",
-      "fill": "solid"
+      "d": "M-8 -5 L8 -5 L8 5 L-8 5 Z",
+      "fill": "solid",
+      "knockout": [
+       {
+        "d": "M-8 -5 Q0 4 8 -5 M-8 5 Q0 -4 8 5",
+        "cutWidth": 2.4
+       }
+      ]
      },
      {
-      "d": "M0 -12 L0 -3 M0 3 L0 12"
+      "d": "M-8 -5 L8 -5 L8 5 L-8 5 Z"
+     },
+     {
+      "d": "M-8 -5 Q0 4 8 -5 M-8 5 Q0 -4 8 5"
      }
     ]
    }

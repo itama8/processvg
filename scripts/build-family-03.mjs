@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 import { mkdirSync, writeFileSync } from "node:fs";
-import { byId, composeActuator, composeValve, placeOperatingValve, placeSymbol } from "../src/library.mjs";
+import { place, byId, composeActuator, composeValve, placeOperatingValve, placeSymbol } from "../src/library.mjs";
 import { routeLine } from "../src/lines.mjs";
 import { render, svgDoc } from "../src/render.mjs";
 
@@ -68,7 +68,7 @@ for (const [i, bodyId, headId] of [[0, "valve-butterfly", "operator-lever"], [1,
   const x = 102 + 176 * i;
   const result = composeValve({ bodyId, normalPosition: "closed", actuator: { headId, stemLength: 8 },
     endConnections: { out: { type: "flanged" } } }, { x, y: 353, s: 1.5 });
-  stemSamples.push(bodyAndPipes(result), label(x, 388, `${byId[bodyId].name} · ${byId[headId].name}`));
+  stemSamples.push(bodyAndPipes(result), label(x, 398, `${byId[bodyId].name} · ${byId[headId].name}`));
 }
 save("mounting", "Valve mounts and stem clearances", "The first column requests zero reach. The clearance reservation keeps the manual heads above the gate-valve bowtie. Other examples preserve the butterfly and knife identities.", stemSamples);
 
@@ -86,6 +86,16 @@ for (const q of rotations) {
     actuator: { headId: "operator-pneumatic-cylinder", headOrientation: "upright", stemLength: 16 } }, at);
   gateSheet.push(bodyAndPipes(valve), label(at.x, 413, `${q * 90}° body`));
 }
+const upright = [];
+for (const [row, [s, renderScale]] of [[1.25, 1], [0.8, 0.65]].entries()) {
+  upright.push(label(280, 40 + 200 * row, row ? "Reduced symbols, clearance for 65% output" : "Nominal symbols"));
+  for (const [i, [q, headId]] of [[1, "operator-lever"], [1, "operator-motor"], [3, "operator-float"], [2, "operator-pneumatic-cylinder"]].entries()) {
+    const at = { x: 80 + 133 * i, y: 110 + 200 * row, q, s };
+    const face = place([{ d: "M-25 0 L25 0 L25 18 L-25 18 Z" }], at);
+    upright.push(...face, ...composeActuator({ point: [0, 0], normal: [0, -1] }, { headId, headOrientation: "upright", stemLength: 0 }, at, { renderScale }).shapes);
+  }
+}
+save("upright", "Upright heads on a side or under face", "With no stem length asked for, the stem still leaves the equipment face before it turns, and passes clear of the head.", upright);
 save("equipment", "Penstock mounts and independently upright heads", "The top row uses the existing slide-gate geometry with an equipment mount. Below, rotated knife valves retain their process routes and a drawing-space upright cylinder.", gateSheet);
 
 const springSheet = [

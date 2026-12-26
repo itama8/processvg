@@ -24,7 +24,7 @@ and labels, and checks the joints. The format is in `docs/scenes.md`, with examp
 ```
 
 `validateScene(scene)` answers `{ ok, errors, warnings }`, each with a `path` and what to write instead. Fix every error, and fix
-or explain every warning. `renderScene(scene).svg` is the drawing. Use the code below only for what a scene cannot say.
+or explain every warning. `renderScene(scene).svg` is the drawing. A line to another drawing is a `links` entry, and `validateSheets(scenes)` checks that both ends of a set agree. Use the code below only for what a scene cannot say.
 
 Compose from the library. Never hand-write symbol geometry or invent a symbol ID.
 
@@ -81,7 +81,7 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 
 ## Rules of the house
 
-- A valve or gate drawn filled is normally closed; hollow is open.
+- A valve or gate drawn filled is normally closed; hollow is open. A closed butterfly valve says `NC` instead.
 - Tags stay simple (`FIT-1`, `LIT-2`); a computed difference is `DLT-1`.
 - Labels follow Plotter: 10 units, weight 400, never bold or all caps for emphasis.
 - Embedding hosts set ink with the `--plotter-ink` CSS custom property; do not edit the
