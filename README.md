@@ -23,7 +23,7 @@ Built on Pasquale Vitiello’s [Plotter](https://plotter.pasqualevitiello.com) (
 You do not need to write code to use these drawings. Download an SVG from the [gallery](https://itama8.github.io/processvg/) or take it straight from the repository:
 
 - **P&ID symbols** in [`drawings/symbols/svg/`](drawings/symbols/svg/) — 149 symbols covering lines, valves, actuators, channel gates, instruments, primary elements, pumps, blowers, screening and grit. Valves and gates that open and close have a second file ending in `-closed.svg` (162 files in total).
-- **Machines and built structures** in [`drawings/assets/`](drawings/assets/) — 6 machines and 12 water and wastewater treatment structures (each with and without equipment), as standalone SVGs and HTML sheets.
+- **Machines and built structures** in [`drawings/assets/`](drawings/assets/) — 12 machines and 18 water and wastewater treatment structures (each with and without equipment), as standalone SVGs and HTML sheets.
 
 Every screen SVG adapts to the reader’s light or dark theme automatically through `prefers-color-scheme`.
 
@@ -36,13 +36,13 @@ Every screen SVG adapts to the reader’s light or dark theme automatically thro
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/equipment-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/equipment-light.svg">
-  <img alt="Six machines cut open with numbered parts: submersible pump, disc diffuser, top-entry mixer, chain and flight scraper, rotating scraper and floating decanter" src="docs/images/equipment-light.svg" width="1200">
+  <img alt="Nine of the machines cut open with numbered parts: submersible pump, disc diffuser, top-entry mixer, chain and flight scraper, rotating scraper, floating decanter, pressure sand filter, dewatering centrifuge and belt press" src="docs/images/equipment-light.svg" width="1200">
 </picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/structures-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="docs/images/structures-light.svg">
-  <img alt="Six treatment structures in section: SBR basin, primary clarifier, raw sewage wet well, tube settler, MBBR tank and gravity thickener" src="docs/images/structures-light.svg" width="1200">
+  <img alt="Nine of the treatment structures in section: SBR basin, primary clarifier, raw sewage wet well, tube settler, MBBR tank, gravity thickener, screen channel, detritor and disc filter" src="docs/images/structures-light.svg" width="1200">
 </picture>
 
 ## Compose drawings in code
@@ -172,7 +172,7 @@ Start with [`AGENTS.md`](AGENTS.md) for drawing rules, conventions and verificat
 - [`drawings/symbols/catalogue.json`](drawings/symbols/catalogue.json) — all 149 P&ID symbols and 24 structure records
 - [`docs/scenes.md`](docs/scenes.md) — how to describe a P&ID as JSON, which is the easiest way for an agent to draw one
 - [Engineering references](docs/scene-references.md) — why the examples use these arrangements and what they leave out
-- [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 6 machines and 12 built structures, with parts, sizes and file paths
+- [`drawings/assets/catalogue.json`](drawings/assets/catalogue.json) — all 12 machines and 18 built structures, with parts, sizes and file paths
 
 See [`docs/agents.md`](docs/agents.md) for the inline render profile, Plotter role mapping and check exceptions.
 

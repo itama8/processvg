@@ -34,7 +34,7 @@ test("dimensions on an equipment sheet measure what they say", () => {
 });
 
 test("a structure without its equipment keeps its concrete, openings and water, and nothing else", () => {
-  const built = new Set(["section-shell", "wall-outside", "footprint", "internal-concrete", "construction-joint", "launder", "wall-pipe", "floor-pipe", "sump-rim", "hopper-bottom"]);
+  const built = new Set(["section-shell", "wall-outside", "footprint", "internal-concrete", "construction-joint", "launder", "wall-pipe", "floor-pipe", "sump-rim", "hopper-bottom", "corner-benching", "break-line", "coping"]);
   for (const model of structures) for (const view of ["section", "plan"]) {
     const all = projectStructure(model, { view }), bare = projectStructure(model, { view, equipment: false });
     assert.ok(bare.primitives.every(({ id }) => built.has(id)), `${model.kind} ${view}`);
@@ -122,6 +122,42 @@ test("the slab is thicker where a cut goes across the slope of its floor", () =>
 test("the carriers of an MBBR end at its screen", () => {
   const mbbr = (x) => projectStructure(createStructureModel("mbbr-reactor", { construction: true, cuts: { "B-B": [[x, 0], [x, 6]] } }), { view: "section", cut: "B-B" }).primitives.some(({ id }) => id === "carrier");
   assert.deepEqual([mbbr(5), mbbr(11.6)], [true, false]);
+});
+
+test("the water stands lower past an overflow wall or a screen, and a cut there shows it", () => {
+  for (const kind of ["receiving-chamber", "stilling-chamber", "screen-channel-assembly", "disc-filter"]) {
+    const model = createStructureModel(kind, { construction: true }), { drop } = model.construction, { lengthM: L, widthM: W } = model.geometry, WL = model.water.wlRL;
+    const [before, after] = cutAt(model, "A-A", W / 2).levels;
+    assert.ok(before.rl === WL && after.rl === drop.tailRL && drop.tailRL < WL, kind);
+    near(before.segments.at(-1)[1], drop.from, kind);
+    near(after.segments[0][0], drop.to, kind);
+    // Across, there is one level or the other.
+    const high = (at) => Math.max(...cutAt(model, "B-B", at).wet.map(([, z]) => z));
+    near(high(drop.from - 0.05), WL, kind);
+    near(high(drop.to + 0.05), drop.tailRL, kind);
+    assert.ok(drop.to < L);
+  }
+  // The discs stay under water, and the header goes through a hole in the partition.
+  const { discs, crossWall } = createStructureModel("disc-filter", { construction: true }).construction;
+  assert.ok(discs.z + discs.radius < 102.95 && Math.abs(crossWall.hole.z - discs.z) < 1e-9);
+});
+
+test("a screen channel is open at both ends and straight for five widths before its screen", () => {
+  const model = createStructureModel("screen-channel-assembly", { construction: true }), { rack } = model.construction, { widthM: W, floorRL: F, wallTopRL: T } = model.geometry;
+  assert.ok(rack.foot - rack.gates[0] >= 5 * W);
+  assert.ok(model.civil.floorAt(0, W / 2) > model.civil.floorAt(10, W / 2), "the floor falls through the screen");
+  // Lengthwise only the slab is cut. Across there are two walls on it.
+  const top = (id, at) => Math.max(...cutAt(model, id, at).materials.flatMap(({ rings }) => rings).flat().map(([, z]) => z));
+  assert.ok(top("A-A", W / 2) < F + 0.2);
+  near(top("B-B", 3), T);
+});
+
+test("the corners of a detritor are benched outside the sweep of its rake, and nowhere else", () => {
+  const model = createStructureModel("square-detritor", { construction: true }), { centre: [, y], radius } = model.construction.corners;
+  const benched = (id, at) => cutAt(model, id, at).materials.filter(({ id: part }) => part === "benching").flatMap(({ rings }) => rings).flat();
+  for (const [u] of benched("A-A", 0.5)) assert.ok(u <= model.geometry.lengthM - model.construction.launder.widthM + 1e-5);
+  assert.ok(benched("A-A", 0.1).length > benched("A-A", y).length);
+  assert.ok(benched("A-A", y).every(([u]) => Math.abs(u - model.construction.corners.centre[0]) >= radius - 0.2));
 });
 
 test("the saved catalogue lists every asset, and its files are there", () => {

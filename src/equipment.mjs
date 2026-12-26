@@ -7,6 +7,8 @@
 import { MIXER } from "./equipment-mixer.mjs";
 import { DECANTER } from "./equipment-decanter.mjs";
 import { FLIGHT_SCRAPER, ROTARY_SCRAPER } from "./equipment-scrapers.mjs";
+import { BELT_PRESS, CENTRIFUGE, FILTER_PRESS } from "./equipment-dewatering.mjs";
+import { CARBON_FILTER, MEMBRANE_SKID, SAND_FILTER } from "./equipment-filters.mjs";
 import { arc, curve, freeze, inMetres, mirror, rad, rect, sheet } from "./equipment-draft.mjs";
 
 // ---------------------------------------------------------------------------------------------------------------------
@@ -270,7 +272,9 @@ function diffuserPlan() {
 
 const cpheeo = "SEW-2013-A:5.12.3.18", eddy = "ME-2003:F5-56";
 
-const others = { "mixer-top-entry": MIXER, "scraper-flight": FLIGHT_SCRAPER, "scraper-rotary": ROTARY_SCRAPER, "decanter-floating": DECANTER };
+const others = { "mixer-top-entry": MIXER, "scraper-flight": FLIGHT_SCRAPER, "scraper-rotary": ROTARY_SCRAPER, "decanter-floating": DECANTER,
+  "pressure-sand-filter": SAND_FILTER, "activated-carbon-filter": CARBON_FILTER, "ultrafiltration-skid": MEMBRANE_SKID,
+  "dewatering-centrifuge": CENTRIFUGE, "filter-press": FILTER_PRESS, "belt-press": BELT_PRESS };
 const each = (key) => Object.fromEntries(Object.entries(others).map(([id, asset]) => [id, asset[key]]));
 
 /** Equipment that can be looked at by itself. A part is `[primitive id, name, what is known of it, source]`; no source means assumed. */

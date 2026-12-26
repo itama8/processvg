@@ -63,7 +63,8 @@ const svg = svgDoc("p101", "Raw sewage pump", "Pump P-101 discharging through an
 
 - One asset on a sheet, with numbered parts, sizes and sources: `assetSheetHtml(asset)`, or
   `assetDrawings(asset)` for the SVGs alone. `asset` is a key of `EQUIPMENT` (`pump-submersible`,
-  `diffuser-disc`, `mixer-top-entry`, `scraper-flight`, `scraper-rotary`, `decanter-floating`) or a model from `createStructureModel(id, { construction: true })`. Structures
+  `diffuser-disc`, `mixer-top-entry`, `scraper-flight`, `scraper-rotary`, `decanter-floating`,
+  `pressure-sand-filter`, `activated-carbon-filter`, `ultrafiltration-skid`, `dewatering-centrifuge`, `filter-press`, `belt-press`) or a model from `createStructureModel(id, { construction: true })`. Structures
   come without equipment unless you pass `{ equipment: true }`. `npm run build:assets` writes
   them all to `drawings/assets/`: open `index.html`, or read `catalogue.json` for names, parts, sizes,
   sources and files.

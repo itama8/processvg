@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-plotter="" fill="none" stroke="currentColor" stroke-width="1" viewBox="0 0 560 440" width="560" height="440" role="img" aria-labelledby="polymer-preparation-tank-structure-section-title" aria-describedby="polymer-preparation-tank-structure-section-desc" style="font-family:Cal Sans, sans-serif;font-optical-sizing:auto;font-synthesis:none;font-variation-settings:'GEOM' 25;font-weight:400">
+<title id="polymer-preparation-tank-structure-section-title">Section A–A</title>
+<desc id="polymer-preparation-tank-structure-section-desc">Polymer preparation / dosing tank, structure only, cut lengthwise.</desc>
+<style>svg[data-plotter]{color:var(--plotter-ink,#171717)}@media (prefers-color-scheme:dark){svg[data-plotter]:not([data-host-ink]){color:var(--plotter-ink,#ededed)}}svg[data-plotter] :is(path,circle,rect,line,polyline,polygon,ellipse){vector-effect:non-scaling-stroke}</style>
+<g fill="currentColor" fill-opacity="0.055" stroke="none">
+<path data-processvg-fluid="" d="M189.84 144.01L189.84 308.02L410.16 308.02L410.16 144.01Z" />
+</g>
+<g data-plotter-role="hatch" opacity="0.18" stroke-dasharray="none">
+<path d="M175.16 103.84L176.6 102.4M175.81 112.19L185.6 102.4M175.16 121.84L179.92 117.08M184.81 112.19L189.84 107.16M175.16 130.84L188.92 117.08M175.16 139.84L189.84 125.16M175.16 148.84L189.84 134.16M175.16 157.84L189.84 143.16M175.16 166.84L189.84 152.16M175.16 175.84L189.84 161.16M175.16 184.84L189.84 170.16M175.16 193.84L189.84 179.16M175.16 202.84L189.84 188.16M175.16 211.84L189.84 197.16M175.16 220.84L189.84 206.16M175.16 229.84L189.84 215.16M175.16 238.84L189.84 224.16M175.16 247.84L189.84 233.16M175.16 256.84L189.84 242.16M175.16 265.84L189.84 251.16M175.16 274.84L189.84 260.16M175.16 283.84L189.84 269.16M175.16 292.84L189.84 278.16M175.16 301.84L189.84 287.16M175.16 310.84L189.84 296.16M175.16 319.84L189.84 305.16M176.4 327.6L195.98 308.02M185.4 327.6L204.98 308.02M410.16 102.84L410.6 102.4M194.4 327.6L213.98 308.02M410.16 111.84L419.6 102.4M203.4 327.6L222.98 308.02M410.16 120.84L413.92 117.08M418.81 112.19L424.84 106.16M212.4 327.6L231.98 308.02M410.16 129.84L422.92 117.08M221.4 327.6L240.98 308.02M410.16 138.84L424.84 124.16M230.4 327.6L249.98 308.02M410.16 147.84L424.84 133.16M239.4 327.6L258.98 308.02M410.16 156.84L424.84 142.16M248.4 327.6L267.98 308.02M410.16 165.84L424.84 151.16M257.4 327.6L276.98 308.02M410.16 174.84L424.84 160.16M266.4 327.6L285.98 308.02M410.16 183.84L424.84 169.16M275.4 327.6L294.98 308.02M410.16 192.84L424.84 178.16M284.4 327.6L303.98 308.02M410.16 201.84L424.84 187.16M293.4 327.6L312.98 308.02M410.16 210.84L424.84 196.16M302.4 327.6L321.98 308.02M410.16 219.84L424.84 205.16M311.4 327.6L330.98 308.02M410.16 228.84L424.84 214.16M320.4 327.6L339.98 308.02M410.16 237.84L424.84 223.16M329.4 327.6L348.98 308.02M410.16 246.84L424.84 232.16M338.4 327.6L357.98 308.02M410.16 255.84L424.84 241.16M347.4 327.6L366.98 308.02M410.16 264.84L424.84 250.16M356.4 327.6L375.98 308.02M410.16 273.84L424.84 259.16M365.4 327.6L384.98 308.02M410.16 282.84L424.84 268.16M374.4 327.6L393.98 308.02M410.16 291.84L424.84 277.16M383.4 327.6L402.98 308.02M410.16 300.84L424.84 286.16M392.4 327.6L424.84 295.16M401.4 327.6L424.84 304.16M410.4 327.6L424.84 313.16M419.4 327.6L424.84 322.16" />
+</g>
+<g data-plotter-role="secondary" opacity="0.32" stroke-dasharray="none">
+<path d="M175.16 117.08L160.47 117.08" />
+<path d="M175.16 112.19L160.47 112.19" />
+<path d="M424.84 117.08L439.53 117.08" />
+<path d="M424.84 112.19L439.53 112.19" />
+<circle cx="366.09" cy="290.89" r="2.45" />
+<path d="M189.84 144.01L410.16 144.01" />
+<path d="M344.0625 144.01041666666697m-4 -7h8l-4 6z" />
+</g>
+<g data-plotter-role="section" opacity="1" stroke-dasharray="none">
+<path d="M189.84 308.02L410.16 308.02L410.16 117.08L424.84 117.08L424.84 327.6L410.16 327.6L189.84 327.6L175.16 327.6L175.16 117.08L189.84 117.08Z" />
+<path d="M175.16 112.19L189.84 112.19L189.84 102.4L175.16 102.4Z" />
+<path d="M410.16 112.19L424.84 112.19L424.84 102.4L410.16 102.4Z" />
+</g>
+<g data-plotter-role="dimension" opacity="0.32" stroke-dasharray="none">
+<path d="M171.15625 102.395833L102.46875 102.395833 M171.15625 308.020833L102.46875 308.020833" />
+<path d="M106.46875 102.395833L106.46875 308.020833" />
+<path d="M102.46875 106.395833L110.46875 98.395833 M102.46875 312.020833L110.46875 304.020833" />
+<path d="M171.15625 144.010417L148.46875 144.010417 M171.15625 308.020833L148.46875 308.020833" />
+<path d="M152.46875 144.010417L152.46875 308.020833" />
+<path d="M148.46875 148.010417L156.46875 140.010417 M148.46875 312.020833L156.46875 304.020833" />
+<path d="M189.84375 331.604167L189.84375 392.604167 M410.15625 331.604167L410.15625 392.604167" />
+<path d="M189.84375 388.604167L410.15625 388.604167" />
+<path d="M185.84375 392.604167L193.84375 384.604167 M406.15625 392.604167L414.15625 384.604167" />
+</g>
+<g data-plotter-role="leader" opacity="0.32" stroke-dasharray="none">
+<circle cx="162.42" cy="68.4" r="9" />
+<path d="M163.18 77.36L166.34 114.64" />
+<circle cx="186.42" cy="68.4" r="9" />
+<path d="M185.57 77.36L182.5 109.74" />
+<circle cx="433.66" cy="68.4" r="9" />
+<path d="M433.66 77.4L433.66 114.64" />
+<circle cx="282.38" cy="361.6" r="9" />
+<path d="M282.38 352.6L282.38 316.83" />
+</g>
+<g fill="currentColor">
+<circle cx="166.34" cy="114.64" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="182.5" cy="109.74" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="433.66" cy="114.64" r="1.6" fill="currentColor" stroke="none" />
+<circle cx="282.38" cy="316.83" r="1.6" fill="currentColor" stroke="none" />
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.72">
+<text x="162.42" y="72" text-anchor="middle">3</text>
+<text x="186.42" y="72" text-anchor="middle">1</text>
+<text x="433.66" y="72" text-anchor="middle">4</text>
+<text x="282.38" y="365.2" text-anchor="middle">2</text>
+</g>
+<g fill="currentColor" stroke="none" font-size="10" opacity="0.5">
+<text x="99.47" y="208.71" text-anchor="end">4.2 m</text>
+<text x="145.47" y="229.52" text-anchor="end">3.35 m</text>
+<text x="300" y="383.6" text-anchor="middle">4.5 m</text>
+</g>
+</svg>

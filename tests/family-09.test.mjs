@@ -379,7 +379,7 @@ test("a construction keeps the wet well's parts their own size while its walls m
   }
 
   assert.ok(!("construction" in createStructureModel(kind)) && !("materials" in projectStructure(createStructureModel(kind))));
-  assert.throws(()=>createStructureModel("receiving-chamber",{ construction:true }),/No construction layout/);
+  assert.throws(()=>createStructureModel("filter-press",{ construction:true }),/No construction layout/);
   assert.throws(()=>build({ construction:{ wallM:0 } }),/wallM must be positive/);
   assert.throws(()=>build({ construction:{ wall:1 } }),/Unknown construction field/);
   assert.throws(()=>build({ lengthM:1.5 }),/Pumps do not fit/);
@@ -424,12 +424,13 @@ test("every construction can be built at any size, repeats its parts and keeps t
         for (const part of model.civil.primitives) if (part.type === "cylinder" && ["diffuser","submersible-pump","central-drive"].includes(part.id)) radii.add(`${part.id} ${part.radius}`);
         const section = projectStructure(model,{ view:"section" }), plan = projectStructure(model,{ view:"plan" });
         const x = [-0.6,lengthM+0.6];
-        for (const [view,y] of [[section,[99.45,100+depthM+0.5]],[plan,[-0.6,W+0.6]]]) {
+        for (const [view,y] of [[section,[99.45,100+depthM+Math.max(0.5,model.construction.overheadM)]],[plan,[-0.6,W+0.6]]]) {
           for (const { type,points,centre } of view.primitives) assert.ok(inside(type === "circle" ? [centre] : points,x,y),`${kind} ${lengthM} ${widthM} ${depthM}`);
-          assert.ok(view.primitives.every(({ role }) => ["section","primary","secondary","hidden","transfer"].includes(role)));
+          assert.ok(view.primitives.every(({ role }) => ["section","primary","secondary","hidden","transfer","centerline"].includes(role)));
         }
         const shell = section.materials.filter(({ id }) => id === "structure").flatMap(({ rings }) => rings).reduce((sum,ring) => sum+area(ring),0);
-        assert.ok(shell > 2*0.3*depthM*0.5 + lengthM*0.4*0.8,kind);
+        // An open channel has no walls at its ends.
+        assert.ok(shell > (model.construction.open ? 0 : 2*0.3*depthM*0.5) + lengthM*0.4*0.8,kind);
         assert.ok(section.levels.every(({ segments }) => segments.length > 0),kind);
       }
     }

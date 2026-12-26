@@ -558,6 +558,611 @@
      "size": "900 mm"
     }
    ]
+  },
+  {
+   "id": "pressure-sand-filter",
+   "name": "Pressure sand filter",
+   "summary": "Water is pushed down through sand in a closed steel vessel. Turning four valves sends clean water back up through it, to wash the solids out.",
+   "sheet": "equipment/pressure-sand-filter/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/pressure-sand-filter/section.svg"
+    },
+    {
+     "title": "With its valves, from beside and from above. Millimetres",
+     "file": "equipment/pressure-sand-filter/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Vessel",
+     "known": "Steel, with dished ends. It works under pressure",
+     "source": "WS-2024-A:8.7.7"
+    },
+    {
+     "number": 2,
+     "name": "Air release valve",
+     "known": "Lets air out while the vessel fills",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 3,
+     "name": "Inlet distributor",
+     "known": "Turned up under a plate, so that the water does not scour the bed. Backwash leaves through it",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 4,
+     "name": "Manhole",
+     "known": "To place the media and look at it"
+    },
+    {
+     "number": 5,
+     "name": "Sand",
+     "known": "800 mm here",
+     "source": "WS-2024-B:F5.11"
+    },
+    {
+     "number": 6,
+     "name": "Supporting gravel",
+     "known": "Graded, the coarsest at the bottom. 450 to 600 mm is usual under sand",
+     "source": "WS-2024-A:AN8.5"
+    },
+    {
+     "number": 7,
+     "name": "Underdrain header",
+     "known": "Takes the filtrate out, and brings the backwash in",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 8,
+     "name": "Laterals",
+     "known": "Pipes with holes, to both sides of the header",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 9,
+     "name": "Concrete fill",
+     "known": "Leaves no dead space under the drains",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 10,
+     "name": "Legs",
+     "known": "Four"
+    }
+   ],
+   "notes": [
+    "Tinted: the water. The arrows show it while filtering. In a backwash it goes the other way.",
+    "Grains are a texture, not their size or number."
+   ],
+   "sizes": [
+    {
+     "what": "Vessel",
+     "size": "⌀ 3200 mm",
+     "source": "ME-2003:11-4 gives up to about 3.7 m for an upright one"
+    },
+    {
+     "what": "Height to the top of the dish",
+     "size": "3940 mm"
+    },
+    {
+     "what": "Sand",
+     "size": "800 mm"
+    },
+    {
+     "what": "Gravel",
+     "size": "500 mm",
+     "source": "WS-2024-A:AN8.5"
+    },
+    {
+     "what": "Pipes",
+     "size": "200 mm bore"
+    }
+   ]
+  },
+  {
+   "id": "activated-carbon-filter",
+   "name": "Activated carbon filter",
+   "summary": "A deep bed of carbon in a closed vessel takes dissolved matter out of filtered water. When it is spent, the carbon is washed out and replaced.",
+   "sheet": "equipment/activated-carbon-filter/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/activated-carbon-filter/section.svg"
+    },
+    {
+     "title": "With its valves, from beside and from above. Millimetres",
+     "file": "equipment/activated-carbon-filter/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Vessel",
+     "known": "Steel, with dished ends. It works under pressure",
+     "source": "WS-2024-A:8.7.7"
+    },
+    {
+     "number": 2,
+     "name": "Air release valve",
+     "known": "Lets air out while the vessel fills",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 3,
+     "name": "Inlet distributor",
+     "known": "Turned up under a plate, so that the water does not scour the bed. Backwash leaves through it",
+     "source": "ME-2003:F11-21"
+    },
+    {
+     "number": 4,
+     "name": "Manhole",
+     "known": "To place the media and look at it"
+    },
+    {
+     "number": 5,
+     "name": "Granular carbon",
+     "known": "Deeper than a sand bed: the water needs time in it",
+     "source": "ME-2003:11-7/5"
+    },
+    {
+     "number": 6,
+     "name": "Strainers",
+     "known": "Slots finer than the carbon. They spread the backwash too"
+    },
+    {
+     "number": 7,
+     "name": "Strainer plate",
+     "known": "Carries the bed, with clear water under it"
+    },
+    {
+     "number": 8,
+     "name": "Carbon outlet",
+     "known": "Just above the plate. New carbon goes in at the top"
+    },
+    {
+     "number": 9,
+     "name": "Outlet",
+     "known": "At the lowest point, so that the vessel drains"
+    },
+    {
+     "number": 10,
+     "name": "Legs",
+     "known": "Four"
+    }
+   ],
+   "notes": [
+    "Tinted: the water. The arrows show it while filtering. In a backwash it goes the other way.",
+    "Grains are a texture, not their size or number.",
+    "Down through a fixed bed is the usual way, and two in series let the first be changed while the second works (ME-2003:F11-56)."
+   ],
+   "sizes": [
+    {
+     "what": "Vessel",
+     "size": "⌀ 3200 mm"
+    },
+    {
+     "what": "Height to the top of the dish",
+     "size": "3940 mm"
+    },
+    {
+     "what": "Carbon",
+     "size": "1310 mm"
+    },
+    {
+     "what": "Room above the bed",
+     "size": "950 mm at the side"
+    },
+    {
+     "what": "Pipes",
+     "size": "200 mm bore"
+    }
+   ]
+  },
+  {
+   "id": "ultrafiltration-skid",
+   "name": "Ultrafiltration skid",
+   "summary": "Each module is a tube packed with hollow fibres. Feed goes up inside them, clear water leaves through their walls, and what is held back goes on out of the top.",
+   "sheet": "equipment/ultrafiltration-skid/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/ultrafiltration-skid/section.svg"
+    },
+    {
+     "title": "The skid from its side, its end and above. Millimetres",
+     "file": "equipment/ultrafiltration-skid/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Module tube",
+     "known": "Holds the clear water round the fibres",
+     "source": "ME-2003:F11-35"
+    },
+    {
+     "number": 2,
+     "name": "Hollow fibres",
+     "known": "Hundreds to thousands, open at both ends",
+     "source": "ME-2003:F11-35"
+    },
+    {
+     "number": 3,
+     "name": "Resin",
+     "known": "Holds the fibres and keeps feed and clear water apart"
+    },
+    {
+     "number": 4,
+     "name": "End cap",
+     "known": "Spreads the feed over the open ends"
+    },
+    {
+     "number": 5,
+     "name": "Clamp and ring seal",
+     "known": "Undone to take a module out"
+    },
+    {
+     "number": 6,
+     "name": "Feed",
+     "known": "Into the lower cap",
+     "source": "ME-2003:F11-37"
+    },
+    {
+     "number": 7,
+     "name": "Permeate",
+     "known": "The clear water, from the side of the tube",
+     "source": "ME-2003:F11-37"
+    },
+    {
+     "number": 8,
+     "name": "Reject",
+     "known": "The rest, with the solids. Part of it can go round again",
+     "source": "ME-2003:F11-37"
+    },
+    {
+     "number": 9,
+     "name": "Wall of a fibre",
+     "known": "A thin skin that does the work, on a coarse layer that carries it",
+     "source": "ME-2003:F11-32"
+    }
+   ],
+   "notes": [
+    "Tinted: the feed. The module is shortened, and so few fibres are shown that each can be seen.",
+    "Right: one fibre, much enlarged and not to scale.",
+    "Backwash, air scour and cleaning connections differ between makers, and are left out."
+   ],
+   "sizes": [
+    {
+     "what": "Module",
+     "size": "⌀ 220 × 1800 mm"
+    },
+    {
+     "what": "Modules",
+     "size": "6 at 340 mm"
+    },
+    {
+     "what": "Frame",
+     "size": "2300 × 900 × 2500 mm"
+    },
+    {
+     "what": "Feed and reject headers",
+     "size": "160 mm"
+    },
+    {
+     "what": "Permeate header",
+     "size": "100 mm"
+    }
+   ]
+  },
+  {
+   "id": "dewatering-centrifuge",
+   "name": "Dewatering centrifuge",
+   "summary": "The bowl spins fast, so the solids settle on its wall. A scroll inside turns a little slower and pushes them up the cone and out, while the liquid runs over a weir at the other end.",
+   "sheet": "equipment/dewatering-centrifuge/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/dewatering-centrifuge/section.svg"
+    },
+    {
+     "title": "In its cover, from beside and from above. Millimetres",
+     "file": "equipment/dewatering-centrifuge/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Bowl",
+     "known": "A cylinder with a cone at one end, turned at high speed",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 2,
+     "name": "Scroll",
+     "known": "Moves the cake along the wall",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 3,
+     "name": "Scroll hub",
+     "known": "Hollow. The feed leaves it where the cone begins",
+     "source": "ME-2003:14-13/1"
+    },
+    {
+     "number": 4,
+     "name": "Feed pipe",
+     "known": "Stands still inside the turning parts",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 5,
+     "name": "Weir plates",
+     "known": "Changed or turned to set how deep the liquid stands",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 6,
+     "name": "Gearbox",
+     "known": "Makes the small difference in speed between bowl and scroll",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 7,
+     "name": "Drive sheave",
+     "known": "The motor's belts turn the bowl here",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 8,
+     "name": "Main bearings",
+     "known": "One at each end of the bowl"
+    },
+    {
+     "number": 9,
+     "name": "Cover",
+     "known": "Still. It keeps cake and centrate apart",
+     "source": "ME-2003:F14-40"
+    },
+    {
+     "number": 10,
+     "name": "Base on mounts",
+     "known": "Rubber mounts keep the shaking out of the floor"
+    }
+   ],
+   "notes": [
+    "Tinted: the sludge going in, and the ring of liquid held against the bowl.",
+    "This one is countercurrent: solids and liquid leave at opposite ends. In a cocurrent one they travel the same way first (ME-2003:F14-40).",
+    "Below: the same machine across its cylinder, larger."
+   ],
+   "sizes": [
+    {
+     "what": "Bowl inside",
+     "size": "⌀ 500 mm"
+    },
+    {
+     "what": "Bowl length",
+     "size": "2080 mm"
+    },
+    {
+     "what": "Liquid ring",
+     "size": "82 mm deep"
+    },
+    {
+     "what": "Scroll pitch",
+     "size": "150 mm"
+    },
+    {
+     "what": "Base",
+     "size": "3120 mm long"
+    }
+   ]
+  },
+  {
+   "id": "filter-press",
+   "name": "Filter press",
+   "summary": "Hollowed plates are pressed together so that chambers form between them. Sludge is pumped in, water leaves through the cloths, and the cake falls out when the plates are drawn apart.",
+   "sheet": "equipment/filter-press/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/filter-press/section.svg"
+    },
+    {
+     "title": "The press, closed, from beside and from above. Millimetres",
+     "file": "equipment/filter-press/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Recessed plate",
+     "known": "Hollowed on both faces, with a rim that seals",
+     "source": "ME-2003:14-13/3"
+    },
+    {
+     "number": 2,
+     "name": "Filter cloth",
+     "known": "Over both faces of every plate",
+     "source": "SEW-2013-A:6.7.8"
+    },
+    {
+     "number": 3,
+     "name": "Feed eye",
+     "known": "Joins all the chambers in one line",
+     "source": "ME-2003:14-13/3"
+    },
+    {
+     "number": 4,
+     "name": "Chamber",
+     "known": "Two recesses face to face. The cake is as thick as they are deep",
+     "source": "SEW-2013-A:6.7.8"
+    },
+    {
+     "number": 5,
+     "name": "Drainage face",
+     "known": "Water runs down behind the cloth",
+     "source": "ME-2003:14-13/3"
+    },
+    {
+     "number": 6,
+     "name": "Filtrate port",
+     "known": "In the corners. Together they make a pipe through the stack",
+     "source": "ME-2003:14-13/3"
+    },
+    {
+     "number": 7,
+     "name": "Handles",
+     "known": "Hang the plate on the two side beams",
+     "source": "ME-2003:14-13/3"
+    }
+   ],
+   "notes": [
+    "Left: three chambers, cut through the feed eye above and through a corner below. The height between is left out.",
+    "Right: one plate from the front, with a corner of the cloth folded back.",
+    "Tinted: the sludge.",
+    "The volume here is fixed. In a variable one a membrane then squeezes the cake (SEW-2013-A:6.7.8)."
+   ],
+   "sizes": [
+    {
+     "what": "Plate",
+     "size": "1000 × 1000 × 60 mm"
+    },
+    {
+     "what": "Plates",
+     "size": "20, closed"
+    },
+    {
+     "what": "Chamber",
+     "size": "30 mm"
+    },
+    {
+     "what": "Feed eye",
+     "size": "⌀ 120 mm"
+    },
+    {
+     "what": "Opening stroke",
+     "size": "at least 700 mm"
+    },
+    {
+     "what": "Overall",
+     "size": "3456 mm"
+    }
+   ]
+  },
+  {
+   "id": "belt-press",
+   "name": "Belt press",
+   "summary": "Sludge first drains by its own weight on a moving belt. A second belt then closes over it, and rollers that get smaller and smaller squeeze the water out.",
+   "sheet": "equipment/belt-press/sheet.html",
+   "views": [
+    {
+     "title": "Section, with its parts",
+     "file": "equipment/belt-press/section.svg"
+    },
+    {
+     "title": "In its frame, from beside and from above. Millimetres",
+     "file": "equipment/belt-press/outside.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Conditioning tank",
+     "known": "A slow mixer brings polymer and sludge together",
+     "source": "ME-2003:F14-41"
+    },
+    {
+     "number": 2,
+     "name": "Gravity zone",
+     "known": "Water drains through the belt while ploughs turn the sludge over",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 3,
+     "name": "Lower belt",
+     "known": "Porous cloth, in one loop",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 4,
+     "name": "Upper belt",
+     "known": "Closes down in a wedge, and presses lightly at first",
+     "source": "SEW-2013-A:F6.17"
+    },
+    {
+     "number": 5,
+     "name": "Press rollers",
+     "known": "Each smaller than the last, so the pressure grows",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 6,
+     "name": "Drive rollers",
+     "known": "Pull the belts at the same speed",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 7,
+     "name": "Blades",
+     "known": "Scrape the cake off both belts",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 8,
+     "name": "Belt wash",
+     "known": "A spray for each belt on its way back",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 9,
+     "name": "Tension rollers",
+     "known": "Pushed out to keep the belts tight",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 10,
+     "name": "Steering rollers",
+     "known": "Tilt a little to keep the belts in line",
+     "source": "SEW-2013-A:6.7.7"
+    },
+    {
+     "number": 11,
+     "name": "Trays",
+     "known": "Catch the filtrate and take it to the drain",
+     "source": "ME-2003:F14-41"
+    }
+   ],
+   "notes": [
+    "Tinted: the sludge, up to where the belts close on it.",
+    "The belts are drawn thicker than they are, and the frame is left out of the section."
+   ],
+   "sizes": [
+    {
+     "what": "Belt width",
+     "size": "1500 mm",
+     "source": "SEW-2013-A:6.7.7, 1 to 2 m is usual"
+    },
+    {
+     "what": "Press rollers",
+     "size": "⌀ 340 to 180 mm"
+    },
+    {
+     "what": "Overall length",
+     "size": "4386 mm"
+    },
+    {
+     "what": "Frame",
+     "size": "3840 × 1900 mm"
+    },
+    {
+     "what": "Height of the frame",
+     "size": "2150 mm"
+    }
+   ]
   }
  ],
  "structures": [
@@ -2285,6 +2890,1114 @@
     {
      "what": "Water depth",
      "size": "2.55 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "receiving-chamber",
+   "name": "Receiving chamber",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/receiving-chamber/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/receiving-chamber/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/receiving-chamber/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the overflow wall",
+     "file": "structures/receiving-chamber/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Overflow wall",
+     "known": "The sewage stills behind it and falls freely past it",
+     "source": "SEW-2013-A:4.1.5"
+    },
+    {
+     "number": 3,
+     "name": "Benching",
+     "known": "Keeps solids out of the corner before the wall"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, and higher in the outlet well"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 600 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Overflow out",
+     "known": "Opening through the wall, 500 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Ladder",
+     "known": "Down to the floor"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "receiving-chamber-structure",
+   "name": "Receiving chamber, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/receiving-chamber/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/receiving-chamber/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/receiving-chamber/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the overflow wall",
+     "file": "structures/receiving-chamber/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Overflow wall",
+     "known": "The sewage stills behind it and falls freely past it",
+     "source": "SEW-2013-A:4.1.5"
+    },
+    {
+     "number": 3,
+     "name": "Benching",
+     "known": "Keeps solids out of the corner before the wall"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, and higher in the outlet well"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 600 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Overflow out",
+     "known": "Opening through the wall, 500 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "4.15 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "stilling-chamber",
+   "name": "Stilling chamber",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/stilling-chamber/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/stilling-chamber/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/stilling-chamber/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the weir",
+     "file": "structures/stilling-chamber/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Weir wall",
+     "known": "Carries the weir plate, and holds the level behind it"
+    },
+    {
+     "number": 3,
+     "name": "Benching",
+     "known": "Keeps solids out of the corner before the weir"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, and higher in the outlet well"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 500 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Overflow out",
+     "known": "Opening through the wall, 500 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Baffle",
+     "known": "Breaks the jet from the inlet and spreads it"
+    },
+    {
+     "number": 8,
+     "name": "Weir plate",
+     "known": "Bolted on, so that its edge can be set level"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "4 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "3.3 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "4.5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "3.65 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "stilling-chamber-structure",
+   "name": "Stilling chamber, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/stilling-chamber/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/stilling-chamber/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/stilling-chamber/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the weir",
+     "file": "structures/stilling-chamber/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Weir wall",
+     "known": "Carries the weir plate, and holds the level behind it"
+    },
+    {
+     "number": 3,
+     "name": "Benching",
+     "known": "Keeps solids out of the corner before the weir"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick. Level, and higher in the outlet well"
+    },
+    {
+     "number": 5,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 500 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Overflow out",
+     "known": "Opening through the wall, 500 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "4 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "3.3 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "4.5 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "3.65 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "screen-channel-assembly",
+   "name": "Screen channel assembly",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/screen-channel-assembly/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/screen-channel-assembly/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/screen-channel-assembly/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the screen",
+     "file": "structures/screen-channel-assembly/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick. A step down at the screen makes up for the level lost there",
+     "source": "ME-2003:5-1/1"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "The channel goes on, as wide as it is here"
+    },
+    {
+     "number": 4,
+     "name": "Sewage out",
+     "known": "The channel goes on, as wide as it is here"
+    },
+    {
+     "number": 5,
+     "name": "Screenings out",
+     "known": "Over the wall, on the conveyor"
+    },
+    {
+     "number": 6,
+     "name": "Penstocks",
+     "known": "One at each end, shown raised. They shut the channel off",
+     "source": "SEW-2013-A:5.6.1.5"
+    },
+    {
+     "number": 7,
+     "name": "Bar rack",
+     "known": "Leans 15° from upright, as a raked one may up to 30°",
+     "source": "ME-2003:5-1/1"
+    },
+    {
+     "number": 8,
+     "name": "Rake frame",
+     "known": "Guides the chain that carries the rakes up"
+    },
+    {
+     "number": 9,
+     "name": "Chute",
+     "known": "Takes the screenings off the rake"
+    },
+    {
+     "number": 10,
+     "name": "Conveyor",
+     "known": "Carries them across the wall"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "11 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "1.2 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "1.3 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.7 m"
+    }
+   ]
+  },
+  {
+   "id": "screen-channel-assembly-structure",
+   "name": "Screen channel assembly, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/screen-channel-assembly/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/screen-channel-assembly/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/screen-channel-assembly/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, before the screen",
+     "file": "structures/screen-channel-assembly/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick. A step down at the screen makes up for the level lost there",
+     "source": "ME-2003:5-1/1"
+    },
+    {
+     "number": 3,
+     "name": "Sewage in",
+     "known": "The channel goes on, as wide as it is here"
+    },
+    {
+     "number": 4,
+     "name": "Sewage out",
+     "known": "The channel goes on, as wide as it is here"
+    },
+    {
+     "number": 5,
+     "name": "Screenings out",
+     "known": "Over the wall, on the conveyor"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "11 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "1.2 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "1.3 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.7 m"
+    }
+   ]
+  },
+  {
+   "id": "square-detritor",
+   "name": "Square detritor",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/square-detritor/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/square-detritor/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/square-detritor/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the grit pocket",
+     "file": "structures/square-detritor/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. The outlet weir, along the whole side across from the inlet",
+     "source": "SEW-2013-A:5.6.2.2"
+    },
+    {
+     "number": 3,
+     "name": "Corner benching",
+     "known": "Fills what the round sweep of the rake leaves",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Grit pocket",
+     "known": "Beside the wall, where the rake drops the grit",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 6,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 400 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Sewage out",
+     "known": "Opening through the wall, 400 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Grit out",
+     "known": "Pipe through the floor, 200 mm bore"
+    },
+    {
+     "number": 9,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 10,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 11,
+     "name": "Deflectors",
+     "known": "Spread the flow over the whole side",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 12,
+     "name": "Rake arms",
+     "known": "Two, turning slowly just above the floor",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 13,
+     "name": "Blades",
+     "known": "Each moves the grit outwards a little, to the pocket",
+     "source": "ME-2003:F5-31"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth, to the pocket",
+     "size": "1.9 m"
+    },
+    {
+     "what": "Water depth, to the pocket",
+     "size": "1.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "square-detritor-structure",
+   "name": "Square detritor, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/square-detritor/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/square-detritor/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/square-detritor/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the grit pocket",
+     "file": "structures/square-detritor/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. The outlet weir, along the whole side across from the inlet",
+     "source": "SEW-2013-A:5.6.2.2"
+    },
+    {
+     "number": 3,
+     "name": "Corner benching",
+     "known": "Fills what the round sweep of the rake leaves",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Grit pocket",
+     "known": "Beside the wall, where the rake drops the grit",
+     "source": "ME-2003:F5-31"
+    },
+    {
+     "number": 6,
+     "name": "Sewage in",
+     "known": "Opening through the wall, 400 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Sewage out",
+     "known": "Opening through the wall, 400 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Grit out",
+     "known": "Pipe through the floor, 200 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "7 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "6 m"
+    },
+    {
+     "what": "Inside depth, to the pocket",
+     "size": "1.9 m"
+    },
+    {
+     "what": "Water depth, to the pocket",
+     "size": "1.4 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.5 m"
+    }
+   ]
+  },
+  {
+   "id": "disc-filter",
+   "name": "Disc filter",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/disc-filter/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/disc-filter/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/disc-filter/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, beside a disc",
+     "file": "structures/disc-filter/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Partition",
+     "known": "Only the filtrate header goes through it",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 3,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. The outlet weir. Its lip keeps the discs under water",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Feed in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Filtrate out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Backwash waste",
+     "known": "Opening through the wall, 160 mm bore"
+    },
+    {
+     "number": 8,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 9,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 10,
+     "name": "Cloth discs",
+     "known": "Water goes in through both faces",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 11,
+     "name": "Filtrate header",
+     "known": "Hollow; carries the discs and takes the filtrate out",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 12,
+     "name": "Suction heads",
+     "known": "Draw the solids off both faces while the discs turn",
+     "source": "ME-2003:11-5/1"
+    },
+    {
+     "number": 13,
+     "name": "Backwash manifold",
+     "known": "To the backwash pump outside",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 14,
+     "name": "Drive chain",
+     "known": "Turns the discs only for the backwash",
+     "source": "ME-2003:11-5/1"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "3.5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "3.8 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "2.95 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "disc-filter-structure",
+   "name": "Disc filter, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/disc-filter/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/disc-filter/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/disc-filter/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, beside a disc",
+     "file": "structures/disc-filter/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Partition",
+     "known": "Only the filtrate header goes through it",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 3,
+     "name": "Launder",
+     "known": "650 mm wide, 150 mm thick. The outlet weir. Its lip keeps the discs under water",
+     "source": "ME-2003:F11-30"
+    },
+    {
+     "number": 4,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 5,
+     "name": "Feed in",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Filtrate out",
+     "known": "Opening through the wall, 300 mm bore"
+    },
+    {
+     "number": 7,
+     "name": "Backwash waste",
+     "known": "Opening through the wall, 160 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "8 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "3.5 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "3.8 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "2.95 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "polymer-preparation-tank",
+   "name": "Polymer preparation / dosing tank",
+   "summary": "The structure with the equipment in it.",
+   "sheet": "structures/polymer-preparation-tank/with-equipment/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/polymer-preparation-tank/with-equipment/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/polymer-preparation-tank/with-equipment/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the mixer",
+     "file": "structures/polymer-preparation-tank/with-equipment/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Water in",
+     "known": "Opening through the wall, 100 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Polymer in",
+     "known": "Opening through the wall, 100 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Solution out",
+     "known": "Opening through the wall, 100 mm bore"
+    },
+    {
+     "number": 6,
+     "name": "Bridge",
+     "known": "Carries the drive"
+    },
+    {
+     "number": 7,
+     "name": "Drive",
+     "known": "Turns the shaft"
+    },
+    {
+     "number": 8,
+     "name": "Mixer",
+     "known": "Keeps the solids moving"
+    },
+    {
+     "number": 9,
+     "name": "Wall baffles",
+     "known": "Stop the water from only going round",
+     "source": "ME-2003:F5-16"
+    },
+    {
+     "number": 10,
+     "name": "Fill pipes",
+     "known": "End above the water, so that nothing is drawn back"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "4.5 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "4 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "4.2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "3.35 m"
+    },
+    {
+     "what": "Freeboard",
+     "size": "0.85 m"
+    }
+   ]
+  },
+  {
+   "id": "polymer-preparation-tank-structure",
+   "name": "Polymer preparation / dosing tank, structure only",
+   "summary": "The concrete, its openings and the water it holds, with the equipment left out.",
+   "sheet": "structures/polymer-preparation-tank/structure-only/sheet.html",
+   "views": [
+    {
+     "title": "Section A–A",
+     "file": "structures/polymer-preparation-tank/structure-only/section-a.svg"
+    },
+    {
+     "title": "Plan",
+     "file": "structures/polymer-preparation-tank/structure-only/plan.svg"
+    },
+    {
+     "title": "Section B–B, through the mixer",
+     "file": "structures/polymer-preparation-tank/structure-only/section-b.svg"
+    }
+   ],
+   "parts": [
+    {
+     "number": 1,
+     "name": "Wall",
+     "known": "300 mm thick"
+    },
+    {
+     "number": 2,
+     "name": "Floor slab",
+     "known": "400 mm thick"
+    },
+    {
+     "number": 3,
+     "name": "Water in",
+     "known": "Opening through the wall, 100 mm bore"
+    },
+    {
+     "number": 4,
+     "name": "Polymer in",
+     "known": "Opening through the wall, 100 mm bore"
+    },
+    {
+     "number": 5,
+     "name": "Solution out",
+     "known": "Opening through the wall, 100 mm bore"
+    }
+   ],
+   "notes": [
+    "Tinted: the water.",
+    "Section B–B is seen towards the outlet. What stands past the cut is in lighter lines.",
+    "Pipes in the walls are at other levels than the plan is cut at, so they are dashed there."
+   ],
+   "sizes": [
+    {
+     "what": "Inside length",
+     "size": "4.5 m"
+    },
+    {
+     "what": "Inside width",
+     "size": "4 m"
+    },
+    {
+     "what": "Inside depth",
+     "size": "4.2 m"
+    },
+    {
+     "what": "Water depth",
+     "size": "3.35 m"
     },
     {
      "what": "Freeboard",

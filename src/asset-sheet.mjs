@@ -80,7 +80,7 @@ export function structureView(model, options = {}) {
   }
   // A section seen towards the outlet has north on its left.
   const turn = shown.reverse ? (points) => points.map(([u, z]) => [shown.extent - u, z]) : (points) => points;
-  return { ...shown, fluid: options.view === "plan" ? [] : [turn(shown.wet)],
+  return { ...shown, fluid: options.view === "plan" ? [] : [shown.wet, ...shown.wetPast ?? []].filter((ring) => ring.length > 2).map(turn),
     primitives: primitives.map((one) => one.points ? { ...one, points: turn(one.points) } : { ...one, centre: turn([one.centre])[0] }),
     ...(shown.pumps && { pumps: shown.pumps.map((one) => ({ ...one, at: turn([one.at])[0] })) }),
     materials: shown.materials.map((one) => ({ ...one, rings: one.rings.map(turn) })).map((one) => ({ ...one, lean: one.id === "benching" ? -1 : 1, pitch: one.id === "benching" ? 1 : 1.5 })) };
@@ -88,7 +88,8 @@ export function structureView(model, options = {}) {
 
 /** What section B–B goes through, where that is worth saying. */
 const ACROSS = { "primary-clarifier": "through the hopper", "asp-aeration-tank": "through a row of diffusers", "sbr-basin": "through the decanter", "mbbr-reactor": "through a row of diffusers",
-  "tube-settler": "through a hopper", "chlorine-contact-tank": "between two baffles" };
+  "tube-settler": "through a hopper", "chlorine-contact-tank": "between two baffles", "receiving-chamber": "before the overflow wall", "stilling-chamber": "before the weir",
+  "screen-channel-assembly": "before the screen", "square-detritor": "through the grit pocket", "disc-filter": "beside a disc", "polymer-preparation-tank": "through the mixer" };
 /** The small triangle that marks the surface of the water. */
 const surfaceMark = (x, y) => `M${x} ${y}m-4 -7h8l-4 6z`;
 const said = (id) => { const words = id.replaceAll("-", " "); return words[0].toUpperCase() + words.slice(1); };
@@ -102,6 +103,11 @@ const SOURCES = {
   "chlorine-contact-tank": { baffles: ["Turn the flow back and forth in one long path", "ME-2003:12-5/9"] },
   "secondary-clarifier": { hopper: ["In the middle, where the scraper brings the sludge", "SEW-2013-A:5.7.4.2.6.3"], launder: ["All the way round, its lip level with the water", "SEW-2013-A:5.7.4.2.7"] },
   "gravity-thickener": { launder: ["All the way round, its lip level with the water"] },
+  "receiving-chamber": { floor: ["Level, and higher in the outlet well"], benching: ["Keeps solids out of the corner before the wall"], crossWall: ["Overflow wall", "The sewage stills behind it and falls freely past it", "SEW-2013-A:4.1.5"] },
+  "stilling-chamber": { floor: ["Level, and higher in the outlet well"], benching: ["Keeps solids out of the corner before the weir"], crossWall: ["Weir wall", "Carries the weir plate, and holds the level behind it"] },
+  "screen-channel-assembly": { floor: ["A step down at the screen makes up for the level lost there", "ME-2003:5-1/1"] },
+  "square-detritor": { corners: ["Fills what the round sweep of the rake leaves", "ME-2003:F5-31"], hopper: ["Beside the wall, where the rake drops the grit", "ME-2003:F5-31", "Grit pocket"], launder: ["The outlet weir, along the whole side across from the inlet", "SEW-2013-A:5.6.2.2"] },
+  "disc-filter": { crossWall: ["Partition", "Only the filtrate header goes through it", "ME-2003:F11-30"], launder: ["The outlet weir. Its lip keeps the discs under water", "ME-2003:F11-30"] },
 };
 
 /** Equipment to number in a section: the parts that show it, its name and what it does. */
@@ -124,6 +130,24 @@ const EQUIPPED = [
   [["scum-baffle"], "Scum baffle", "Holds the scum back from the launder"],
   [["scraper-flight"], "Chain and flights", "Bring the sludge to the hopper"],
   [["tube-pack-end", "tube-tops"], "Tube pack", "Inclined at 60°"],
+  [["stilling-baffle"], "Baffle", "Breaks the jet from the inlet and spreads it"],
+  [["weir-plate"], "Weir plate", "Bolted on, so that its edge can be set level"],
+  [["ladder"], "Ladder", "Down to the floor"],
+  [["gate-leaf"], "Penstocks", "One at each end, shown raised. They shut the channel off", "SEW-2013-A:5.6.1.5"],
+  [["screen-rack"], "Bar rack", "Leans 15° from upright, as a raked one may up to 30°", "ME-2003:5-1/1"],
+  [["screen-frame"], "Rake frame", "Guides the chain that carries the rakes up"],
+  [["screenings-chute"], "Chute", "Takes the screenings off the rake"],
+  [["screenings-conveyor"], "Conveyor", "Carries them across the wall"],
+  [["deflector"], "Deflectors", "Spread the flow over the whole side", "ME-2003:F5-31"],
+  [["rake-arm"], "Rake arms", "Two, turning slowly just above the floor", "ME-2003:F5-31"],
+  [["rake-blade"], "Blades", "Each moves the grit outwards a little, to the pocket", "ME-2003:F5-31"],
+  [["filter-disc"], "Cloth discs", "Water goes in through both faces", "ME-2003:F11-30"],
+  [["filtrate-header"], "Filtrate header", "Hollow; carries the discs and takes the filtrate out", "ME-2003:F11-30"],
+  [["suction-head"], "Suction heads", "Draw the solids off both faces while the discs turn", "ME-2003:11-5/1"],
+  [["backwash-manifold"], "Backwash manifold", "To the backwash pump outside", "ME-2003:F11-30"],
+  [["drive-chain"], "Drive chain", "Turns the discs only for the backwash", "ME-2003:11-5/1"],
+  [["wall-baffle"], "Wall baffles", "Stop the water from only going round", "ME-2003:F5-16"],
+  [["fill-pipe"], "Fill pipes", "End above the water, so that nothing is drawn back"],
 ];
 
 /** Whether a section line is where the structure's own layout puts it. */
@@ -149,20 +173,22 @@ function structureSheet(model, { equipment = false } = {}) {
   };
   const own = (id, text) => [known[id]?.[0] ?? text, known[id]?.[1]];
   const slope = c.floor?.radial && c.floor.radial.at(-1), edge = slope && c.floor.radial.at(-2);
-  const deepest = c.pit || c.floor?.radial || c.tubes ? ", to the hopper" : "";
+  const deepest = c.corners ? ", to the pocket" : c.pit || c.floor?.radial || c.tubes ? ", to the hopper" : "";
   const { floorAt } = model.civil, soffit = 0.45 * c.slabM, plane = (u) => cut.step && u > cut.step.at ? cut.step.perpendicular : Y;
   // Off its middle a round tank is cut shorter and its floor higher.
   const { lo, hi, outLo } = wallsAt(model, 0, Y), at = (part) => lo + (hi - lo) * part, bed = Math.min(...section.floor.map(([, z]) => z));
   const lip = c.launder && (round ? L / 2 + Math.sqrt(Math.max(0, (L / 2 - c.launder.widthM + c.launder.thicknessM / 2) ** 2 - (Y - W / 2) ** 2)) : L - c.launder.widthM + c.launder.thicknessM / 2);
 
-  part("Wall", `${mm(c.wallM)} thick`, undefined, 0, "top", [(lo + outLo) / 2, T - 0.15]);
+  part("Wall", `${mm(c.wallM)} thick`, undefined, ...c.open ? [1, "top", [L * 0.2, W + c.wallM / 2]] : [0, "top", [(lo + outLo) / 2, T - 0.15]]);
+  if (c.crossWall) part(...[0, 1, 2].map((i) => known.crossWall[i]), 0, "top", [(c.crossWall.x0 + c.crossWall.x1) / 2, c.crossWall.topRL - 0.3]);
   if (c.launder) part("Launder", `${mm(c.launder.widthM)} wide, ${mm(c.launder.thicknessM)} thick${known.launder ? `. ${known.launder[0]}` : "; its lip holds the water level"}`, known.launder?.[1], 0, "top",
-    lip > L / 2 + 0.01 ? [lip, WL - 0.08] : [at(0.8), WL - c.launder.depthM + 0.06]);
+    lip > L / 2 + 0.01 ? [lip, (c.launder.lipRL ?? WL) - 0.08] : [at(0.8), WL - c.launder.depthM + 0.06]);
   // The baffles stop short of one side wall in turn, so near a wall the cut misses every other one.
   const wanted = c.baffles?.[Math.floor(c.baffles.length / 3)], met = model.civil.primitives.filter(({ id, min, max }) => id === "contact-baffle" && min[1] <= Y && max[1] >= Y);
   const baffle = met.map(({ min, max }) => (min[0] + max[0]) / 2).sort((a, b) => Math.abs(a - wanted) - Math.abs(b - wanted))[0];
   if (c.baffles) part("Baffles", ...own("baffles", "Turn the flow back and forth"), 0, "top", [baffle ?? c.baffles[0], WL - 0.4]);
-  if (known.benching) part("Benching", ...own("benching"), 0, "bottom", [0.34, F + 0.1]);
+  if (known.benching) part("Benching", ...own("benching"), 0, "bottom", c.crossWall ? [c.crossWall.x0 - 0.13, F + 0.1] : [0.34, F + 0.1]);
+  if (c.corners) part("Corner benching", ...own("corners"), 1, "top", [L * 0.08, W * 0.94]);
   const along = round ? at(0.8) : L * (c.pit ? 0.6 : 0.42);
   const floorText = slope ? [`${mm(c.slabM)} thick, falls 1 in ${Math.round((slope[0] - edge[0]) / (slope[1] - edge[1]))} to the middle`]
     : [`${mm(c.slabM)} thick${known.floor ? `. ${known.floor[0]}` : ""}`, known.floor?.[1]];
@@ -171,7 +197,7 @@ function structureSheet(model, { equipment = false } = {}) {
     const off = Math.abs(Y - W / 2), u = c.pit ? c.pit.bounds[2] + 0.12 : L / 2 - 0.69 * Math.sqrt(Math.max(0, edge[0] ** 2 - off ** 2));
     // Past the hopper, only the plan still shows it.
     const deep = c.pit ? Y > c.pit.rim[1] && Y < c.pit.rim[3] : off < edge[0] - 0.05;
-    part("Sludge hopper", ...own("hopper", "In the middle"), ...deep ? [0, "bottom", [u, floorAt(u, Y)]] : [1, "top", c.pit ? [u - 0.12, W / 2] : [L / 2 - 0.9, W / 2]]);
+    part(known.hopper?.[2] ?? "Sludge hopper", ...own("hopper", "In the middle"), ...deep ? [0, "bottom", [u, floorAt(u, Y)]] : [1, "top", c.pit ? [u - 0.12, (c.pit.bounds[1] + c.pit.bounds[3]) / 2] : [L / 2 - 0.9, W / 2]]);
   }
   const seen = new Map();
   for (const port of ports) {
@@ -183,20 +209,22 @@ function structureSheet(model, { equipment = false } = {}) {
     const bore = mm(2 * c.bores[id]), far = c.wallM * 0.5, past = c.wallM + c.pipe.projectionM * 0.6;
     // One that stands past the cut still shows where it comes out of the tank.
     const shown = y > plane(x) - c.bores[id];
+    if (c.open?.includes(surface)) { part(title, "The channel goes on, as wide as it is here", undefined, 0, "top", [surface === "west" ? -c.wallM * 0.5 : L + c.wallM * 0.5, F + D * 0.4]); continue; }
+    if (c.over?.[id]) { part(title, c.over[id], undefined, 1, "top", [x, W + c.wallM * 0.5]); continue; }
     if (surface === "floor") part(title, `Pipe through the floor, ${bore} bore`, undefined, ...shown ? [0, "bottom", [x, F - c.slabM - (Math.abs(y - plane(x)) < c.bores[id] - 1e-6 ? -c.slabM * 0.3 : 0.08)]] : [1, "top", [x, y]]);
     else if (["west", "east"].includes(surface) && shown) {
       part(title, `Opening through the wall, ${bore} bore`, undefined, 0, z < F + D * 0.4 ? "bottom" : "top", [surface === "west" ? -past : L + past, z]);
     } else part(title, `Opening through the wall, ${bore} bore`, undefined, 1, "top", { west: [-far, y], east: [L + far, y], south: [x, -far], north: [x, W + far] }[surface]);
   }
-  if (equipment) for (const [ids, title, text] of EQUIPPED) {
+  if (equipment) for (const [ids, title, text, source] of EQUIPPED) {
     // What the cut goes through is numbered before what stands past it, and what it leaves behind is numbered in the plan.
     const all = section.primitives.filter((one) => ids.includes(one.id)), cutHere = all.filter(({ beyond }) => !beyond);
     const drawn = cutHere.length ? cutHere : all, found = drawn.length ? drawn : plan.primitives.filter((one) => ids.includes(one.id)), one = found[Math.floor(found.length * 0.62)];
     if (!one) continue;
     // The middle of a closed part, the end of a bridge so that its drive is clear of it, and a point on a line.
     const reach = (k, part) => { const all = one.points.map((point) => point[k]), low = Math.min(...all); return low + (Math.max(...all) - low) * part; };
-    const at = one.centre ?? (one.closed || ids[0] === "access-bridge" ? [reach(0, ids[0] === "access-bridge" ? 0.12 : 0.5), reach(1, 0.5)] : [0, 1].map((k) => (one.points[0][k] + one.points[1][k]) / 2));
-    part(title, text, undefined, ...drawn.length ? [0, at[1] > F + D * 0.45 ? "top" : "bottom", at] : [1, "top", at]);
+    const at = one.centre ?? (one.closed || ids[0] === "access-bridge" ? [reach(0, ids[0] === "access-bridge" ? 0.12 : 0.5), reach(1, ids[0] === "fill-pipe" ? 0.9 : 0.5)] : [0, 1].map((k) => (one.points[0][k] + one.points[1][k]) / 2));
+    part(title, text, source, ...drawn.length ? [0, at[1] > F + D * 0.45 ? "top" : "bottom", at] : [1, "top", at]);
   }
   const X = (x) => left + x * scale, PX = (x) => planLeft + x * planScale, py = 212 + W * planScale / 2, across = `${round ? "⌀ " : ""}${m(L)}`;
   const sizes = [[round ? "Inside diameter" : "Inside length", m(L)], ...round ? [] : [["Inside width", m(W)]], [`Inside depth${deepest}`, m(D)],

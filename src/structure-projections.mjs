@@ -1,5 +1,5 @@
 import { floorProfile } from "./structure-geometry.mjs";
-import { constructionCut, floorPipes, isBuilt, isCut, partRole, soffitAt, wallsAt } from "./structure-construction.mjs";
+import { constructionCut, floorPipes, isBuilt, isCut, isInnerWall, partRole, soffitAt, wallPorts, wallsAt } from "./structure-construction.mjs";
 import { seenBeyond } from "./structure-beyond.mjs";
 import { solveStructureDecanter } from "./structure-decanters.mjs";
 
@@ -183,14 +183,14 @@ function levelSegments(u0, u1, levelRL, profile, occupied, floorAtU) {
  * outlet, north is on the left, so such a section is drawn with its horizontal axis reversed.
  */
 function partsBeyond(model, { axis, planeAt, equipment, built, met, floor }) {
-  const { civil, construction: { launder, bores, wallM, slabM, pipe, benched }, ports, water, geometry: { lengthM: L, widthM: W, wallTopRL: T, floorRL: F, shape } } = model;
-  const orth = 1 - axis, far = [L, W][orth], extent = [L, W][axis], WL = water.wlRL ?? water.currentRL, parts = [];
+  const { civil, construction: { launder, bores, wallM, slabM, pipe, benched }, water, geometry: { lengthM: L, widthM: W, wallTopRL: T, floorRL: F, shape } } = model;
+  const orth = 1 - axis, far = [L, W][orth], extent = [L, W][axis], WL = launder?.lipRL ?? water.wlRL ?? water.currentRL, parts = [], ports = wallPorts(model);
   const round = shape === "circular", R = L / 2, off = planeAt(0) - R, walls = wallsAt(model, axis, planeAt(0)), { lo, hi, outLo, outHi } = walls;
   const start = ({ min, reach, points, y0, radius, type, axialAxis = 1, ...entry }) => min ? min[orth] : reach ? reach[0] : points ? Math.min(...points.map((p) => p[orth]))
     : type === "drum" ? (orth === axialAxis ? y0 : entry.x - radius) : [entry.x, entry.y][orth] - radius;
   const put = (id, depth, shapes, hides) => parts.push({ depth, hides, shapes: shapes.map((shape) => ({ ...shape, id })) });
   for (const entry of civil.primitives) {
-    if (entry.planOnly || entry.type === "dot" || entry.only !== undefined && entry.only !== axis || !equipment && entry.id !== "contact-baffle") continue;
+    if (entry.planOnly || entry.type === "dot" || entry.only !== undefined && entry.only !== axis || !equipment && !isInnerWall(entry)) continue;
     const depth = start(entry) - planeAt(middle(entry, axis));
     if (entry.hollow) {
       // The far half of a feed well that is cut, or all of one that stands past the cut.
@@ -293,12 +293,14 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
       ? [["TWL",water.twlRL],["CURRENT",water.currentRL],["BWL",water.bwlRL]] : [["WL",water.wlRL]];
     const floorAt = (u) => axis === 0 ? civil.floorAt(u,at ?? W/2) : civil.floorAt(at ?? L/2,u);
     for (const [name, rl] of levelTable) {
-      const occupied = (equipment ? civil.primitives : civil.primitives.filter(({ id }) => id === "contact-baffle")).filter(({ id,type,min,max }) => type === "box" &&
+      const occupied = (equipment ? civil.primitives : civil.primitives.filter(isInnerWall)).filter(({ id,type,min,max }) => type === "box" &&
         ["contact-baffle","inlet-baffle"].includes(id) && inRange(rl,min[2],max[2]) &&
         (at === null || inRange(at,min[1-axis],max[1-axis]))).map(({ min,max }) => [min[axis],max[axis]]).concat(built?.dry ?? []);
       const segments = levelSegments(left,right,rl,floor,occupied,floorAt);
+      if (built?.levelFrom !== undefined && segments.length) segments[0][0] = built.levelFrom;
       levels.push({ name, rl, segments });
     }
+    levels.push(...built?.levels ?? []);
   }
   let decanter = null;
   if (model.decanter && !exterior && equipment) {
@@ -338,7 +340,7 @@ export function projectStructure(model, { view = model.viewPolicy.preferred, cut
     .map((pump) => ({ ...pump, ...(!plan && !touched(pump) && { beyond: true }) }))
     .map(({ mountM,...pump }) => ({ ...pump, at: project(mountM) })) : null;
   return { assetId: model.assetId, kind: model.kind, view, axis, reverse: reverse || beyond && axis === 1, span,
-    extent, verticalExtent: plan ? [0,W] : [F,T], primitives: parts, ...(built && { materials: built.materials, wet: built.wet }), ...(pumps && { pumps }), levels, ports, decanter,
+    extent, verticalExtent: plan ? [0,W] : [F,T], primitives: parts, ...(built && { materials: built.materials, wet: built.wet, ...(built.wetPast && { wetPast: built.wetPast }) }), ...(pumps && { pumps }), levels, ports, decanter,
     portDiagnostics: model.portDiagnostics, viewPortDiagnostics: viewPortOverlaps(ports), cuts: plan ? model.cuts : [], cut: section ? selected : null, face: exterior ? face : null,
     floor: section ? floor : null };
 }

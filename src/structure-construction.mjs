@@ -7,8 +7,10 @@
 // A clause named below is where a shape or a proportion comes from. It does not make the drawing a design.
 
 import { DIFFUSER_ENVELOPE, PUMP_ENVELOPE, PUMP_OUTLINE } from "./equipment.mjs";
+import { brokenOff } from "./equipment-draft.mjs";
 import { DECANTER_ENVELOPE as DECANT } from "./equipment-decanter.mjs";
 import { MIXER_ENVELOPE, MIXER_SHAPES } from "./equipment-mixer.mjs";
+import { INLET_SIZES, inletLayouts, inletParts } from "./structure-inlet.mjs";
 import { ARM, FLIGHT_ENVELOPE as FLIGHT, scraperArm } from "./equipment-scrapers.mjs";
 
 // Pumps are 1.5 m apart and half of that from the side walls (SEW-2013-A:F4.5), closer only where the tank is too narrow.
@@ -156,6 +158,7 @@ function round({ L, F, WL, D }, slope, ports) {
 }
 const layouts = {
   ...flat,
+  ...inletLayouts({ launderAt, overheadM: DECK + DRIVE }),
   "secondary-clarifier": (size) => round(size, 1 / 12, ({ R, L, F, feedRL, launder }) => ({ "mixed-liquor-in": [0, R, feedRL],
     "clarified-out": [L, R, launder.outletRL], "return-sludge-out": [R, R, F], "waste-sludge-out": [R, R, F] })),
   // Thickened sludge leaves by the hopper, and the supernatant by the launder.
@@ -167,9 +170,12 @@ const layouts = {
 export const CONSTRUCTION_DEFAULTS = Object.freeze(Object.fromEntries(Object.keys(layouts)
   .map((kind) => [kind, Object.freeze({ wallM: 0.3, slabM: 0.4 })])));
 
+/** Sizes a construction starts from, where the outline's own would be wrong for one. */
+export const CONSTRUCTION_SIZES = INLET_SIZES;
+
 /** Counts that follow from the size here, and so cannot also be given. */
 const derived = ["diffuserRows", "diffusersPerRow", "carrierRows", "carrierColumns", "tubeRows", "flightMarkers", "baffleCount",
-  "baffleEndOpeningFraction", "picketCount", "feedwellDiameterFraction", "tubeInclinationDeg", "scraperArms"];
+  "baffleEndOpeningFraction", "picketCount", "feedwellDiameterFraction", "tubeInclinationDeg", "scraperArms", "screenBars", "discCount"];
 
 /** Resolves the layout for a structure's sizes and water, or null when none was asked for. */
 export function createConstruction(kind, options, { geometry, water, parameters, given = {} }) {
@@ -192,11 +198,11 @@ export function createConstruction(kind, options, { geometry, water, parameters,
   const pumps = layout.row?.ys.map((y) => [layout.row.x, y, F + PUMP.standM]);
   const bores = Object.fromEntries(Object.keys(ports).map((id) => [id, BORES[id] ?? BORES.normal]));
   if (layout.launder) bores[Object.keys(ports).find((id) => Math.abs(ports[id][0] - L) < eps)] = layout.launder.boreM;
-  return { wallM, slabM, status: "assumed-illustrative", ...layout, bores, pipe: PIPE, portAnchors: ports,
-    ...(cuts && { cuts }), ...(pumps && { pump: PUMP, pumps }), overheadM: layout.mixer || layout.feedwell ? DECK + DRIVE : 0,
+  return { wallM, slabM, status: "assumed-illustrative", ...layout, bores: { ...bores, ...layout.bores }, pipe: PIPE, portAnchors: ports,
+    ...(cuts && { cuts }), ...(pumps && { pump: PUMP, pumps }), overheadM: layout.overheadM ?? (layout.mixer || layout.feedwell ? DECK + DRIVE : 0),
     mounts: { ...(layout.mixer && { mixer: layout.mixer }), ...(layout.feedwell && { mixer: [L / 2, W / 2, F + 0.35] }),
       ...(layout.launder && { weir: [L - LAUNDER.widthM, W / 2, water.wlRL] }),
-      ...(layout.air && { "diffuser-grid": [L / 2, W / 2, F + 0.25] }) } };
+      ...(layout.air && { "diffuser-grid": [L / 2, W / 2, F + 0.25] }), ...layout.mounts } };
 }
 
 /** The floor of a construction that is no plain pit: its level at a point, and where along a cut it bends. */
@@ -234,6 +240,7 @@ export function constructionParts(model, floorAt, { box, cylinder, line, slope, 
       : { elevation: moved(end, x, top), end: moved(side, mid, top), plan: moved(plan, x, mid, ([a, b]) => [-b, a]) } });
   };
 
+  inletParts(model, { box, cylinder, line, add, moved, drive });
   if (c.pumps) {
     // Each is the pump of the equipment sheets, as outlines, with an envelope round it for what must stay clear.
     const r = c.pipe.riserM / 2, header = port("pumped-out");
@@ -403,7 +410,8 @@ export function constructionParts(model, floorAt, { box, cylinder, line, slope, 
 }
 
 const primary = new Set(["submersible-pump", "pump-motor", "mixer-impeller", "central-drive", "access-bridge", "feedwell", "carrier-screen",
-  "inlet-baffle", "scum-baffle", "tube-pack-end", "float", "draw-tube", "decanter-arm", "swing-intake", "sprocket"]);
+  "inlet-baffle", "scum-baffle", "tube-pack-end", "float", "draw-tube", "decanter-arm", "swing-intake", "sprocket",
+  "weir-plate", "stilling-baffle", "gate-leaf", "screen-frame", "screen-rack", "screen-drive", "screenings-chute", "screenings-conveyor", "rake-arm", "filter-disc", "filtrate-header", "wall-baffle", "fill-pipe"]);
 const roles = { "decanter-low": "hidden", "serpentine-route": "transfer" };
 /** The Plotter role of a part that is not cut. */
 export const partRole = ({ id, role, beyond }) => role ?? roles[id] ?? (!beyond && primary.has(id) ? "primary" : "secondary");
@@ -476,16 +484,51 @@ export function soffitAt({ construction: c, civil, geometry: { lengthM: L, floor
   return corners([...new Set([outLo, lo, ...bends, hi, outHi])].filter((u) => u >= outLo && u <= outHi).sort((a, b) => a - b).map((u) => [u, z(u)]));
 }
 
+/** How high the benching in the corners stands over the floor, outside the circle that the scraper sweeps. */
+const benchingAt = ({ centre: [x, y], radius, slope, highM, end, but: [x0, y0, x1, y1] }, u, v) =>
+  u > end || u > x0 && u < x1 && v > y0 && v < y1 ? 0 : Math.min(highM, Math.max(0, Math.hypot(u - x, v - y) - radius) * slope);
+function cornerBenching(corners, { axis, at, surface, lo, hi }) {
+  const { centre, radius, end, but } = corners, off = at - centre[1 - axis], half = Math.sqrt(Math.max(0, radius ** 2 - off ** 2));
+  const us = [...surface.map(([u]) => u), centre[axis] - half, centre[axis] + half, ...(axis ? [but[1], but[3]] : [end, but[0], but[2]]).flatMap((u) => [u - 1e-6, u, u + 1e-6]), ...Array.from({ length: 49 }, (_, i) => lo + (hi - lo) * i / 48)];
+  // It never fills the pocket that the grit is swept into, nor the outlet channel.
+  return [...new Set(us)].filter((u) => u >= lo && u <= hi).sort((a, b) => a - b).map((u) =>
+    [u, between(surface, u, hi)[0][1] + (axis === 0 ? benchingAt(corners, u, at) : benchingAt(corners, at, u))]);
+}
+/** The benching as rings: each run of the bed that stands over the floor, closed along the floor. */
+function cornerRings(bed, surface) {
+  const runs = [], end = surface.at(-1)[0], flat = (u) => between(surface, u, end)[0][1];
+  let run = null;
+  for (const [i, [u, z]] of bed.entries()) {
+    if (z > flat(u) + 1e-6) { if (!run) runs.push(run = i ? [[bed[i - 1][0], flat(bed[i - 1][0])]] : []); run.push([u, z]); } else if (run) { run.push([u, z]); run = null; }
+  }
+  return runs.map((points) => [...points, [points.at(-1)[0], flat(points.at(-1)[0])], [points[0][0], flat(points[0][0])]]);
+}
+
 /** The floor pipes: where each is, and how wide. */
 export const floorPipes = ({ construction: c, ports }) => ports.filter(({ surface }) => surface === "floor")
   .flatMap(({ id, anchorM: [x, y] }) => (c.drains ?? [x]).map((u) => ({ at: [u, y], b: c.bores[id] })))
   .filter(({ at }, i, all) => all.findIndex((other) => Math.hypot(other.at[0] - at[0], other.at[1] - at[1]) < eps) === i);
 
 /** Whether a part belongs to the structure itself, and not to the equipment in it. */
-export const isBuilt = ({ id }) => ["sump-rim", "hopper-bottom"].includes(id);
+export const isBuilt = ({ id }) => ["sump-rim", "hopper-bottom", "corner-benching"].includes(id);
+
+/** Walls that stand inside the structure and are part of it. */
+export const isInnerWall = ({ id }) => id === "contact-baffle" || id === "cross-wall";
+
+/** Ports that are an opening or a pipe through the concrete. At an open end the channel goes on, and some things go over the wall. */
+export const wallPorts = ({ construction: c, ports }) => ports.filter(({ id, surface }) => !c.open?.includes(surface) && !c.over?.[id]);
 
 /** Parts that a cut face stands for, so that they are not drawn a second time. */
-export const isCut = ({ id }) => ["section-shell", "footprint", "contact-baffle", "decanter-intake"].includes(id);
+export const isCut = ({ id }) => ["section-shell", "footprint", "contact-baffle", "cross-wall", "decanter-intake"].includes(id);
+
+/** The part of a ring on one side of a straight line: where `off` of a point is not negative. */
+function clipped(ring, off) {
+  return ring.flatMap((b, i) => {
+    const a = ring[(i + ring.length - 1) % ring.length], [p, q] = [off(a), off(b)];
+    const edge = p * q < 0 ? [a.map((v, k) => v + (b[k] - v) * p / (p - q))] : [];
+    return q >= 0 ? [...edge, b] : edge;
+  });
+}
 
 /**
  * What a cut plane goes through. `materials` are regions to hatch, each a list of rings read by the even-odd rule.
@@ -493,9 +536,9 @@ export const isCut = ({ id }) => ["section-shell", "footprint", "contact-baffle"
  * and `dry` where along a section its surface is interrupted.
  */
 export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
-  const { construction: c, civil, ports, water, geometry: { lengthM: L, widthM: W, floorRL: F, wallTopRL: T, shape } } = model;
+  const { construction: c, civil, water, geometry: { lengthM: L, widthM: W, floorRL: F, wallTopRL: T, shape } } = model, ports = wallPorts(model);
   const { wallM: t, slabM: s, bores, launder } = c, out = t + PIPE.projectionM, isRound = shape === "circular";
-  const baffles = civil.primitives.filter(({ id }) => id === "contact-baffle");
+  const baffles = civil.primitives.filter(isInnerWall);
   const materials = [], primitives = [];
   const solid = (points, closed = true) => {
     materials.push({ id: "structure", rings: [points] });
@@ -506,12 +549,26 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
     const ring = (r) => Array.from({ length: 120 }, (_, i) => [R + r * Math.cos(i * Math.PI / 60), R + r * Math.sin(i * Math.PI / 60)]);
     const outer = isRound ? ring(R + t) : [[-t, -t], [L + t, -t], [L + t, W + t], [-t, W + t]];
     const inner = isRound ? ring(R) : [[0, 0], [L, 0], [L, W], [0, W]];
-    materials.push({ id: "structure", rings: [outer, inner] });
-    primitives.push(...isRound ? [circle("wall-outside", "section", [R, R], R + t), circle("footprint", "section", [R, R], R)]
-      : [path("wall-outside", "section", outer, true), path("footprint", "section", inner, true)]);
+    if (c.open) {
+      // Two walls, and the channel goes on past both ends of what is drawn.
+      for (const [y0, y1] of [[-t, 0], [W, W + t]]) {
+        materials.push({ id: "structure", rings: [[[-t, y0], [L + t, y0], [L + t, y1], [-t, y1]]] });
+        for (const y of [y0, y1]) primitives.push(path(y === y0 === (y0 < 0) ? "wall-outside" : "footprint", "section", [[-t, y], [L + t, y]]));
+      }
+      for (const x of [-t, L + t]) primitives.push(path("break-line", "secondary", brokenOff([x, -t - 0.15], [x, W + t + 0.15], 0.08)));
+    } else {
+      materials.push({ id: "structure", rings: [outer, inner] });
+      primitives.push(...isRound ? [circle("wall-outside", "section", [R, R], R + t), circle("footprint", "section", [R, R], R)]
+        : [path("wall-outside", "section", outer, true), path("footprint", "section", inner, true)]);
+    }
     if (launder) for (const u of [lip, lip + launder.thicknessM]) primitives.push(isRound ? circle("launder", "secondary", [R, R], u - R)
       : path("launder", "secondary", [[u, 0], [u, W]]));
-    for (const { min, max } of baffles) solid([[min[0], min[1]], [max[0], min[1]], [max[0], max[1]], [min[0], max[1]]]);
+    for (const { id, min, max } of baffles) {
+      const ring = [[min[0], min[1]], [max[0], min[1]], [max[0], max[1]], [min[0], max[1]]];
+      // The plan looks down on a wall that ends below the others.
+      if (id === "cross-wall" && max[2] < T - eps) primitives.push(path("internal-concrete", "secondary", ring, true));
+      else solid(ring);
+    }
     // The pipes are at other levels than the walls are cut at, so they are hidden inside them.
     const normals = { west: [-1, 0], east: [1, 0], south: [0, -1], north: [0, 1] };
     for (const { id, surface, anchorM: [x, y] } of ports) {
@@ -533,9 +590,11 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
   const half = (b, v, u) => Math.sqrt(Math.max(0, b * b - (v - planeAt(u)) ** 2));
   const holes = (side) => ports.filter((port) => port.surface === side).map(({ id, anchorM }) => ({ z: anchorM[2], b: half(bores[id], anchorM[orth], anchorM[axis]) }))
     .filter(({ b }) => b > 1e-3).map(({ z, b }) => [z - b, z + b]).sort((a, b) => a[0] - b[0]);
-  const [left, right] = [["west", "south"], ["east", "north"]].map((side) => holes(side[axis]));
+  const wall = axis === 0 && c.crossWall, isOpen = c.open && axis === 0;
+  const surface = wall ? [...between(corners(floor), lo, wall.x0), ...between(corners(floor), wall.x1, hi)] : corners(floor);
+  const [left, right] = isOpen ? [surface[0], surface.at(-1)].map(([, z]) => [[z, T]]) : [["west", "south"], ["east", "north"]].map((side) => holes(side[axis]));
   const drains = floorPipes(model).map(({ at: spot, b }) => ({ u: spot[axis], b: half(b, spot[orth], spot[axis]) })).filter(({ b }) => b > 1e-3).sort((a, b) => a.u - b.u);
-  const low = F - s, surface = corners(floor), soffit = soffitAt(model, { axis, at, floor, walls }), slabTop = c.benched ? [[lo, F], [hi, F]] : surface;
+  const low = F - s, soffit = soffitAt(model, { axis, at, floor, walls }), slabTop = c.benched ? [[lo, F], [hi, F]] : surface;
 
   // The slab and the walls on it are one piece, or several with the floor pipes between them.
   const cuts = [null, ...drains, null];
@@ -547,14 +606,17 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
       ...(start ? [] : [[outLo, left[0]?.[0] ?? T], [lo, left[0]?.[0] ?? T]])];
   });
   const above = (list, u0, u1) => list.map(([, top], i) => [[u0, top], [u1, top], [u1, list[i + 1]?.[0] ?? T], [u0, list[i + 1]?.[0] ?? T]]);
-  const upper = [...above(left, outLo, lo), ...above(right, hi, outHi)];
-  for (const points of [...pieces(surface), ...upper]) primitives.push(path("section-shell", "section", points, true));
+  const upper = isOpen ? [] : [...above(left, outLo, lo), ...above(right, hi, outHi)];
+  // A wall inside stands on the slab in one piece with it, so no edge is drawn between them.
+  const under = wall ? surface.findIndex(([u]) => u === wall.x1) : 0;
+  for (const points of [...pieces(surface), ...upper]) primitives.push(under && points.length > surface.length
+    ? path("section-shell", "section", [...points.slice(under), ...points.slice(0, under)]) : path("section-shell", "section", points, true));
   materials.push({ id: "structure", rings: [...pieces(slabTop), ...upper] });
   if (c.benched) {
     // Benching is placed on the slab afterwards, up to where the floor comes down to it.
     const onSlab = ([, z]) => Math.abs(z - F) < eps;
     const foot = surface.findIndex(onSlab), last = surface.findLastIndex(onSlab);
-    const benches = foot < 0 ? [[[extent, F], [0, F], ...surface]]
+    const benches = wall ? [[[wall.x0, F], ...surface.filter(([u]) => u <= wall.x0).slice(-2)], [[wall.x1, F], [extent, F], ...surface.filter(([u]) => u >= wall.x1).toReversed()]] : foot < 0 ? [[[extent, F], [0, F], ...surface]]
       : [[surface[foot], [0, F], ...surface.slice(0, foot)], [surface[last], [extent, F], ...surface.slice(last + 1).reverse()]];
     for (const ring of benches) {
       if (ring.length < 3) continue;
@@ -565,12 +627,23 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
   }
   const pipe = (points) => primitives.push(path("wall-pipe", "secondary", points));
   // Inside the wall the pipe's edges are the edges of its opening, which the cut face already draws.
-  for (const z of left.flat()) pipe([[outLo, z], [-out, z]]);
-  for (const z of right.flat()) pipe([[outHi, z], [extent + out, z]]);
+  if (isOpen) {
+    for (const u of [outLo, outHi]) primitives.push(path("break-line", "secondary", brokenOff([u, low - 0.1], [u, T + 0.1], 0.08)));
+    primitives.push(path("coping", "secondary", [[outLo, T], [outHi, T]]));
+  } else {
+    for (const z of left.flat()) pipe([[outLo, z], [-out, z]]);
+    for (const z of right.flat()) pipe([[outHi, z], [extent + out, z]]);
+  }
   for (const { u, b } of drains) for (const x of [u - b, u + b]) pipe([[x, low], [x, low - PIPE.belowM]]);
 
-  const dry = [], WL = water.wlRL ?? water.currentRL;
-  const wet = [[lo, WL], ...surface, [hi, WL]];
+  const dry = [], level = water.wlRL ?? water.currentRL, WL = launder?.lipRL ?? level;
+  // Benching fills the corners that a round scraper leaves, on top of the floor.
+  const bed = c.corners ? cornerBenching(c.corners, { axis, at, surface, hi, lo }) : surface;
+  if (c.corners) for (const ring of cornerRings(bed, surface)) {
+    materials.push({ id: "benching", rings: [ring] });
+    primitives.push(path("internal-concrete", "section", ring.slice(0, -2)));
+  }
+  const wet = isOpen ? [[outLo, level], [outLo, surface[0][1]], ...surface, [outHi, surface.at(-1)[1]], [outHi, level]] : [[lo, level], ...bed, [hi, level]];
   if (launder) {
     const { widthM: w, thicknessM: h, depthM: d } = launder, under = WL - d, R = L / 2;
     // How far the cut is from the lip's two faces, as half a chord in a round tank. Nothing where it is past them, in the channel.
@@ -580,7 +653,7 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
       const lip = R - sign * inner, back = R - sign * outer;
       solid([[wall, under], [lip, under], [lip, WL], [back, WL], [back, under + h], [wall, under + h]], false);
       dry.push([wall, lip].sort((a, b) => a - b));
-      const edge = [[wall, under], [lip, under], [lip, WL]];
+      const edge = [[wall, under], [lip, under], [lip, level]];
       if (sign > 0) wet.splice(0, 1, ...edge.reverse());
       else wet.splice(-1, 1, ...edge);
     } else if (inner === null) {
@@ -594,8 +667,23 @@ export function constructionCut(model, { plan, axis, at, planeAt, floor }) {
       wet.splice(-1, 1, [hi, under]);
     }
   }
-  for (const { min, max } of baffles) if (min[orth] <= at && max[orth] >= at) {
-    solid([[min[axis], F], [min[axis], max[2]], [max[axis], max[2]], [max[axis], F]], false);
+  const through = [];
+  for (const { min, max, hole } of baffles) if (min[orth] <= at && max[orth] >= at) {
+    const [a, b] = [min[axis], max[axis]];
+    const open = hole && axis === 0 ? half(hole.radius, hole.y, a) : 0;
+    if (open > 1e-3) {
+      solid([[a, F], [a, hole.z - open], [b, hole.z - open], [b, F]], false);
+      solid([[a, hole.z + open], [a, max[2]], [b, max[2]], [b, hole.z + open]]);
+      through.push([[a, hole.z - open], [b, hole.z - open], [b, hole.z + open], [a, hole.z + open]]);
+    } else solid([[a, F], [a, max[2]], [b, max[2]], [b, F]], false);
   }
-  return { materials, primitives, dry, wet, soffit };
+  if (!c.drop) return { materials, primitives, dry, wet, soffit };
+  // The water stands lower past a wall or a screen than before it.
+  const { from, to, tailRL } = c.drop, below = ([, z]) => tailRL - z, tail = (segments) => ({ name: "TAIL", rl: tailRL, segments });
+  if (axis === 1) return at <= from ? { materials, primitives, dry, wet, soffit } : at < to
+    ? { materials, primitives, dry: [[lo, hi]], wet: [], soffit }
+    : { materials, primitives, dry: [[lo, hi]], wet: clipped(wet, below), soffit, levels: [tail(launder && at > L - launder.widthM ? [] : [[lo, hi]])] };
+  dry.push([from, isOpen ? outHi : hi]);
+  return { materials, primitives, dry, wet: clipped(wet, ([u]) => from - u), wetPast: [clipped(clipped(wet, ([u]) => u - to), below), ...through], soffit,
+    levels: [tail([[to, launder ? L - launder.widthM : isOpen ? outHi : hi]])], ...(isOpen && { levelFrom: outLo }) };
 }

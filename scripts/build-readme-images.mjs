@@ -24,14 +24,16 @@ save("symbols", `${chosen.length} of the ${SYMBOLS.length} P&ID symbols`, 1200, 
   return [inset(svg, [x + 75 - w / 2, y + 52 - h / 2, w, h]), words(x + 75, y + 124, short[id] ?? name.replace(/,.*| \(.*/, ""))];
 }));
 
-const machines = [["pump-submersible", "Submersible pump"], ["diffuser-disc", "Disc diffuser"], ["mixer-top-entry", "Top-entry mixer"], ["scraper-flight", "Chain and flight scraper"], ["scraper-rotary", "Rotating scraper"], ["decanter-floating", "Floating decanter"]];
-save("equipment", "Six machines, cut open", 1200, 740, machines.flatMap(([id, name], i) => {
+const machines = [["pump-submersible", "Submersible pump"], ["diffuser-disc", "Disc diffuser"], ["mixer-top-entry", "Top-entry mixer"], ["scraper-flight", "Chain and flight scraper"], ["scraper-rotary", "Rotating scraper"], ["decanter-floating", "Floating decanter"],
+  ["pressure-sand-filter", "Pressure sand filter"], ["dewatering-centrifuge", "Dewatering centrifuge"], ["belt-press", "Belt press"]];
+save("equipment", "Nine machines, cut open", 1200, 1110, machines.flatMap(([id, name], i) => {
   const x = (i % 3) * 400, y = Math.floor(i / 3) * 370;
   return [inset(of(id, "section", {}), [x + 10, y + 10, 380, 300]), words(x + 200, y + 340, name)];
 }));
 
-const built = [["sbr-basin", "SBR basin"], ["primary-clarifier", "Primary clarifier"], ["raw-sewage-wet-well", "Raw sewage wet well"], ["tube-settler", "Tube settler"], ["mbbr-reactor", "MBBR tank"], ["gravity-thickener", "Gravity thickener"]];
-save("structures", "Six treatment structures in section", 1200, 640, built.flatMap(([kind, name], i) => {
+const built = [["sbr-basin", "SBR basin"], ["primary-clarifier", "Primary clarifier"], ["raw-sewage-wet-well", "Raw sewage wet well"], ["tube-settler", "Tube settler"], ["mbbr-reactor", "MBBR tank"], ["gravity-thickener", "Gravity thickener"],
+  ["screen-channel-assembly", "Screen channel"], ["square-detritor", "Detritor"], ["disc-filter", "Disc filter"]];
+save("structures", "Nine treatment structures in section", 1200, 960, built.flatMap(([kind, name], i) => {
   const x = (i % 3) * 400, y = Math.floor(i / 3) * 320, model = createStructureModel(kind, kind === "gravity-thickener" ? round : { construction: true });
   return [inset(of(model, "section"), [x + 10, y + 5, 380, 270], "85 60 430 305"), words(x + 200, y + 295, name)];
 }));

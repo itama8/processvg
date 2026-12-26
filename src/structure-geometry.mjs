@@ -273,7 +273,7 @@ export function structureGeometry(model) {
       throw new RangeError(`Invalid structure drum ${id}`);
     }
     if (points?.some(([a,b,c]) => a < -tolerance || a > L+tolerance || b < -tolerance || b > W+tolerance ||
-        c < F-tolerance || c > T+tolerance)) throw new RangeError(`Invalid structure feature coordinates ${id}`);
+        c < F-tolerance || c > top)) throw new RangeError(`Invalid structure feature coordinates ${id}`);
   }
   if (construction) checkPumps(primitives, components, floorAt);
   return { primitives, floorAt, bends: built?.bends, pit, coneRise, coneFlatR, centre, round, capM: shape === "pressure" ? Math.min(D * 0.18, r * 0.55) : 0 };

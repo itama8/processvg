@@ -1,5 +1,5 @@
 import { readFileSync } from "node:fs";
-import { createConstruction } from "./structure-construction.mjs";
+import { CONSTRUCTION_SIZES, createConstruction } from "./structure-construction.mjs";
 import { structureGeometry } from "./structure-geometry.mjs";
 import { DECANTER_IDS, solveStructureDecanter } from "./structure-decanters.mjs";
 
@@ -187,9 +187,10 @@ export function createStructureModel(kind, options = {}) {
     token(siteTransform.horizontalCRS, "site CRS");
     if (datum.horizontalCRS && datum.horizontalCRS !== siteTransform.horizontalCRS) throw new RangeError("Datum and site CRS differ");
   }
-  const lengthM = positive(options.lengthM ?? record.dimensions.length_m, "lengthM");
-  const widthM = positive(options.widthM ?? record.dimensions.width_m, "widthM");
-  const depthM = positive(options.depthM ?? record.dimensions.overall_depth_m, "depthM");
+  const own = options.construction ? CONSTRUCTION_SIZES[kind] : undefined;
+  const lengthM = positive(options.lengthM ?? own?.lengthM ?? record.dimensions.length_m, "lengthM");
+  const widthM = positive(options.widthM ?? own?.widthM ?? record.dimensions.width_m, "widthM");
+  const depthM = positive(options.depthM ?? own?.depthM ?? record.dimensions.overall_depth_m, "depthM");
   const floorRL = finite(options.floorRL ?? record.levels.floor_rl_m + datumShift, "floorRL");
   const shift = floorRL - record.levels.floor_rl_m;
   const wallTopRL = finite(floorRL + depthM, "wallTopRL");
@@ -200,7 +201,7 @@ export function createStructureModel(kind, options = {}) {
   const place = ([x, y, z]) => [x * scale[0], y * scale[1],
     floorRL + (z - record.levels.floor_rl_m) * depthM / record.dimensions.overall_depth_m];
   const geometry = { shape, lengthM, widthM, depthM, floorRL, wallTopRL };
-  const water = createWater(record, options.water ?? {}, shift, floorRL, wallTopRL);
+  const water = createWater(record, own ? { wlRL: floorRL + own.waterM, ...options.water } : options.water ?? {}, shift, floorRL, wallTopRL);
   for (const key of Object.keys(options.parameters ?? {})) {
     if (!parameterInputs.has(key) || !Object.hasOwn(record.featureParameters,key)) {
       throw new RangeError(`Unknown ${kind} feature parameter ${key}`);
@@ -256,7 +257,7 @@ export function createStructureModel(kind, options = {}) {
       const additionalMount = [lengthM * (supplementalLane - (i - 1) * 0.085), widthM / 2, point[2]];
       const gateOffset = Math.min(lengthM * 0.2,point[0]/2,(lengthM-point[0])/2);
       const gateMount = [point[0]+(i === 0 ? -gateOffset : gateOffset),point[1],point[2]];
-      const built = symbolId === "pump-submersible" ? construction?.pumps?.[i] : construction?.mounts[symbolId];
+      const built = symbolId === "pump-submersible" ? construction?.pumps?.[i] : construction?.mounts[id] ?? construction?.mounts[symbolId];
       const mountM = [...vector(input.mountM ?? built ?? (gates ? gateMount : supplemental ? additionalMount : point), 3, id)];
       if (!within(mountM)) throw new RangeError(`Invalid component placement for ${id}`);
       const proxy = symbolId === "tank-open" || symbolId === "mixer" && ["secondary-clarifier", "gravity-thickener"].includes(kind);
