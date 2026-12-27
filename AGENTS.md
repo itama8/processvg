@@ -104,11 +104,15 @@ npm run build    # regenerate drawings/ and the Family 01 gallery
 npm run build:inline # dist/ from src/; needs `npm ci` for esbuild. Never edit dist/ by hand
 npm run check:embed  # the offline example in headless Chromium, at phone and desktop widths
 npm run check    # processvg check (Plotter + P&ID exceptions) on every drawing, plus node tests
+npm run check:lab    # works every machine at /lab in headless Chromium, with touch
+npm run lab promote  # makes the gallery what the lab is; `docs/lab.md`
 npm run bench    # how much work a drag in the gallery is; `docs/bench.md` runs it on a phone
 npm run review   # review/index.html
 npm run build:gifs  # the README's moving pictures; needs Chromium and ffmpeg, so not part of build
 npm run gallery  # the public gallery (index.html, gallery/) at http://127.0.0.1:8000
 ```
+
+Try changes to the gallery in `lab/`, which is live at `/lab` and linked from nowhere. Do not change `gallery/` by hand: `docs/lab.md`.
 
 The gallery has no build: the browser loads `src/` as it is. `src/` may import only `node:fs` from
 Node, and only to read the file that `gallery/node-fs.mjs` provides.
